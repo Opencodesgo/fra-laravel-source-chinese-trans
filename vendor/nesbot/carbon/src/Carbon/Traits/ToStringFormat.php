@@ -1,6 +1,6 @@
 <?php
 /**
- * Carbon，特性，转字符串格式
+ * Carbon，特性，转为字符串格式
  */
 
 /**
@@ -21,6 +21,7 @@ use Closure;
  * ToStringFormat特征。
  *
  * Handle global format customization for string cast of the object.
+ * 处理对象的字符串强制转换的全局格式定制。
  */
 trait ToStringFormat
 {
@@ -50,6 +51,7 @@ trait ToStringFormat
      *             format.
      *
      * Set the default format used when type juggling a Carbon instance to a string.
+	 * 设置Carbon实例类型转换为字符串时使用的默认格式
      *
      * @param string|Closure|null $format
      *

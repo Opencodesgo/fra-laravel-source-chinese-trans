@@ -34,7 +34,7 @@ final class ConsecutiveDescriptionListMerger
             }
 
             // There's another description list behind this one; merge the current one into that
-			// 这张后面还有另一张描述表；将当前文件合并到那个文件中
+			// 这张后面还有另一张描述表；将当前文件合并到那个文件中。
             foreach ($node->children() as $child) {
                 $prev->appendChild($child);
             }

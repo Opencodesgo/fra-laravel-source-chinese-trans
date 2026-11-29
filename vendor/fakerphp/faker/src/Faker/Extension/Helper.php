@@ -29,6 +29,7 @@ final class Helper
     /**
      * Replaces all hash sign ('#') occurrences with a random number
      * Replaces all percentage sign ('%') occurrences with a non-zero number.
+	 * 将所有井号（'#'）替换为随机数字，将所有百分号（'%'）替换为非零数字。
      *
      * @param string $string String that needs to bet parsed
      */
@@ -36,6 +37,7 @@ final class Helper
     {
         // instead of using randomDigit() several times, which is slow,
         // count the number of hashes and generate once a large number
+		// 不要多次使用 randomDigit()，因为这样效率低，而是统计哈希次数，然后一次性生成大量数据。
         $toReplace = [];
 
         if (($pos = strpos($string, '#')) !== false) {

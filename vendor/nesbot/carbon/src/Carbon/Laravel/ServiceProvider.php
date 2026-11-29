@@ -84,6 +84,7 @@ class ServiceProvider extends \Illuminate\Support\ServiceProvider
                 $root->setLocale($locale);
             } catch (Throwable $e) {
                 // Non Carbon class in use in Date facade
+				// 在Date facade中使用的非Carbon类
             }
         }
     }

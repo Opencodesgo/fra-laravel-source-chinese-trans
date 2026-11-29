@@ -10,12 +10,14 @@ use Psr\Http\Message\ResponseInterface;
 
 /**
  * Stores HTTP cookies.
- * 存储HTTP cookie
+ * 存储HTTP cookie。
  *
  * It extracts cookies from HTTP requests, and returns them in HTTP responses.
  * CookieJarInterface instances automatically expire contained cookies when
  * necessary. Subclasses are also responsible for storing and retrieving
  * cookies from a file, database, etc.
+ * 它从HTTP请求中提取Cookie，并在HTTP响应中返回。CookieJarInterface实例会在必要时自动过期所包含的Cookie。
+ * 子类还负责从文件、数据库等存储和检索Cookie。
  *
  * @see https://docs.python.org/2/library/cookielib.html Inspiration
  *
@@ -25,10 +27,11 @@ interface CookieJarInterface extends \Countable, \IteratorAggregate
 {
     /**
      * Create a request with added cookie headers.
-	 * 创建一个添加了cookie头的请求
+	 * 创建一个添加了cookie头的请求。
      *
      * If no matching cookies are found in the cookie jar, then no Cookie
      * header is added to the request and the same request is returned.
+	 * 如果在 Cookie 网格中未找到匹配的 Cookie，则不会向请求中添加任何 Cookie 头部，而是返回相同的请求。
      *
      * @param RequestInterface $request Request object to modify.
      *
@@ -65,6 +68,8 @@ interface CookieJarInterface extends \Countable, \IteratorAggregate
      * the specified path within that domain are removed. If given all three
      * arguments, then the cookie with the specified name, path and domain is
      * removed.
+	 * 调用此方法且不传参数将清空整个 Cookie 储存。如果传入 $domain 参数，则仅删除属于该域名的 Cookie。
+	 * 如果提供 $domain 和 $path 参数，则会删除该域名下指定路径的 Cookie。如果提供全部三个参数，则会删除具有指定名称、路径和域名的 Cookie。
      *
      * @param string|null $domain Clears cookies matching a domain
      * @param string|null $path   Clears cookies matching a domain and path
@@ -74,11 +79,12 @@ interface CookieJarInterface extends \Countable, \IteratorAggregate
 
     /**
      * Discard all sessions cookies.
-	 * 丢弃所有会话cookie
+	 * 丢弃所有会话cookie。
      *
      * Removes cookies that don't have an expire field or a have a discard
      * field set to true. To be called when the user agent shuts down according
      * to RFC 2965.
+	 * 移除没有过期字段或设置discard字段为true的Cookie。根据RFC 2965，当用户代理关闭时调用此函数。
      */
     public function clearSessionCookies(): void;
 

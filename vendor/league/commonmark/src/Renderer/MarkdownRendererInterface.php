@@ -21,7 +21,7 @@ use League\CommonMark\Output\RenderedContentInterface;
 
 /**
  * Renders a parsed Document AST
- * 呈现已解析的文档AST
+ * 呈现已解析的文档AST。
  *
  * @deprecated since 2.3; use {@link DocumentRendererInterface} instead
  */

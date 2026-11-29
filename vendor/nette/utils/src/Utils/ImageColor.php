@@ -30,6 +30,7 @@ class ImageColor
 
 	/**
 	 * Accepts formats #RRGGBB, #RRGGBBAA, #RGB, #RGBA
+	 * 接受格式#RRGGBB， #RRGGBBAA, #RGB, #RGBA。
 	 */
 	public static function hex(string $hex): self
 	{

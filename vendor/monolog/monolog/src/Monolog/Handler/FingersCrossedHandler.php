@@ -24,11 +24,13 @@ use Psr\Log\LogLevel;
 
 /**
  * Buffers all records until a certain level is reached
- * 缓冲所有记录，直到达到某个级别
+ * 缓冲所有记录，直到达到某个级别。
  *
  * The advantage of this approach is that you don't get any clutter in your log files.
  * Only requests which actually trigger an error (or whatever your actionLevel is) will be
  * in the logs, but they will contain all records, not only those above the level threshold.
+ * 这种方法的优点在于，日志文件不会出现杂乱信息。
+ * 只有实际触发错误（或达到您设定的actionLevel）的请求才会出现在日志中，但这些记录会包含所有条目，而不仅仅是超过阈值级别的内容。
  *
  * You can then have a passthruLevel as well which means that at the end of the request,
  * even if it did not get activated, it will still send through log records of e.g. at least a
@@ -211,9 +213,10 @@ class FingersCrossedHandler extends Handler implements ProcessableHandlerInterfa
 
     /**
      * Return the nested handler
-	 * 返回嵌套处理程序
+	 * 返回嵌套处理程序。
      *
      * If the handler was provided as a factory callable, this will trigger the handler's instantiation.
+	 * 如果处理程序是作为工厂可调用对象提供的，这将触发处理程序的实例化。
      *
      * @return HandlerInterface
      *

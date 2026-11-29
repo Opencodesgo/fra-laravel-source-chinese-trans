@@ -24,12 +24,14 @@ interface Schema
 
 	/**
 	 * Merging.
+	 * 合并
 	 * @return mixed
 	 */
 	function merge(mixed $value, mixed $base);
 
 	/**
 	 * Validation and finalization.
+	 * 验证和定稿
 	 * @return mixed
 	 */
 	function complete(mixed $value, Context $context);

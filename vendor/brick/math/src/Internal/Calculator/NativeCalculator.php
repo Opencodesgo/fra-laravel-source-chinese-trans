@@ -11,7 +11,7 @@ use Brick\Math\Internal\Calculator;
 
 /**
  * Calculator implementation using only native PHP code.
- * 计算器实现仅使用本地PHP代码
+ * 计算器实现仅使用本地PHP代码。
  *
  * @internal
  *
@@ -224,11 +224,13 @@ class NativeCalculator extends Calculator
     public function modPow(string $base, string $exp, string $mod) : string
     {
         // special case: the algorithm below fails with 0 power 0 mod 1 (returns 1 instead of 0)
+		// 特殊情况:下面的算法为0功率0 mod 1(返回1而不是0)
         if ($base === '0' && $exp === '0' && $mod === '1') {
             return '0';
         }
 
         // special case: the algorithm below fails with power 0 mod 1 (returns 1 instead of 0)
+		// 特殊情况:下面的算法失败于power 0 mod 1(返回1而不是0)
         if ($exp === '0' && $mod === '1') {
             return '0';
         }
@@ -238,6 +240,7 @@ class NativeCalculator extends Calculator
         $res = '1';
 
         // numbers are positive, so we can use remainder instead of modulo
+		// 数字是正的,所以我们可以用剩余而不是模块化。
         $x = $this->divR($x, $mod);
 
         while ($exp !== '0') {
@@ -401,6 +404,7 @@ class NativeCalculator extends Calculator
         }
 
         // Carry cannot be 1 when the loop ends, as a > b
+		// 当循环结束时,当一个> b时,携带不能是1。
         assert($carry === 0);
 
         $result = \ltrim($result, '0');
@@ -568,6 +572,7 @@ class NativeCalculator extends Calculator
      * 如果有必要，在给定数字的左边填上零，使两个数字的长度相同。
 	 *
      * The numbers must only consist of digits, without leading minus sign.
+	 * 数字必须由数字组成,没有领先负号。
      *
      * @return array{string, string, int}
      */

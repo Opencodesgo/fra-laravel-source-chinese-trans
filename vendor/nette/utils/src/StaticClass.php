@@ -15,7 +15,7 @@ namespace Nette;
 
 /**
  * Static class.
- * 静态类
+ * 静态类。
  */
 trait StaticClass
 {

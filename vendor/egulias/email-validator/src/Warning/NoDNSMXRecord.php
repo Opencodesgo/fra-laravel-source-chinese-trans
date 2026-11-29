@@ -1,6 +1,6 @@
 <?php
 /**
- * Egulias，EmailValidator，警告，无DNS MX记录
+ * Egulias，EmailValidator，警告，无 DNS MX记录
  */
 
 namespace Egulias\EmailValidator\Warning;

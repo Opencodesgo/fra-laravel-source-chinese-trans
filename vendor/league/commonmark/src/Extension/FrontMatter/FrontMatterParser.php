@@ -41,21 +41,25 @@ final class FrontMatterParser implements FrontMatterParserInterface
         $cursor = new Cursor($markdownContent);
 
         // Locate the front matter
+		// 定位前端事项
         $frontMatter = $cursor->match(self::REGEX_FRONT_MATTER);
         if ($frontMatter === null) {
             return new MarkdownInputWithFrontMatter($markdownContent);
         }
 
         // Trim the last line (ending ---s and newline)
+		// 修剪最后一行(结束-- -s和newline)
         $frontMatter = \preg_replace('/---\R$/', '', $frontMatter);
         if ($frontMatter === null) {
             return new MarkdownInputWithFrontMatter($markdownContent);
         }
 
         // Parse the resulting YAML data
+		// 解析由此产生的YAML数据
         $data = $this->frontMatterParser->parse($frontMatter);
 
         // Advance through any remaining newlines which separated the front matter from the Markdown text
+		// 通过任何剩余的新线,将前面的物质与标记的文本分开。
         $trailingNewlines = $cursor->match('/^\R+/');
 
         // Calculate how many lines the Markdown is offset from the front matter by counting the number of newlines

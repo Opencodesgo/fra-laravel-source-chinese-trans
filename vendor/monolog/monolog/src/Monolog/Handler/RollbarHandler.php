@@ -21,10 +21,11 @@ use Monolog\Logger;
 
 /**
  * Sends errors to Rollbar
- * 将错误发送到滚动条
+ * 将错误发送到滚动条。
  *
  * If the context data contains a `payload` key, that is used as an array
  * of payload options to RollbarLogger's log method.
+ * 如果上下文数据包含 `payload` 键，则该键将作为 RollbarLogger 的日志方法中 payload 选项的数组使用。
  *
  * Rollbar's context info will contain the context + extra keys from the log record
  * merged, and then on top of that a few keys:
@@ -83,6 +84,7 @@ class RollbarHandler extends AbstractProcessingHandler
     {
         if (!$this->initialized) {
             // __destructor() doesn't get called on Fatal errors
+			// __destructor（）不会在致命错误时被调用
             register_shutdown_function(array($this, 'close'));
             $this->initialized = true;
         }

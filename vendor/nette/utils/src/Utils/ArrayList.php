@@ -49,6 +49,7 @@ class ArrayList implements \ArrayAccess, \Countable, \IteratorAggregate
 
 	/**
 	 * Returns an iterator over all items.
+	 * 返回所有项的迭代器
 	 * @return \Iterator<int, T>
 	 */
 	public function &getIterator(): \Iterator
@@ -61,6 +62,7 @@ class ArrayList implements \ArrayAccess, \Countable, \IteratorAggregate
 
 	/**
 	 * Returns items count.
+	 * 返回项目计数
 	 */
 	public function count(): int
 	{
@@ -70,6 +72,7 @@ class ArrayList implements \ArrayAccess, \Countable, \IteratorAggregate
 
 	/**
 	 * Replaces or appends an item.
+	 * 替换或追加一项
 	 * @param  int|null  $index
 	 * @param  T  $value
 	 * @throws Nette\OutOfRangeException
@@ -90,6 +93,7 @@ class ArrayList implements \ArrayAccess, \Countable, \IteratorAggregate
 
 	/**
 	 * Returns an item.
+	 * 返回一个项
 	 * @param  int  $index
 	 * @return T
 	 * @throws Nette\OutOfRangeException
@@ -106,6 +110,7 @@ class ArrayList implements \ArrayAccess, \Countable, \IteratorAggregate
 
 	/**
 	 * Determines whether an item exists.
+	 * 确定项是否存在
 	 * @param  int  $index
 	 */
 	public function offsetExists($index): bool
@@ -116,6 +121,7 @@ class ArrayList implements \ArrayAccess, \Countable, \IteratorAggregate
 
 	/**
 	 * Removes the element at the specified position in this list.
+	 * 移除此列表中指定位置的元素
 	 * @param  int  $index
 	 * @throws Nette\OutOfRangeException
 	 */

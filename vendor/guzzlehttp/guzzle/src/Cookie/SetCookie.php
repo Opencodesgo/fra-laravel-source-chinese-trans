@@ -7,6 +7,7 @@ namespace GuzzleHttp\Cookie;
 
 /**
  * Set-Cookie object
+ * 设置 cookie 对象。
  */
 class SetCookie
 {
@@ -39,15 +40,19 @@ class SetCookie
     public static function fromString(string $cookie): self
     {
         // Create the default return array
+		// 创建默认的返回数组
         $data = self::$defaults;
         // Explode the cookie string using a series of semicolons
+		// 使用一系列分号对cookie字符串进行爆破
         $pieces = \array_filter(\array_map('trim', \explode(';', $cookie)));
         // The name of the cookie (first kvp) must exist and include an equal sign.
+		// cookie（第一个kvp）的名称必须存在，并且包含一个等号。
         if (!isset($pieces[0]) || \strpos($pieces[0], '=') === false) {
             return new self($data);
         }
 
         // Add the cookie pieces into the parsed data array
+		// 将cookie片段添加到解析后的数据数组中
         foreach ($pieces as $part) {
             $cookieParts = \explode('=', $part, 2);
             $key = \trim($cookieParts[0]);
@@ -56,6 +61,7 @@ class SetCookie
                 : true;
 
             // Only check for non-cookies when cookies have been found
+			// 只有在找到cookie时才检查非cookie
             if (!isset($data['Name'])) {
                 $data['Name'] = $key;
                 $data['Value'] = $value;
@@ -127,13 +133,16 @@ class SetCookie
         }
 
         // Set the remaining values that don't have extra validation logic
+		// 设置没有额外验证逻辑的其余值
         foreach (array_diff(array_keys($data), array_keys(self::$defaults)) as $key) {
             $this->data[$key] = $data[$key];
         }
 
         // Extract the Expires value and turn it into a UNIX timestamp if needed
+		// 提取过期的值,如果需要的话,将其转换为UNIX时间戳。
         if (!$this->getExpires() && $this->getMaxAge()) {
             // Calculate the Expires date
+			// 计算过期日期
             $this->setExpires(\time() + $this->getMaxAge());
         } elseif (null !== ($expires = $this->getExpires()) && !\is_numeric($expires)) {
             $this->setExpires($expires);
@@ -241,6 +250,7 @@ class SetCookie
 
     /**
      * Get the path.
+	 * 找到路径
      *
      * @return string
      */
@@ -251,6 +261,7 @@ class SetCookie
 
     /**
      * Set the path of the cookie.
+	 * 设置cookie的路径
      *
      * @param string $path Path of the cookie
      */
@@ -265,6 +276,7 @@ class SetCookie
 
     /**
      * Maximum lifetime of the cookie in seconds.
+	 * 在几秒钟内最大限度地完成cookie
      *
      * @return int|null
      */
@@ -275,6 +287,7 @@ class SetCookie
 
     /**
      * Set the max-age of the cookie.
+	 * 设置cookie的页面
      *
      * @param int|null $maxAge Max age of the cookie in seconds
      */
@@ -289,6 +302,7 @@ class SetCookie
 
     /**
      * The UNIX timestamp when the cookie Expires.
+	 * 当cookie过期时,UNIX时间戳。
      *
      * @return string|int|null
      */
@@ -299,6 +313,7 @@ class SetCookie
 
     /**
      * Set the unix timestamp for which the cookie will expire.
+	 * 设置cookie将过期的unix时间戳
      *
      * @param int|string|null $timestamp Unix timestamp or any English textual datetime description.
      */
@@ -324,6 +339,7 @@ class SetCookie
 
     /**
      * Set whether or not the cookie is secure.
+	 * 设置cookie是否安全
      *
      * @param bool $secure Set to true or false if secure
      */
@@ -338,6 +354,7 @@ class SetCookie
 
     /**
      * Get whether or not this is a session cookie.
+	 * 看看这是否是一个会话cookie
      *
      * @return bool|null
      */
@@ -348,6 +365,7 @@ class SetCookie
 
     /**
      * Set whether or not this is a session cookie.
+	 * 设置是否这是一个会话cookie
      *
      * @param bool $discard Set to true or false if this is a session cookie
      */
@@ -388,9 +406,11 @@ class SetCookie
 
     /**
      * Check if the cookie matches a path value.
+	 * 检查cookie是否匹配路径值。
      *
      * A request-path path-matches a given cookie-path if at least one of
      * the following conditions holds:
+	 * 请求路径路径-匹配给定的cookie路径如果至少有以下条件:
      *
      * - The cookie-path and the request-path are identical.
      * - The cookie-path is a prefix of the request-path, and the last
@@ -406,11 +426,13 @@ class SetCookie
         $cookiePath = $this->getPath();
 
         // Match on exact matches or when path is the default empty "/"
+		// 在精确的匹配或当路径是默认空的“/”时匹配
         if ($cookiePath === '/' || $cookiePath == $requestPath) {
             return true;
         }
 
         // Ensure that the cookie-path is a prefix of the request path.
+		// 确保cookipath是请求路径的前缀
         if (0 !== \strpos($requestPath, $cookiePath)) {
             return false;
         }
@@ -492,6 +514,7 @@ class SetCookie
 
         // Value must not be null. 0 and empty string are valid. Empty strings
         // are technically against RFC 6265, but known to happen in the wild.
+		// 值不能为空。0和空字符串是有效的。在技术上,空弦在技术上是针对RFC 6265的,但众所周知是在野外发生的。
         $value = $this->getValue();
         if ($value === null) {
             return 'The cookie value must not be empty';
@@ -499,6 +522,7 @@ class SetCookie
 
         // Domains must not be empty, but can be 0. "0" is not a valid internet
         // domain, but may be used as server name in a private network.
+		// 域必须不是空的,但可以是0。“0”不是一个有效的internet域,但可以作为私有网络中的服务器名使用。
         $domain = $this->getDomain();
         if ($domain === null || $domain === '') {
             return 'The cookie domain must not be empty';

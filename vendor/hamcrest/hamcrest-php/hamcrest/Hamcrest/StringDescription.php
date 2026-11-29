@@ -30,6 +30,7 @@ class StringDescription extends BaseDescription
     /**
      * Return the description of a {@link Hamcrest\SelfDescribing} object as a
      * String.
+	 * 返回一个{ @link Hamcrest \ self description }对象作为字符串的描述
      *
      * @param \Hamcrest\SelfDescribing $selfDescribing
      *   The object to be described.

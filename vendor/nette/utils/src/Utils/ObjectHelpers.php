@@ -20,6 +20,7 @@ use const PREG_SET_ORDER, SORT_REGULAR;
 
 /**
  * Nette\SmartObject helpers.
+ *Nette\SmartObject的助手。
  * @internal
  */
 final class ObjectHelpers
@@ -123,6 +124,7 @@ final class ObjectHelpers
 
 	/**
 	 * Returns array of magic properties defined by annotation @property.
+	 * 返回由注释@property定义的魔术属性数组
 	 * @return array of [name => bit mask]
 	 * @internal
 	 */
@@ -171,6 +173,7 @@ final class ObjectHelpers
 
 	/**
 	 * Finds the best suggestion (for 8-bit encoding).
+	 * 查找最佳建议（对于8位编码)
 	 * @param  (\ReflectionFunctionAbstract|\ReflectionParameter|\ReflectionClass|\ReflectionProperty|string)[]  $possibilities
 	 * @internal
 	 */
@@ -212,7 +215,7 @@ final class ObjectHelpers
 	/**
 	 * Checks if the public non-static property exists.
 	 * Returns 'event' if the property exists and has event like name
-	 * 检查公共非静态属性是否存在。
+	 * 检查公共非静态属性是否存在。如果属性存在并且具有类似事件的名称，则返回‘event’。
 	 * @internal
 	 */
 	public static function hasProperty(string $class, string $name): bool|string

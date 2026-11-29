@@ -64,11 +64,13 @@ final class EmphasisDelimiterProcessor implements CacheableDelimiterProcessorInt
     public function getDelimiterUse(DelimiterInterface $opener, DelimiterInterface $closer): int
     {
         // "Multiple of 3" rule for internal delimiter runs
+		// 内部分隔符运行的“3”规则
         if (($opener->canClose() || $closer->canOpen()) && $closer->getOriginalLength() % 3 !== 0 && ($opener->getOriginalLength() + $closer->getOriginalLength()) % 3 === 0) {
             return 0;
         }
 
         // Calculate actual number of delimiters used from this closer
+		// 从更近的角度计算实际数量的分隔符
         if ($opener->getLength() >= 2 && $closer->getLength() >= 2) {
             if ($this->config->get('commonmark/enable_strong')) {
                 return 2;

@@ -19,7 +19,7 @@ use Monolog\Logger;
 
 /**
  * Serializes a log message according to Wildfire's header requirements
- * 根据Wildfire的报头要求序列化日志消息
+ * 根据Wildfire的报头要求序列化日志消息。
  *
  * @author Eric Clemmons (@ericclemmons) <eric@uxdriven.com>
  * @author Christophe Coevoet <stof@notk.org>
@@ -31,6 +31,7 @@ class WildfireFormatter extends NormalizerFormatter
 {
     /**
      * Translates Monolog log levels to Wildfire levels.
+	 * 将Monolog日志级别转换为Wildfire级别
      *
      * @var array<Level, string>
      */
@@ -53,6 +54,7 @@ class WildfireFormatter extends NormalizerFormatter
         parent::__construct($dateFormat);
 
         // http headers do not like non-ISO-8559-1 characters
+		// http报头不喜欢非iso -8559-1字符
         $this->removeJsonEncodeOption(JSON_UNESCAPED_UNICODE);
     }
 
@@ -101,6 +103,7 @@ class WildfireFormatter extends NormalizerFormatter
         }
 
         // Create JSON object describing the appearance of the message in the console
+		// 创建描述控制台中消息外观的JSON对象
         $json = $this->toJson([
             [
                 'Type'  => $type,
@@ -112,6 +115,7 @@ class WildfireFormatter extends NormalizerFormatter
         ], $handleError);
 
         // The message itself is a serialization of the above JSON object + it's length
+		// 消息本身是上述JSON对象+其长度的序列化
         return sprintf(
             '%d|%s|',
             strlen($json),

@@ -21,6 +21,7 @@ use Monolog\Logger;
 
 /**
  * CouchDB handler
+ * CouchDB 处理器。
  *
  * @author Markus Bachmann <markus.bachmann@bachi.biz>
  */

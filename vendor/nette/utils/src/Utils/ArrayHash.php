@@ -44,6 +44,7 @@ class ArrayHash extends \stdClass implements \ArrayAccess, \Countable, \Iterator
 
 	/**
 	 * Returns an iterator over all items.
+	 * 返回所有项的迭代器
 	 * @return \Iterator<array-key, T>
 	 */
 	public function &getIterator(): \Iterator

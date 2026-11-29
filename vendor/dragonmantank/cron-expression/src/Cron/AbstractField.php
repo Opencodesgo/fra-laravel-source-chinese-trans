@@ -173,6 +173,7 @@ abstract class AbstractField implements FieldInterface
 
         // Steps larger than the range need to wrap around and be handled
         // slightly differently than smaller steps
+		// 大于范围的台阶需要绕行，并且处理方式与较小的台阶略有不同。
 
         // UPDATE - This is actually false. The C implementation will allow a
         // larger step as valid syntax, it never wraps around. It will stop
@@ -280,11 +281,13 @@ abstract class AbstractField implements FieldInterface
         $value = $this->convertLiterals($value);
 
         // All fields allow * as a valid value
+		// 所有字段都允许*作为有效值
         if ('*' === $value) {
             return true;
         }
 
         // Validate each chunk of a list individually
+		// 单独验证列表的每个块
         if (false !== strpos($value, ',')) {
             foreach (explode(',', $value) as $listItem) {
                 if (!$this->validate($listItem)) {
@@ -299,6 +302,7 @@ abstract class AbstractField implements FieldInterface
             [$range, $step] = explode('/', $value);
 
             // Don't allow numeric ranges
+			// 不允许使用数字范围
             if (is_numeric($range)) {
                 return false;
             }
@@ -331,6 +335,7 @@ abstract class AbstractField implements FieldInterface
         }
 
         // We should have a numeric by now, so coerce this into an integer
+		// 我们现在应该有一个数字，所以把它强制转换成一个整数。
         $value = (int) $value;
 
         return \in_array($value, $this->fullRange, true);

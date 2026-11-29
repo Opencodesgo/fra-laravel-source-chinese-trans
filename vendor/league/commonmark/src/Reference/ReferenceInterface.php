@@ -21,7 +21,7 @@ namespace League\CommonMark\Reference;
 
 /**
  * Link reference
- * 链引用
+ * 链引用。
  */
 interface ReferenceInterface
 {

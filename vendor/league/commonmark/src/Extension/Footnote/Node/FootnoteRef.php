@@ -1,6 +1,6 @@
 <?php
 /**
- * League，CommonMark，扩展，注脚，节点，脚注Ref
+ * League，CommonMark，扩展，注脚，节点，脚注 Ref
  */
 
 /*

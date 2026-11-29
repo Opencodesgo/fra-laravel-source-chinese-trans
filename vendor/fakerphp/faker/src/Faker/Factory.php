@@ -44,6 +44,7 @@ class Factory
         }
 
         // fallback to default locale
+		// 回退到默认区域设置
         if ($providerClass = self::findProviderClassname($provider, static::DEFAULT_LOCALE)) {
             return $providerClass;
         }

@@ -83,6 +83,7 @@ class SlackRecord
 
     /**
      * Dot separated list of fields to exclude from slack message. E.g. ['context.field1', 'extra.field2']
+	 * 点分隔的字段列表，以排除slack消息。
      * @var string[]
      */
     private $excludeFields;
@@ -128,6 +129,7 @@ class SlackRecord
     /**
      * Returns required data in format that Slack
      * is expecting.
+	 * 以 Slack 预期的格式返回所需数据
      *
      * @phpstan-param FormattedRecord $record
      * @phpstan-return mixed[]
@@ -211,6 +213,7 @@ class SlackRecord
     /**
      * Returns a Slack message attachment color associated with
      * provided level.
+	 * 返回与指定级别关联的 Slack 消息附件颜色
      */
     public function getAttachmentColor(int $level): string
     {

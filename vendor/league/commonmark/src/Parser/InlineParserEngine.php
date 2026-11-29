@@ -65,6 +65,7 @@ final class InlineParserEngine implements InlineParserEngineInterface
         $inlineParserContext = new InlineParserContext($cursor, $block, $this->referenceMap, $this->environment->getConfiguration()->get('max_delimiters_per_line'));
 
         // Have all parsers look at the line to determine what they might want to parse and what positions they exist at
+		// 让所有解析器都查看该行，以确定它们可能想要解析的内容以及它们存在的位置。
         foreach ($this->matchParsers($contents) as $matchPosition => $parsers) {
             $currentPosition = $cursor->getPosition();
             // We've already gone past this point
@@ -73,17 +74,20 @@ final class InlineParserEngine implements InlineParserEngineInterface
             }
 
             // We've skipped over some uninteresting text that should be added as a plain text node
+			// 我们已经跳过了一些应该作为纯文本节点添加的无趣文本。
             if ($currentPosition < $matchPosition) {
                 $cursor->advanceBy($matchPosition - $currentPosition);
                 $this->addPlainText($cursor->getPreviousText(), $block);
             }
 
             // We're now at a potential start - see which of the current parsers can handle it
+			// 我们现在处于一个潜在的开始-看看当前的哪些解析器可以处理它。
             $parsed = false;
             foreach ($parsers as [$parser, $matches]) {
                 \assert($parser instanceof InlineParserInterface);
                 if ($parser->parse($inlineParserContext->withMatches($matches))) {
                     // A parser has successfully handled the text at the given position; don't consider any others at this position
+					// 解析器已经成功地处理了给定位置的文本；在这个职位上不要考虑其他人。
                     $parsed = true;
                     break;
                 }
@@ -94,16 +98,19 @@ final class InlineParserEngine implements InlineParserEngineInterface
             }
 
             // Despite potentially being interested, nothing actually parsed text here, so add the current character and continue onwards
+			// 尽管可能感兴趣，但实际上这里没有解析文本，所以添加当前字符并继续。
             $this->addPlainText((string) $cursor->getCurrentCharacter(), $block);
             $cursor->advance();
         }
 
         // Add any remaining text that wasn't parsed
+		// 添加任何未解析的剩余文本
         if (! $cursor->isAtEnd()) {
             $this->addPlainText($cursor->getRemainder(), $block);
         }
 
         // Process any delimiters that were found
+		// 处理找到的所有分隔符
         $delimiterStack = $inlineParserContext->getDelimiterStack();
         $delimiterStack->processDelimiters(null, $this->environment->getDelimiterProcessors());
         $delimiterStack->removeAll();
@@ -148,20 +155,24 @@ final class InlineParserEngine implements InlineParserEngineInterface
             }
 
             // See if the parser's InlineParserMatch regex matched against any part of the string
+			// 查看解析器的InlineParserMatch regex是否与字符串的任何部分匹配
             if (! \preg_match_all($regex, $contents, $matches, \PREG_OFFSET_CAPTURE | \PREG_SET_ORDER)) {
                 continue;
             }
 
             // For each part that matched...
+			// 对于每一个匹配的部分…
             foreach ($matches as $match) {
                 if ($isMultibyte) {
                     // PREG_OFFSET_CAPTURE always returns the byte offset, not the char offset, which is annoying
+					// PREG_OFFSET_CAPTURE总是返回字节偏移量,而不是char偏移,这很烦人。
                     $offset = \mb_strlen(\substr($contents, 0, $match[0][1]), 'UTF-8');
                 } else {
                     $offset = \intval($match[0][1]);
                 }
 
                 // Remove the offsets, keeping only the matched text
+				// 删除偏移集,只保留匹配的文本。
                 $m = \array_column($match, 0);
 
                 if ($m === []) {
@@ -169,11 +180,13 @@ final class InlineParserEngine implements InlineParserEngineInterface
                 }
 
                 // Add this match to the list of character positions to stop at
+				// 将此匹配添加到字符位置列表中
                 $ret[$offset][] = [$parser, $m];
             }
         }
 
         // Sort matches by position so we visit them in order
+		// 按位置排序,以便我们访问它们。
         \ksort($ret);
 
         return $ret;

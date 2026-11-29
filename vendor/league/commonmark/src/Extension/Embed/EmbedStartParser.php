@@ -31,19 +31,23 @@ class EmbedStartParser implements BlockStartParserInterface
         }
 
         // 0-3 leading spaces are okay
+		// 0-3个空格是可以的
         $cursor->advanceToNextNonSpaceOrTab();
 
         // The line must begin with "https://"
+		// 该行必须以“https://”开头
         if (! str_starts_with($cursor->getRemainder(), 'https://')) {
             return BlockStart::none();
         }
 
         // A valid link must be found next
+		// 必须找到一个有效的链接
         if (($dest = LinkParserHelper::parseLinkDestination($cursor)) === null) {
             return BlockStart::none();
         }
 
         // Skip any trailing whitespace
+		// 跳过任何尾随空格
         $cursor->advanceToNextNonSpaceOrTab();
 
         // We must be at the end of the line; otherwise, this link was not by itself

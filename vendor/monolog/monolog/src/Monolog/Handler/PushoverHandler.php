@@ -21,7 +21,7 @@ use Psr\Log\LogLevel;
 
 /**
  * Sends notifications through the pushover api to mobile phones
- * 通过pushover api向移动电话发送通知
+ * 通过pushover api向移动电话发送通知。
  *
  * @author Sebastian Göttschkes <sebastian.goettschkes@googlemail.com>
  * @see    https://www.pushover.net/api
@@ -154,6 +154,7 @@ class PushoverHandler extends SocketHandler
     private function buildContent(array $record): string
     {
         // Pushover has a limit of 512 characters on title and message combined.
+		// Pushover的标题和消息组合限制为512个字符
         $maxMessageLength = 512 - strlen($this->title);
 
         $message = ($this->useFormattedMessage) ? $record['formatted'] : $record['message'];
@@ -178,13 +179,16 @@ class PushoverHandler extends SocketHandler
         }
 
         // First determine the available parameters
+		// 首先确定可用的参数
         $context = array_intersect_key($record['context'], $this->parameterNames);
         $extra = array_intersect_key($record['extra'], $this->parameterNames);
 
         // Least important info should be merged with subsequent info
+		// 最不重要的信息应该与后续信息合并
         $dataArray = array_merge($extra, $context, $dataArray);
 
         // Only pass sounds that are supported by the API
+		// 只有通过API支持的声音
         if (isset($dataArray['sound']) && !in_array($dataArray['sound'], $this->sounds)) {
             unset($dataArray['sound']);
         }

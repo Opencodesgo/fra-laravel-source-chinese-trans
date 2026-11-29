@@ -27,6 +27,7 @@ final class Container implements ContainerInterface
     /**
      * Create a container object with a set of definitions. The array value MUST
      * produce an object that implements Extension.
+	 * 创建一个包含一组定义的容器对象。数组值必须生成一个实现 Extension 接口的对象。
      *
      * @param array<string, callable|object|string> $definitions
      */

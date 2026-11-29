@@ -38,6 +38,7 @@ interface AddressExtension extends Extension
 
     /**
      * Randomly return a building number.
+	 * 随机返回一个建筑物编号
      */
     public function buildingNumber(): string;
 }

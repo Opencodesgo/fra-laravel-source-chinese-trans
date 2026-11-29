@@ -16,6 +16,7 @@ abstract class AssignOp extends Expr {
 
     /**
      * Constructs a compound assignment operation node.
+	 * 构造复合赋值操作节点
      *
      * @param Expr $var Variable
      * @param Expr $expr Expression

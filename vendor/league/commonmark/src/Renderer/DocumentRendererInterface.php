@@ -21,7 +21,7 @@ use League\CommonMark\Output\RenderedContentInterface;
 
 /**
  * Renders a parsed Document AST
- * 呈现已解析的文档AST
+ * 呈现已解析的文档AST。
  * 
  */
 interface DocumentRendererInterface extends MarkdownRendererInterface

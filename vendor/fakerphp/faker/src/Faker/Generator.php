@@ -663,6 +663,7 @@ class Generator
 	 * 要确保值符合某些标准，传递一个可调用对象来验证输出。
      *
      * The value validity is determined by a function passed as first argument.
+	 * 值的有效性由作为第一个参数传递的函数确定。
      *
      * <code>
      * $values = array();
@@ -799,6 +800,7 @@ class Generator
 
     /**
      * Get an actual blood type
+	 * 找一个真正的blood
      *
      * @example 'AB'
      */
@@ -820,6 +822,7 @@ class Generator
 
     /**
      * Get a full blood group
+	 * 得到一个完整的blood
      *
      * @example 'AB+'
      */
@@ -830,6 +833,7 @@ class Generator
 
     /**
      * Get a random EAN13 barcode.
+	 * 得到一个随机的EAN13条形码
      *
      * @example '4006381333931'
      */
@@ -840,6 +844,7 @@ class Generator
 
     /**
      * Get a random EAN8 barcode.
+	 * 得到一个随机的EAN8条码
      *
      * @example '73513537'
      */
@@ -850,6 +855,7 @@ class Generator
 
     /**
      * Get a random ISBN-10 code
+	 * 获取一个随机的ISBN-10代码
      *
      * @see http://en.wikipedia.org/wiki/International_Standard_Book_Number
      *
@@ -862,6 +868,7 @@ class Generator
 
     /**
      * Get a random ISBN-13 code
+	 * 得到一个随机的ISBN-13代码
      *
      * @see http://en.wikipedia.org/wiki/International_Standard_Book_Number
      *
@@ -885,6 +892,7 @@ class Generator
 
     /**
      * Returns a random number between 0 and 9
+	 * 返回0到9之间的随机数
      */
     public function randomDigit(): int
     {
@@ -893,6 +901,7 @@ class Generator
 
     /**
      * Generates a random digit, which cannot be $except
+	 * 生成一个随机数字,不能是$除外。
      */
     public function randomDigitNot($except): int
     {
@@ -901,6 +910,7 @@ class Generator
 
     /**
      * Returns a random number between 1 and 9
+	 * 返回1到9之间的随机数
      */
     public function randomDigitNotZero(): int
     {
@@ -909,6 +919,7 @@ class Generator
 
     /**
      * Return a random float number
+	 * 返回一个随机浮点数
      *
      * @example 48.8932
      */
@@ -923,6 +934,7 @@ class Generator
 
     /**
      * Returns a random integer with 0 to $nbDigits digits.
+	 * 返回一个从0到$nbDigits的随机整数。
      *
      * The maximum value returned is mt_getrandmax()
      *

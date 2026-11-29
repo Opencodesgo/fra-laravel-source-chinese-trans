@@ -16,9 +16,10 @@ namespace Carbon\Traits;
 
 /**
  * Trait Week.
- * 星期特征
+ * 星期特征。
  *
  * week and ISO week number, year and count in year.
+ * 周和ISO周数，年和年计数。
  *
  * Depends on the following properties:
  *
@@ -44,6 +45,7 @@ trait Week
      * Set/get the week number of year using given first day of week and first
      * day of year included in the first week. Or use ISO format if no settings
      * given.
+	 * 根据给定的周起始日和年份起始日，获取该周的周数（包含第一周的起始日）。如果未指定设置，则使用ISO格式。
      *
      * @param int|null $year      if null, act as a getter, if not null, set the year and return current instance.
      * @param int|null $dayOfWeek first date of week from 0 (Sunday) to 6 (Saturday)
@@ -64,6 +66,7 @@ trait Week
      * Set/get the week number of year using given first day of week and first
      * day of year included in the first week. Or use US format if no settings
      * given (Sunday / Jan 6).
+	 * 根据给定的周起始日和年份起始日（包含第一周），获取该年的周数。如果未指定设置，则使用美国格式（星期日/1月6日）。
      *
      * @param int|null $year      if null, act as a getter, if not null, set the year and return current instance.
      * @param int|null $dayOfWeek first date of week from 0 (Sunday) to 6 (Saturday)
@@ -127,6 +130,7 @@ trait Week
      * Get the number of weeks of the current week-year using given first day of week and first
      * day of year included in the first week. Or use ISO format if no settings
      * given.
+	 * 根据给定的每周起始日和每年起始日（包含第一周），获取当前年份中当周的周数。如果未提供设置，则使用ISO格式。
      *
      * @param int|null $dayOfWeek first date of week from 0 (Sunday) to 6 (Saturday)
      * @param int|null $dayOfYear first day of year included in the week #1
@@ -145,6 +149,7 @@ trait Week
      * Get the number of weeks of the current week-year using given first day of week and first
      * day of year included in the first week. Or use US format if no settings
      * given (Sunday / Jan 6).
+	 * 根据给定的每周第一天和当年第一周的第一天，获取当前年份中当周的周数。如果未指定设置，则使用美国格式（星期日 / 1月6日）。
      *
      * @param int|null $dayOfWeek first date of week from 0 (Sunday) to 6 (Saturday)
      * @param int|null $dayOfYear first day of year included in the week #1
@@ -174,6 +179,7 @@ trait Week
      * Get/set the week number using given first day of week and first
      * day of year included in the first week. Or use US format if no settings
      * given (Sunday / Jan 6).
+	 * 根据给定的周开始日和第一周包含的年份起始日来获取/设置周数。如果未指定设置，则使用美国格式（星期日 / 1月6日）。
      *
      * @param int|null $week
      * @param int|null $dayOfWeek
@@ -205,6 +211,7 @@ trait Week
      * Get/set the week number using given first day of week and first
      * day of year included in the first week. Or use ISO format if no settings
      * given.
+	 * 根据给定的周开始日和第一周包含的年份开始日来获取/设置周数。如果未提供设置，则使用ISO格式。
      *
      * @param int|null $week
      * @param int|null $dayOfWeek

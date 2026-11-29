@@ -53,5 +53,6 @@ final class AutolinkParser implements InlineParserInterface
         }
 
         return false; // This should never happen
+		// 这绝不可能发生
     }
 }

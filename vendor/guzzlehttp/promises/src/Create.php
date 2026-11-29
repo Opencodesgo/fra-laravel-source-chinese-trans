@@ -1,6 +1,6 @@
 <?php
 /**
- * GuzzleHttp，Promise，创造
+ * GuzzleHttp，Promise，创建
  */
 
 declare(strict_types=1);
@@ -22,6 +22,7 @@ final class Create
         }
 
         // Return a Guzzle promise that shadows the given promise.
+		// 返回一个Guzzle承诺，它会遮蔽给定的承诺。
         if (is_object($value) && method_exists($value, 'then')) {
             $wfn = method_exists($value, 'wait') ? [$value, 'wait'] : null;
             $cfn = method_exists($value, 'cancel') ? [$value, 'cancel'] : null;
@@ -37,6 +38,7 @@ final class Create
     /**
      * Creates a rejected promise for a reason if the reason is not a promise.
      * If the provided reason is a promise, then it is returned as-is.
+	 * 如果原因不是一个承诺,就会产生一个被拒绝的承诺。如果提供的理由是一个承诺,那么它就会被返回。
      *
      * @param mixed $reason Promise or reason.
      */

@@ -51,9 +51,10 @@ final class Message
 
     /**
      * Get a short summary of the message body.
-	 * 获取消息主体的简短摘要
+	 * 获取消息主体的简短摘要。
      *
      * Will return `null` if the response is not printable.
+	 * 如果响应不打印,将返回“null”。
      *
      * @param MessageInterface $message    The message to get the body summary
      * @param int              $truncateAt The maximum allowed size of the summary
@@ -82,6 +83,7 @@ final class Message
 
         // Matches any printable character, including unicode characters:
         // letters, marks, numbers, punctuation, spacing, and separators.
+		// 匹配任何可打印字符,包括unicode字符:字母、标记、数字、标点符号、间距和分隔符。
         if (preg_match('/[^\pL\pM\pN\pP\pS\pZ\n\r\t]/u', $summary) !== 0) {
             return null;
         }
@@ -91,10 +93,11 @@ final class Message
 
     /**
      * Attempts to rewind a message body and throws an exception on failure.
-	 * 尝试倒带消息体并在失败时抛出异常
+	 * 尝试倒带消息体并在失败时抛出异常。
      *
      * The body of the message will only be rewound if a call to `tell()`
      * returns a value other than `0`.
+	 * 如果打电话给“tell()”,消息的正文将被重新包装“返回除0以外的值。”
      *
      * @param MessageInterface $message Message to rewind
      *
@@ -111,11 +114,12 @@ final class Message
 
     /**
      * Parses an HTTP message into an associative array.
-	 * 将HTTP消息解析为关联数组
+	 * 将HTTP消息解析为关联数组。
      *
      * The array contains the "start-line" key containing the start line of
      * the message, "headers" key containing an associative array of header
      * array values, and a "body" key containing the body of the message.
+	 * 该数组包含“起跑线”键,其中包含消息的启动行、包含关联数组值的关联数组的“header”密钥,以及包含消息主体的“body”键。
      *
      * @param string $message HTTP request or response to parse.
      */
@@ -145,6 +149,7 @@ final class Message
 
         if (preg_match("/(?:^HTTP\/|^[A-Z]+ \S+ HTTP\/)(\d+(?:\.\d+)?)/i", $startLine, $matches) && $matches[1] === '1.0') {
             // Header folding is deprecated for HTTP/1.1, but allowed in HTTP/1.0
+			// 在HTTP / 1.1中被弃用头折叠,但在HTTP / 1.0中允许使用
             $rawHeaders = preg_replace(Rfc7230::HEADER_FOLD_REGEX, ' ', $rawHeaders);
         }
 
@@ -152,6 +157,7 @@ final class Message
         $count = preg_match_all(Rfc7230::HEADER_REGEX, $rawHeaders, $headerLines, PREG_SET_ORDER);
 
         // If these aren't the same, then one line didn't match and there's an invalid header.
+		// 如果这些不相同,那么一行就不匹配,还有一个无效的头。
         if ($count !== substr_count($rawHeaders, "\n")) {
             // Folding is deprecated, see https://datatracker.ietf.org/doc/html/rfc7230#section-3.2.4
             if (preg_match(Rfc7230::HEADER_FOLD_REGEX, $rawHeaders)) {
@@ -185,12 +191,14 @@ final class Message
     {
         $hostKey = array_filter(array_keys($headers), function ($k) {
             // Numeric array keys are converted to int by PHP.
+			// 数字数组键被PHP转换成int
             $k = (string) $k;
 
             return strtolower($k) === 'host';
         });
 
         // If no host is found, then a full URI cannot be constructed.
+		// 如果没有找到主机,则不能构建完整的URI。
         if (!$hostKey) {
             return $path;
         }
@@ -240,6 +248,7 @@ final class Message
         // According to https://datatracker.ietf.org/doc/html/rfc7230#section-3.1.2
         // the space between status-code and reason-phrase is required. But
         // browsers accept responses without space and reason as well.
+		// 但浏览器也会接受没有空间和原因的响应
         if (!preg_match('/^HTTP\/.* [0-9]{3}( .*|$)/', $data['start-line'])) {
             throw new \InvalidArgumentException('Invalid response string: '.$data['start-line']);
         }

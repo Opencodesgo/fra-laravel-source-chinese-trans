@@ -15,6 +15,7 @@ use Psr\Http\Message\StreamInterface;
  *
  * Allows for easy testing and extension of a provided stream without needing
  * to create a concrete class for a simple extension point.
+ * 允许简单的测试和扩展一个提供的流,而不需要为一个简单的扩展点创建一个具体的类。
  */
 #[\AllowDynamicProperties]
 final class FnStream implements StreamInterface
@@ -66,6 +67,7 @@ final class FnStream implements StreamInterface
 
     /**
      * An unserialize would allow the __destruct to run when the unserialized value goes out of scope.
+	 * 一个未序列化将允许在未序列化值超出范围时运行的__销毁
      *
      * @throws \LogicException
      */
@@ -77,6 +79,7 @@ final class FnStream implements StreamInterface
     /**
      * Adds custom functionality to an underlying stream by intercepting
      * specific method calls.
+	 * 通过拦截特定的方法调用将自定义功能添加到底层流。
      *
      * @param StreamInterface         $stream  Stream to decorate
      * @param array<string, callable> $methods Hash of method name to a closure
@@ -87,6 +90,7 @@ final class FnStream implements StreamInterface
     {
         // If any of the required methods were not provided, then simply
         // proxy to the decorated stream.
+		// 如果没有提供所需的方法,那么只需代理到装饰的流。
         foreach (array_diff(self::SLOTS, array_keys($methods)) as $diff) {
             /** @var callable $callable */
             $callable = [$stream, $diff];

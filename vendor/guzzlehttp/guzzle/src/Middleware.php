@@ -21,10 +21,11 @@ final class Middleware
 {
     /**
      * Middleware that adds cookies to requests.
-	 * 向请求添加cookie的中间件
+	 * 向请求添加cookie的中间件。
      *
      * The options array must be set to a CookieJarInterface in order to use
      * cookies. This is typically handled for you by a client.
+	 * 必须将选项数组设置为 CookieJarInterface，才能使用 cookie。通常由客户端为您自动处理此问题。
      *
      * @return callable Returns a function that accepts the next handler.
      */
@@ -55,6 +56,7 @@ final class Middleware
     /**
      * Middleware that throws exceptions for 4xx or 5xx responses when the
      * "http_errors" request option is set to true.
+	 * 当“http_error”请求选项设置为true时,中间件将为4xx或5xx的响应抛出异常。
      *
      * @param BodySummarizerInterface|null $bodySummarizer The body summarizer to use in exception messages.
      *
@@ -127,12 +129,14 @@ final class Middleware
 
     /**
      * Middleware that invokes a callback before and after sending a request.
-	 * 在发送请求之前和之后调用回调的中间件
+	 * 在发送请求之前和之后调用回调的中间件。
      *
      * The provided listener cannot modify or alter the response. It simply
      * "taps" into the chain to be notified before returning the promise. The
      * before listener accepts a request and options array, and the after
      * listener accepts a request, options array, and response promise.
+	 * 提供的侦听器不能修改或更改响应。在返回承诺之前,它只是“水龙头”进入链条。
+	 * 在侦听器接受请求和选项数组之前,侦听器接受请求、选项数组和响应承诺。
      *
      * @param callable $before Function to invoke before forwarding the request.
      * @param callable $after  Function invoked after forwarding.
@@ -172,9 +176,11 @@ final class Middleware
     /**
      * Middleware that retries requests based on the boolean result of
      * invoking the provided "decider" function.
+	 * 重新尝试请求的中间件,基于调用提供的“解码器”函数的布尔值。
      *
      * If no delay function is provided, a simple implementation of exponential
      * backoff will be utilized.
+	 * 如果没有提供延迟函数,则将使用一个简单的指数后退实现。
      *
      * @param callable $decider Function that accepts the number of retries,
      *                          a request, [response], and [exception] and
@@ -194,6 +200,7 @@ final class Middleware
     /**
      * Middleware that logs requests, responses, and errors using a message
      * formatter.
+	 * 使用消息格式化器记录请求、响应和错误的中间件。
      *
      * @phpstan-param \Psr\Log\LogLevel::* $logLevel  Level at which to log requests.
      *
@@ -206,6 +213,7 @@ final class Middleware
     public static function log(LoggerInterface $logger, $formatter, string $logLevel = 'info'): callable
     {
         // To be compatible with Guzzle 7.1.x we need to allow users to pass a MessageFormatter
+		// 与Guzzle 7.1兼容。我们需要允许用户通过消息格式化程序。
         if (!$formatter instanceof MessageFormatter && !$formatter instanceof MessageFormatterInterface) {
             throw new \LogicException(sprintf('Argument 2 to %s::log() must be of type %s', self::class, MessageFormatterInterface::class));
         }
@@ -234,6 +242,7 @@ final class Middleware
     /**
      * This middleware adds a default content-type if possible, a default
      * content-length or transfer-encoding header, and the expect header.
+	 * 这个中间件添加了一个默认的内容-类型,如果可能的话,默认的内容长度或转换编码头,以及预期的头。
      */
     public static function prepareBody(): callable
     {
@@ -245,6 +254,7 @@ final class Middleware
     /**
      * Middleware that applies a map function to the request before passing to
      * the next handler.
+	 * 在传递到下一个处理程序之前,中间件将映射函数应用于请求。
      *
      * @param callable $fn Function that accepts a RequestInterface and returns
      *                     a RequestInterface.

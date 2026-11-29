@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 
 /**
- * Monolog，格式化，行格式化处理	(输出为单行字符串)
+ * Monolog，格式化，行格式化处理(输出为单行字符串)
  */
 
 /*
@@ -19,7 +19,7 @@ use Monolog\Utils;
 
 /**
  * Formats incoming records into a one-line string
- * 将传入的记录格式化为一行字符串
+ * 将传入的记录格式化为一行字符串。
  *
  * This is especially useful for logging to files
  *

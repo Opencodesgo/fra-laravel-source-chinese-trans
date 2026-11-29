@@ -42,8 +42,10 @@ final class DashParser implements InlineParserInterface
         $enCount = 0;
         $emCount = 0;
         if ($count % 3 === 0) { // If divisible by 3, use all em dashes
+		// 如果能被3整除，则使用所有的破折号。
             $emCount = (int) ($count / 3);
         } elseif ($count % 2 === 0) { // If divisible by 2, use all en dashes
+		// 如果能被2整除，则全部使用连号。
             $enCount = (int) ($count / 2);
         } elseif ($count % 3 === 2) { // If 2 extra dashes, use en dash for last 2; em dashes for rest
             $emCount = (int) (($count - 2) / 3);

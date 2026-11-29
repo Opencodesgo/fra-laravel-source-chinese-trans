@@ -119,6 +119,7 @@ final class Utils
      *
      * This method reads the entire stream to calculate a rolling hash, based
      * on PHP's `hash_init` functions.
+	 * 该方法通过PHP的hash_init函数读取整个流来计算滚动散列。
      *
      * @param StreamInterface $stream    Stream to calculate the hash for
      * @param string          $algo      Hash algorithm (e.g. md5, crc32, etc)
@@ -151,6 +152,7 @@ final class Utils
      *
      * This method is useful for reducing the number of clones needed to mutate
      * a message.
+	 * 这种方法有助于减少突变所需的克隆数量。
      *
      * The changes can be one of:
      * - method: (string) Changes the HTTP method.
@@ -176,6 +178,7 @@ final class Utils
             $uri = $request->getUri();
         } else {
             // Remove the host header if one is on the URI
+			// 如果一个在URI上,则删除主头。
             if ($host = $changes['uri']->getHost()) {
                 $changes['set_headers']['Host'] = $host;
 
@@ -251,6 +254,7 @@ final class Utils
             }
             $buffer .= $byte;
             // Break when a new line is found or the max length - 1 is reached
+			// 当找到一条新的行或最大长度- 1时,断开。
             if ($byte === "\n" || ++$size === $maxLength - 1) {
                 break;
             }
@@ -276,11 +280,12 @@ final class Utils
 
     /**
      * Create a new stream based on the input type.
-	 * 基于输入类型创建一个新的流
+	 * 基于输入类型创建一个新的流。
      *
      * Options is an associative array that can contain the following keys:
      * - metadata: Array of custom metadata.
      * - size: Size of the stream.
+	 * 选项是一个关联数组,它可以包含以下键:-元数据:自定义元数据数组。-大小:流的大小。
      *
      * This method accepts the following `$resource` types:
      * - `Psr\Http\Message\StreamInterface`: Returns the value as-is.
@@ -326,6 +331,7 @@ final class Utils
                 /*
                  * The 'php://input' is a special stream with quirks and inconsistencies.
                  * We avoid using that stream by reading it into php://temp
+				 * “php://input”是一个带有怪癖和不一致的特殊流。我们避免使用该流来读取它到php://temp
                  */
 
                 /** @var resource $resource */
@@ -368,10 +374,11 @@ final class Utils
 
     /**
      * Safely opens a PHP stream resource using a filename.
-	 * 使用文件名安全地打开PHP流资源
+	 * 使用文件名安全地打开PHP流资源。
      *
      * When fopen fails, PHP normally raises a warning. This function adds an
      * error handler that checks for errors and throws an exception instead.
+	 * 当fopen失败时,PHP通常会发出警告。这个函数会添加一个错误处理程序来检查错误并抛出一个异常。
      *
      * @param string $filename File to open
      * @param string $mode     Mode used to open the file
@@ -418,11 +425,12 @@ final class Utils
 
     /**
      * Safely gets the contents of a given stream.
-	 * 安全地获取给定流的内容
+	 * 安全地获取给定流的内容。
      *
      * When stream_get_contents fails, PHP normally raises a warning. This
      * function adds an error handler that checks for errors and throws an
      * exception instead.
+	 * 当stream_get_contents失败时,PHP通常会发出警告。这个函数会添加一个错误处理程序来检查错误并抛出一个异常。
      *
      * @param resource $stream
      *
@@ -466,11 +474,13 @@ final class Utils
 
     /**
      * Returns a UriInterface for the given value.
-	 * 返回给定值的UriInterface
+	 * 返回给定值的UriInterface。
      *
      * This function accepts a string or UriInterface and returns a
      * UriInterface for the given value. If the value is already a
      * UriInterface, it is returned as-is.
+	 * 这个函数接受一个字符串或UriInterface,并返回给定值的UriInterface。
+	 * 如果值已经是一个UriInterface,它就会被返回。
      *
      * @param string|UriInterface $uri
      *

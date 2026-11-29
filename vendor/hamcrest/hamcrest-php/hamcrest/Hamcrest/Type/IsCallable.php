@@ -1,4 +1,8 @@
 <?php
+/**
+ * Hamcrest，类型，是否可调用
+ */
+
 namespace Hamcrest\Type;
 
 /*
@@ -8,12 +12,14 @@ use Hamcrest\Core\IsTypeOf;
 
 /**
  * Tests whether the value is callable.
+ * 测试该值是否可调用。
  */
 class IsCallable extends IsTypeOf
 {
 
     /**
      * Creates a new instance of IsCallable
+	 * 创建一个新的IsCallable实例
      */
     public function __construct()
     {
@@ -27,6 +33,7 @@ class IsCallable extends IsTypeOf
 
     /**
      * Is the value callable?
+	 * 该值是否可调用？
      *
      * @factory
      */

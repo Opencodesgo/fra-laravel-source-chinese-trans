@@ -1,6 +1,6 @@
 <?php
 /**
- * League，CommonMark，Github 风味的Markdown转换器
+ * League，CommonMark，Github 风味的 Markdown转换器
  */
 
 declare(strict_types=1);

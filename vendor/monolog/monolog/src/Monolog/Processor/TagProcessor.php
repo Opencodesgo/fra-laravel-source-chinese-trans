@@ -17,7 +17,7 @@ namespace Monolog\Processor;
 
 /**
  * Adds a tags array into record
- * 将标签数组添加到记录中
+ * 将标签数组添加到记录中。
  *
  * @author Martijn Riemers
  */

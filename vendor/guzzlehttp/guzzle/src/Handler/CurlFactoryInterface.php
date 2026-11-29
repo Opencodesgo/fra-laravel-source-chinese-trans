@@ -25,6 +25,7 @@ interface CurlFactoryInterface
 	 * 释放一个简单句柄，允许它被重用或关闭。
      *
      * This function must call unset on the easy handle's "handle" property.
+	 * 这个函数必须调用简单句柄的“handle”属性的unset。
      */
     public function release(EasyHandle $easy): void;
 }

@@ -1,5 +1,9 @@
 <?php declare(strict_types=1);
 
+/**
+ * PhpParser，节点，名称，相关的
+ */
+
 namespace PhpParser\Node\Name;
 
 class Relative extends \PhpParser\Node\Name {

@@ -30,6 +30,7 @@ final class BacktickParser implements InlineParserInterface
 {
     /**
      * Max bound for backtick code span delimiters.
+	 * 为backtick代码跨越分隔符
      *
      * @see https://github.com/commonmark/cmark/commit/8ed5c9d
      */
@@ -76,6 +77,7 @@ final class BacktickParser implements InlineParserInterface
         }
 
         // If we got here, we didn't match a closing backtick sequence
+		// 如果我们在这里,我们没有匹配一个关闭的后挠性序列。
         $cursor->restoreState($previousState);
         $inlineContext->getContainer()->appendChild(new Text($ticks));
 
@@ -84,9 +86,11 @@ final class BacktickParser implements InlineParserInterface
 
     /**
      * Locates the matching closer for a backtick code span.
+	 * 将匹配的匹配位置定位为backtick代码span。
      *
      * Leverages some caching to avoid traversing the same cursor multiple times when
      * we've already seen all the potential backtick closers.
+	 * 利用了一些缓存机制，避免在已经看到所有可能的反引号闭合符时，再次遍历相同的游标。
      *
      * @see https://github.com/commonmark/cmark/commit/8ed5c9d
      *
@@ -98,6 +102,7 @@ final class BacktickParser implements InlineParserInterface
     private function findMatchingTicks(int $openTickLength, Cursor $cursor): bool
     {
         // Reset the seenBackticks cache if this is a new cursor
+		// 如果这是一个新光标,请重置seenbacktick缓存。
         if ($this->lastCursor === null || $this->lastCursor->get() !== $cursor) {
             $this->seenBackticks     = [];
             $this->lastCursor        = \WeakReference::create($cursor);
@@ -109,6 +114,7 @@ final class BacktickParser implements InlineParserInterface
         }
 
         // Return if we already know there's no closer
+		// 如果我们已经知道没有更靠近的地方,那就返回吧。
         if ($this->lastCursorScanned && isset($this->seenBackticks[$openTickLength]) && $this->seenBackticks[$openTickLength] <= $cursor->getPosition()) {
             return false;
         }
@@ -117,17 +123,20 @@ final class BacktickParser implements InlineParserInterface
             $numTicks = \strlen($ticks);
 
             // Did we find the closer?
+			// 我们找到更近了吗?
             if ($numTicks === $openTickLength) {
                 return true;
             }
 
             // Store position of closer
+			// 近距离存储位置
             if ($numTicks <= self::MAX_BACKTICKS) {
                 $this->seenBackticks[$numTicks] = $cursor->getPosition() - $numTicks;
             }
         }
 
         // Got through whole input without finding closer
+		// 没有找到更近的人就完成了整个输入
         $this->lastCursorScanned = true;
 
         return false;

@@ -46,6 +46,7 @@ class CachingIterator extends \CachingIterator implements \Countable
 
 	/**
 	 * Is the current element the first one?
+	 * 当前元素是第一个元素吗？
 	 */
 	public function isFirst(?int $gridWidth = null): bool
 	{
@@ -55,6 +56,7 @@ class CachingIterator extends \CachingIterator implements \Countable
 
 	/**
 	 * Is the current element the last one?
+	 * 当前元素是最后一个元素吗？
 	 */
 	public function isLast(?int $gridWidth = null): bool
 	{
@@ -64,6 +66,7 @@ class CachingIterator extends \CachingIterator implements \Countable
 
 	/**
 	 * Is the iterator empty?
+	 * 迭代器为空吗？
 	 */
 	public function isEmpty(): bool
 	{
@@ -73,6 +76,7 @@ class CachingIterator extends \CachingIterator implements \Countable
 
 	/**
 	 * Is the counter odd?
+	 * 计数器是奇数吗？
 	 */
 	public function isOdd(): bool
 	{
@@ -82,6 +86,7 @@ class CachingIterator extends \CachingIterator implements \Countable
 
 	/**
 	 * Is the counter even?
+	 * 柜台相等吗？
 	 */
 	public function isEven(): bool
 	{
@@ -91,6 +96,7 @@ class CachingIterator extends \CachingIterator implements \Countable
 
 	/**
 	 * Returns the counter.
+	 * 返回计数器
 	 */
 	public function getCounter(): int
 	{
@@ -129,6 +135,7 @@ class CachingIterator extends \CachingIterator implements \Countable
 
 	/**
 	 * Rewinds the Iterator.
+	 * 倒回迭代器
 	 */
 	public function rewind(): void
 	{
@@ -139,6 +146,7 @@ class CachingIterator extends \CachingIterator implements \Countable
 
 	/**
 	 * Returns the next key.
+	 * 返回下一个键
 	 */
 	public function getNextKey(): mixed
 	{

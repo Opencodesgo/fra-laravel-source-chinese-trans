@@ -17,7 +17,7 @@ interface TargetClassInterface
 {
     /**
      * Returns a new instance of the current TargetClassInterface's implementation.
-	 * 返回当前TargetClassInterface实现的新实例。
+	 * 返回当前TargetClassInterface实现的新实例
      *
      * @param class-string $name
      *
@@ -76,6 +76,7 @@ interface TargetClassInterface
     /**
      * Returns whether the targetClass has
      * an internal ancestor.
+	 * 返回目标类是否有一个内部祖先
      *
      * @return bool
      */
@@ -84,6 +85,7 @@ interface TargetClassInterface
     /**
      * Returns whether the targetClass is in
      * the passed interface.
+	 * 返回目标类是否在传递接口中
      *
      * @param class-string|string $interface
      *

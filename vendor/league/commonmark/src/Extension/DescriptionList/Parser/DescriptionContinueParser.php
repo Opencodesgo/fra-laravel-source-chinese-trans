@@ -45,6 +45,7 @@ final class DescriptionContinueParser extends AbstractBlockContinueParser
         if ($cursor->isBlank()) {
             if ($this->block->firstChild() === null) {
                 // Blank line after empty item
+				// 空项后的空白线
                 return BlockContinue::none();
             }
 

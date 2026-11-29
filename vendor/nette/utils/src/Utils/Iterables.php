@@ -18,7 +18,7 @@ use function is_array;
 
 /**
  * Utilities for iterables.
- * 可迭代对象的实用程序
+ * 可迭代对象的实用程序。
  */
 final class Iterables
 {
@@ -76,6 +76,7 @@ final class Iterables
 
 	/**
 	 * Returns the key of first item (matching the specified predicate if given). If there is no such item, it returns result of invoking $else or null.
+	 * 返回第一项的键值（如果给定则匹配指定的谓词）。如果没有这样的项，则返回调用$else或null的结果。
 	 * @template K
 	 * @template V
 	 * @param  iterable<K, V>  $iterable
@@ -95,7 +96,7 @@ final class Iterables
 
 	/**
 	 * Tests whether at least one element in the iterator passes the test implemented by the provided function.
-	 * 测试迭代器中是否至少有一个元素通过所提供函数实现的测试。
+	 * 测试迭代器中是否至少有一个元素通过所提供函数实现的测试
 	 * @template K
 	 * @template V
 	 * @param  iterable<K, V>  $iterable
@@ -133,6 +134,7 @@ final class Iterables
 
 	/**
 	 * Iterator that filters elements according to a given $predicate. Maintains original keys.
+	 * 根据给定的$predicate过滤元素的迭代器。维护原始密钥。
 	 * @template K
 	 * @template V
 	 * @param  iterable<K, V>  $iterable
@@ -151,6 +153,7 @@ final class Iterables
 
 	/**
 	 * Iterator that transforms values by calling $transformer. Maintains original keys.
+	 * 通过调用$transformer转换值的迭代器。维护原始密钥。
 	 * @template K
 	 * @template V
 	 * @template R
@@ -168,6 +171,7 @@ final class Iterables
 
 	/**
 	 * Iterator that transforms keys and values by calling $transformer. If it returns null, the element is skipped.
+	 * 通过调用$transformer转换键和值的迭代器。如果返回null，则跳过该元素。
 	 * @template K
 	 * @template V
 	 * @template ResV
@@ -190,6 +194,7 @@ final class Iterables
 	/**
 	 * Wraps around iterator and caches its keys and values during iteration.
 	 * This allows the data to be re-iterated multiple times.
+	 * 环绕迭代器，并在迭代过程中缓存其键和值。这使得数据可以被多次重新迭代。
 	 * @template K
 	 * @template V
 	 * @param  iterable<K, V>  $iterable

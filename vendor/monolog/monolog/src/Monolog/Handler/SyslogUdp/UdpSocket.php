@@ -65,6 +65,7 @@ class UdpSocket
         $domain = AF_INET;
         $protocol = SOL_UDP;
         // Check if we are using unix sockets.
+		// 检查我们是否正在使用unix套接字
         if ($this->port === 0) {
             $domain = AF_UNIX;
             $protocol = IPPROTO_IP;

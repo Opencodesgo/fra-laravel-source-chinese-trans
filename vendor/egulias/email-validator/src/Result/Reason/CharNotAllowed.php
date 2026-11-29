@@ -1,6 +1,6 @@
 <?php
 /**
- * Egulias，EmailValidator，结果，原因，不允许Char
+ * Egulias，EmailValidator，结果，原因，不允许 Char
  */
 
 namespace Egulias\EmailValidator\Result\Reason;

@@ -61,6 +61,7 @@ class TokenStream {
 	 * 检查该位置前面是否有某种token类型。
      *
      * During this check whitespace and comments are skipped.
+	 * 在此检查期间，空格和注释将被跳过。
      *
      * @param int $pos Position before which the token should occur
      * @param int|string $expectedTokenType Token to check for
@@ -87,6 +88,7 @@ class TokenStream {
 	 * 检查该位置是否直接后跟某种token类型。
      *
      * During this check whitespace and comments are skipped.
+	 * 在此检查期间，空格和注释将被跳过。
      *
      * @param int $pos Position after which the token should occur
      * @param int|string $expectedTokenType Token to check for
@@ -119,6 +121,7 @@ class TokenStream {
 
         if (!$tokens[$pos]->is($skipTokenType)) {
             // Shouldn't happen. The skip token MUST be there
+			// 不应该发生的。跳过令牌必须在那里。
             throw new \Exception('Encountered unexpected token');
         }
         $pos--;
@@ -137,6 +140,7 @@ class TokenStream {
 
         if (!$tokens[$pos]->is($skipTokenType)) {
             // Shouldn't happen. The skip token MUST be there
+			// 不应该发生的。跳过令牌必须在那里。
             throw new \Exception('Encountered unexpected token');
         }
         $pos++;
@@ -278,12 +282,14 @@ class TokenStream {
                 } elseif ($i === 1 && $this->tokens[0]->id === \T_OPEN_TAG &&
                           $this->tokens[0]->text[\strlen($this->tokens[0]->text) - 1] === "\n") {
                     // Special case: Newline at the end of opening tag followed by whitespace.
+					// 特殊情况：在开始标记的末尾换行，后跟空白。
                     $indent = $this->getIndent($content, $tabWidth);
                 }
             }
         }
 
         // Add a sentinel for one past end of the file
+		// 为文件的过去一端添加一个哨兵
         $indentMap[] = $indent;
 
         return $indentMap;

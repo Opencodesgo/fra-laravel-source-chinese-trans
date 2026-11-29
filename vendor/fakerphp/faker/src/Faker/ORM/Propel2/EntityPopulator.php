@@ -1,4 +1,7 @@
 <?php
+/**
+ * Faker，ORM，Propel2，填实体填充器充器
+ */
 
 namespace Faker\ORM\Propel2;
 
@@ -7,6 +10,7 @@ use Propel\Runtime\Map\ColumnMap;
 
 /**
  * Service class for populating a table through a Propel ActiveRecord class.
+ * 用于通过Propel ActiveRecord类填充表的服务类。
  */
 class EntityPopulator
 {
@@ -186,6 +190,7 @@ class EntityPopulator
 
     /**
      * Insert one new record using the Entity class.
+	 * 使用Entity类插入一条新记录
      */
     public function execute($con, $insertedEntities)
     {

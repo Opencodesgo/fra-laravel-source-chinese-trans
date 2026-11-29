@@ -1,6 +1,6 @@
 <?php
 /**
- * DeepCopy，类型过滤器，Spl，替换过滤器
+ * DeepCopy，类型过滤器，替换过滤器
  */
 
 namespace DeepCopy\TypeFilter;

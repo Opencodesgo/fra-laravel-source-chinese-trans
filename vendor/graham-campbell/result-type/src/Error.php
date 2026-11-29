@@ -88,6 +88,7 @@ final class Error extends Result
 
     /**
      * Flat map over the success value.
+	 * 平面映射超过成功值
      *
      * @template S
      * @template F
@@ -104,6 +105,7 @@ final class Error extends Result
 
     /**
      * Get the error option value.
+	 * 获取错误选项值
      *
      * @return \PhpOption\Option<E>
      */

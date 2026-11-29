@@ -44,6 +44,7 @@ final class NumberFootnotesListener
                 /*
                  * Reference is used again, we need to point
                  * to the same footnote. But with a different ID
+				 * 再次引用时，我们需要指向同一个脚注，但使用不同的ID。
                  */
                 $counter             = $usedCounters[$label];
                 $label              .= '__' . ++$usedLabels[$label];
@@ -59,12 +60,14 @@ final class NumberFootnotesListener
             );
 
             // Override reference with numeric link
+			// 用数字链接重写引用
             $node->setReference($newReference);
             $document->getReferenceMap()->add($newReference);
 
             /*
              * Store created references in document for
              * creating FootnoteBackrefs
+			 * 在文档中创建参考，用于生成脚注反向引用。
              */
             $document->data->append($existingReference->getDestination(), $newReference);
 

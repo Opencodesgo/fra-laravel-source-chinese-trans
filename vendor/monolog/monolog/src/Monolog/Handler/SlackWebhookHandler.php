@@ -22,7 +22,7 @@ use Monolog\Handler\Slack\SlackRecord;
 
 /**
  * Sends notifications through Slack Webhooks
- * 通过Slack Webhooks发送通知
+ * 通过Slack Webhooks发送通知。
  *
  * @author Haralan Dobrev <hkdobrev@gmail.com>
  * @see    https://api.slack.com/incoming-webhooks
@@ -38,7 +38,7 @@ class SlackWebhookHandler extends AbstractProcessingHandler
 
     /**
      * Instance of the SlackRecord util class preparing data for Slack API.
-	 * 为Slack API准备数据的SlackRecord类的实例。
+	 * 为Slack API准备数据的SlackRecord类的实例
      * @var SlackRecord
      */
     private $slackRecord;

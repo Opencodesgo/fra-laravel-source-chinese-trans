@@ -41,6 +41,7 @@ class MountManager implements FilesystemOperator
     /**
      * It is not recommended to mount filesystems after creation because interacting
      * with the Mount Manager becomes unpredictable. Use this as an escape hatch.
+	 * 由于与mount Manager的交互变得不可预测,因此不建议在创建后安装文件系统。用这个作为逃生口。
      */
     public function dangerouslyMountFilesystems(string $key, FilesystemOperator $filesystem): void
     {

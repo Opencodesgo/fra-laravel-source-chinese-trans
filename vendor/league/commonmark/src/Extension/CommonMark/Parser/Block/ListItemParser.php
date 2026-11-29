@@ -1,6 +1,6 @@
 <?php
 /**
- * League，CommonMark，扩展，共同标记，解析器，代码块，列解析器
+ * League，CommonMark，扩展，共同标记，解析器，代码块，列表项解析器
  */
 
 declare(strict_types=1);
@@ -54,6 +54,7 @@ final class ListItemParser extends AbstractBlockContinueParser
         if ($cursor->isBlank()) {
             if ($this->block->firstChild() === null) {
                 // Blank line after empty list item
+				// 空列表项后的空白行
                 return BlockContinue::none();
             }
 
@@ -80,6 +81,7 @@ final class ListItemParser extends AbstractBlockContinueParser
             $this->block->setEndLine($lastChild->getEndLine());
         } else {
             // Empty list item
+			// 空列表项
             $this->block->setEndLine($this->block->getStartLine());
         }
     }

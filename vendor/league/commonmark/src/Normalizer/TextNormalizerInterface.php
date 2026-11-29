@@ -18,7 +18,7 @@ namespace League\CommonMark\Normalizer;
 
 /**
  * Creates a normalized version of the given input text
- * 创建给定输入文本的规范化版本
+ * 创建给定输入文本的规范化版本。
  */
 interface TextNormalizerInterface
 {

@@ -95,6 +95,7 @@ final class DelimiterStack
     private function findEarliest(int $stackBottom): ?DelimiterInterface
     {
         // Move back to first relevant delim.
+		// 回到第一个相关的delim
         $delimiter   = $this->top;
         $lastChecked = null;
 
@@ -245,9 +246,11 @@ final class DelimiterStack
         $stackBottomPosition = \is_int($stackBottom) ? $stackBottom : self::getIndex($stackBottom);
 
         // Find first closer above stackBottom
+		// 首先靠近stackBottom
         $closer = $this->findEarliest($stackBottomPosition);
 
         // Move forward, looking for closers, and handling each
+		// 向前移动,寻找关闭,并处理每一个。
         while ($closer !== null) {
             $closingDelimiterChar = $closer->getChar();
 
@@ -284,6 +287,7 @@ final class DelimiterStack
 
             if (! $openerFound) {
                 // Set lower bound for future searches
+				// 为未来搜索设置更低的绑定
                 // TODO: Remove this conditional check in 3.0. It only exists to prevent behavioral BC breaks in 2.x.
                 if ($potentialOpenerFound === false || $delimiterProcessor instanceof CacheableDelimiterProcessorInterface) {
                     $openersBottom[$openersBottomCacheKey] = self::getIndex($closer);
@@ -292,6 +296,7 @@ final class DelimiterStack
                 if (! $potentialOpenerFound && ! $closer->canOpen()) {
                     // We can remove a closer that can't be an opener,
                     // once we've seen there's no matching opener.
+					// 一旦发现没有匹配的开牌者，我们就可以移除一个无法作为开牌者的近邻。
                     $next = $closer->getNext();
                     $this->removeDelimiter($closer);
                     $closer = $next;
@@ -308,6 +313,7 @@ final class DelimiterStack
             $closerNode = $closer->getInlineNode();
 
             // Remove number of used delimiters from stack and inline nodes.
+			// 从堆栈和内联节点中删除使用的分隔符
             $opener->setLength($opener->getLength() - $useDelims);
             $closer->setLength($closer->getLength() - $useDelims);
 
@@ -317,10 +323,12 @@ final class DelimiterStack
             $this->removeDelimitersBetween($opener, $closer);
             // The delimiter processor can re-parent the nodes between opener and closer,
             // so make sure they're contiguous already. Exclusive because we want to keep opener/closer themselves.
+			// 分隔符处理器可以重新设置开标签和闭标签之间的节点的父级，因此请确保它们已经连续。因为我们要保留开标签和闭标签本身。
             AdjacentTextMerger::mergeTextNodesBetweenExclusive($openerNode, $closerNode);
             $delimiterProcessor->process($openerNode, $closerNode, $useDelims);
 
             // No delimiter characters left to process, so we can remove delimiter and the now empty node.
+			// 剩下的没有分隔符字符,所以我们可以删除分隔符和现在空的节点。
             if ($opener->getLength() === 0) {
                 $this->removeDelimiterAndNode($opener);
             }

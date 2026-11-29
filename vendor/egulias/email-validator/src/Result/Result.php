@@ -16,7 +16,7 @@ interface Result
     /**
      * Is validation result invalid?
      * Usually the inverse of isValid()
-     * 
+     * 验证结果是否无效？通常为 isValid() 的反向结果
      */
     public function isInvalid(): bool;
 

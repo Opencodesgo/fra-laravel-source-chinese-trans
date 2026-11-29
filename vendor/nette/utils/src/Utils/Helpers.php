@@ -42,6 +42,7 @@ class Helpers
 	/**
 	 * Returns the last occurred PHP error or an empty string if no error occurred. Unlike error_get_last(),
 	 * it is nit affected by the PHP directive html_errors and always returns text, not HTML.
+	 * 返回最近发生的 PHP 错误，如果没有错误则返回空字符串。与 error_get_last() 不同，它不受 PHP 选项 html_errors 的影响，始终返回文本，而不是 HTML。
 	 */
 	public static function getLastError(): string
 	{
@@ -78,6 +79,7 @@ class Helpers
 
 	/**
 	 * Looks for a string from possibilities that is most similar to value, but not the same (for 8-bit encoding).
+	 * 从与value最相似但不相同的可能性中查找字符串（对于8位编码）
 	 * @param  string[]  $possibilities
 	 */
 	public static function getSuggestion(array $possibilities, string $value): ?string
@@ -97,7 +99,7 @@ class Helpers
 
 	/**
 	 * Compares two values in the same way that PHP does. Recognizes operators: >, >=, <, <=, =, ==, ===, !=, !==, <>
-	 * 以与PHP相同的方式比较两个值。识别操作符：>,>=,<,<=,=,==,===,！=、!= =、< >
+	 * 以与PHP相同的方式比较两个值。识别操作符：>,>=,<,<=,=,==,===,！=、!= =、< >。
 	 */
 	public static function compare(mixed $left, string $operator, mixed $right): bool
 	{

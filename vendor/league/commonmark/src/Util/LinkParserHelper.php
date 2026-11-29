@@ -79,6 +79,7 @@ final class LinkParserHelper
     {
         if ($title = $cursor->match('/' . RegexHelper::PARTIAL_LINK_TITLE . '/')) {
             // Chop off quotes from title and unescape
+			// 从标题和解码中切断引号
             return RegexHelper::unescape(\substr($title, 1, -1));
         }
 
@@ -108,6 +109,7 @@ final class LinkParserHelper
             } elseif ($c === '(') {
                 $openParens++;
                 // Limit to 32 nested parens for pathological cases
+				// 病态的用例限定为32个嵌套父级
                 if ($openParens > 32) {
                     return null;
                 }
@@ -146,6 +148,8 @@ final class LinkParserHelper
         // that no closing brace exists, so we can skip the regex entirely. This helps avoid
         // certain pathological cases where the regex engine can take a very long time to
         // determine that no match exists.
+		// 优化：如果之前已经解析过这个游标并返回了 `null`，我们就可以知道不存在闭合大括号，因此可以完全跳过正则表达式。
+		// 这有助于避免某些病理情况，即正则表达式引擎可能需要很长时间才能确定不存在匹配项。
         if (self::$lastCursor !== null && self::$lastCursor->get() === $cursor) {
             if (self::$lastCursorLacksClosingBrace) {
                 return null;

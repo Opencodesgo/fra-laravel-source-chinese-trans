@@ -40,6 +40,7 @@ class SplDoublyLinkedListFilter implements TypeFilter
 
         $copy = function (SplDoublyLinkedList $list) use ($copier) {
             // Replace each element in the list with a deep copy of itself
+			// 将列表中的每个元素替换为其自身的深度副本
             for ($i = 1; $i <= $list->count(); $i++) {
                 $copy = $copier->recursiveCopy($list->shift());
 

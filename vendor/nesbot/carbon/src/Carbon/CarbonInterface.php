@@ -537,6 +537,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Diff syntax options.
+	 * 不同的语法选项
      */
     public const DIFF_ABSOLUTE = 1; // backward compatibility with true
     public const DIFF_RELATIVE_AUTO = 0; // backward compatibility with false
@@ -545,6 +546,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Translate string options.
+	 * 翻译字符串选项
      */
     public const TRANSLATE_MONTHS = 1;
     public const TRANSLATE_DAYS = 2;
@@ -555,6 +557,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * The day constants.
+	 * 日常量
      */
     public const SUNDAY = 0;
     public const MONDAY = 1;
@@ -568,6 +571,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
      * The month constants.
      * These aren't used by Carbon itself but exist for
      * convenience sake alone.
+	 * 月份常量。这些并非由 Carbon 本身使用，仅用于方便起见。
      */
     public const JANUARY = 1;
     public const FEBRUARY = 2;
@@ -610,6 +614,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * RFC7231 DateTime format.
+	 * RFC7231日期时间格式
      *
      * @var string
      */
@@ -617,6 +622,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Default format to use for __toString method when type juggling occurs.
+	 * 发生类型杂耍时__toString方法使用的默认格式
      *
      * @var string
      */
@@ -632,6 +638,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Pattern detection for ->isoFormat and ::createFromIsoFormat.
+	 * ->isoFormat和：：createFromIsoFormat的模式检测。
      *
      * @var string
      */
@@ -641,6 +648,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Dynamically handle calls to the class.
+	 * 动态处理对类的调用
      *
      * @param string $method     magic method name called
      * @param array  $parameters parameters list
@@ -735,6 +743,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Returns the list of properties to dump on serialize() called on.
+	 * 返回要在调用serialize（）时转储的属性列表
      *
      * Only used by PHP < 7.4.
      *
@@ -744,6 +753,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Format the instance as a string using the set format
+	 * 使用set Format将实例格式化为字符串
      *
      * @example
      * ```
@@ -774,6 +784,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
     /**
      * Add seconds to the instance using timestamp. Positive $value travels
      * forward while negative $value travels into the past.
+	 * 使用时间戳为实例增加秒数。正数 $value 向前移动，负数 $value 向后移动。
      *
      * @param string $unit
      * @param int    $value
@@ -809,6 +820,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
     /**
      * Get the difference in a human readable format in the current locale from an other
      * instance given to now
+	 * 以当前区域设置的可读格式，获取另一个实例与现在之间的差异。
      *
      * @param int|array $syntax  if array passed, parameters will be extracted from it, the array may contains:
      *                           - 'syntax' entry (see below)
@@ -933,6 +945,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
     /**
      * Checks if the (date)time string is in a given format and valid to create a
      * new instance.
+	 * 检查日期时间字符串是否符合指定格式，并验证其有效性以创建新实例。
      *
      * @example
      * ```
@@ -950,6 +963,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
     /**
      * Return the Carbon instance passed through, a now instance in the same timezone
      * if null given or parse the input if string given.
+	 * 返回传入的 Carbon 实例，如果传入 null 则返回同一时区的 now 实例，如果传入字符串则解析该输入。
      *
      * @param Carbon|\Carbon\CarbonPeriod|\Carbon\CarbonInterval|\DateInterval|\DatePeriod|DateTimeInterface|string|null $date
      *
@@ -1017,6 +1031,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Cleanup properties attached to the public scope of DateTime when a dump of the date is requested.
+	 * 在请求日期转储时附加到DateTime的公共作用域的清理属性。
      * foreach ($date as $_) {}
      * serializer($date)
      * var_export($date)
@@ -1046,6 +1061,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get a copy of the instance.
+	 * 获取实例的副本
      *
      * @return static
      */
@@ -1057,6 +1073,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
      *
      * If any of $year, $month or $day are set to null their now() values will
      * be used.
+	 * 如果 $year、$month 或 $day 中任意一个设置为 null，则将使用其 now() 值。
      *
      * If $hour is null it will be set to its now() value and the default
      * values for $minute and $second will be their now() values.
@@ -1080,6 +1097,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Create a Carbon instance from just a date. The time portion is set to now.
+	 * 仅从日期创建一个Carbon实例。时间部分设置为现在。
      *
      * @param int|null                 $year
      * @param int|null                 $month
@@ -1094,6 +1112,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Create a Carbon instance from a specific format.
+	 * 从特定格式创建一个Carbon实例
      *
      * @param string                         $format Datetime format
      * @param string                         $time
@@ -1108,6 +1127,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Create a Carbon instance from a specific ISO format (same replacements as ->isoFormat()).
+	 * 从特定的ISO格式创建一个Carbon实例（与->isoFormat（）替换相同）。
      *
      * @param string                                             $format     Datetime format
      * @param string                                             $time
@@ -1123,6 +1143,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Create a Carbon instance from a specific format and a string in a given language.
+	 * 从特定格式和给定语言的字符串创建一个Carbon实例
      *
      * @param string                         $format Datetime format
      * @param string                         $locale
@@ -1330,6 +1351,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
     /**
      * Get the difference in a human readable format in the current locale from current instance to an other
      * instance given (or now if null given).
+	 * 以当前区域设置的可读格式，获取从当前实例到另一个实例（如果未指定则为现在）之间的差异。
      *
      * @example
      * ```
@@ -1378,6 +1400,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get the difference in days rounded down.
+	 * 把天数差取四舍五入
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -1388,6 +1411,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get the difference in days using a filter closure rounded down.
+	 * 使用向下舍入的过滤器闭包获取天数的差值
      *
      * @param Closure                                                $callback
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
@@ -1399,6 +1423,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get the difference in hours rounded down.
+	 * 把小时差取整
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -1409,6 +1434,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get the difference in hours using a filter closure rounded down.
+	 * 使用过滤器闭包四舍五入获取小时差值
      *
      * @param Closure                                                $callback
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
@@ -1420,6 +1446,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get the difference in microseconds.
+	 * 得到以微秒为单位的差值
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -1430,6 +1457,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get the difference in milliseconds rounded down.
+	 * 将差值以毫秒为单位舍入
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -1440,6 +1468,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get the difference in minutes rounded down.
+	 * 把差的分钟数四舍五入
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -1450,6 +1479,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get the difference in months rounded down.
+	 * 把月差四舍五入
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -1460,6 +1490,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get the difference in quarters rounded down.
+	 * 把差值四舍五入
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -1470,6 +1501,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get the difference in hours rounded down using timestamps.
+	 * 使用时间戳获取小时差的四舍五入
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -1480,6 +1512,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get the difference in microseconds using timestamps.
+	 * 使用时间戳获取以微秒为单位的差异
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -1490,6 +1523,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get the difference in milliseconds rounded down using timestamps.
+	 * 使用时间戳获取以毫秒为单位的差值
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -1500,6 +1534,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get the difference in minutes rounded down using timestamps.
+	 * 使用时间戳获取以分钟为单位的差值
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -1510,6 +1545,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get the difference in seconds using timestamps.
+	 * 使用时间戳获取秒差
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -1520,6 +1556,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get the difference in seconds rounded down.
+	 * 把差的秒数四舍五入
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -1530,6 +1567,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get the difference in weekdays rounded down.
+	 * 把工作日的差四舍五入
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -1540,6 +1578,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get the difference in weekend days using a filter rounded down.
+	 * 使用向下舍入的过滤器获取周末天数的差异
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -1550,6 +1589,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable
 
     /**
      * Get the difference in weeks rounded down.
+	 * 将差值以周为单位舍入
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference

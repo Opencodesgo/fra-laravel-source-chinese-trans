@@ -33,10 +33,12 @@ final class GoogleCloudLoggingFormatter extends JsonFormatter
     public function format(array $record): string
     {
         // Re-key level for GCP logging
+		// GCP日志的重键级别
         $record['severity'] = $record['level_name'];
         $record['time'] = $record['datetime']->format(DateTimeInterface::RFC3339_EXTENDED);
 
         // Remove keys that are not used by GCP
+		// 删除GCP不使用的密钥
         unset($record['level'], $record['level_name'], $record['datetime']);
 
         return parent::format($record);

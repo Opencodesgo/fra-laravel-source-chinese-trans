@@ -28,6 +28,7 @@ interface BloodExtension extends Extension
 
     /**
      * Get a full blood group
+	 * 得到一个完整的blood
      *
      * @example 'AB+'
      */

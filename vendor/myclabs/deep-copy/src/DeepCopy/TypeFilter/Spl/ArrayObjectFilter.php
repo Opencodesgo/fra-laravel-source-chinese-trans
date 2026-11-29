@@ -11,6 +11,7 @@ use DeepCopy\TypeFilter\TypeFilter;
 /**
  * In PHP 7.4 the storage of an ArrayObject isn't returned as
  * ReflectionProperty. So we deep copy its array copy.
+ * 在 PHP 7.4 中，ArrayObject 的存储不会以 ReflectionProperty 的形式返回，因此我们需要深拷贝其数组副本。
  */
 final class ArrayObjectFilter implements TypeFilter
 {

@@ -18,7 +18,7 @@ namespace League\CommonMark\Normalizer;
 
 /***
  * Normalize text input using the steps given by the CommonMark spec to normalize labels
- * 使用CommonMark规范给出的步骤规范化文本输入以规范化标签
+ * 使用CommonMark规范给出的步骤规范化文本输入以规范化标签。
  *
  * @see https://spec.commonmark.org/0.29/#matches
  *
@@ -35,10 +35,12 @@ final class TextNormalizer implements TextNormalizerInterface
     {
         // Collapse internal whitespace to single space and remove
         // leading/trailing whitespace
+		// 将内部空白折叠为单个空格并删除
         $text = \preg_replace('/[ \t\r\n]+/', ' ', \trim($text));
         \assert(\is_string($text));
 
         // Is it strictly ASCII? If so, we can use strtolower() instead (faster)
+		// 它是严格的ASCII码吗？如果是这样，我们可以使用strtolower（）来代替（更快）。
         if (\mb_check_encoding($text, 'ASCII')) {
             return \strtolower($text);
         }

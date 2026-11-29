@@ -189,11 +189,13 @@ abstract class Calculator
 
     /**
      * Multiplies two numbers.
+	 * 两个数字相乘
      */
     abstract public function mul(string $a, string $b) : string;
 
     /**
      * Returns the quotient of the division of two numbers.
+	 * 返回两个数字的除法
      *
      * @param string $a The dividend.
      * @param string $b The divisor, must not be zero.
@@ -245,7 +247,7 @@ abstract class Calculator
 
     /**
      * Returns the modular multiplicative inverse of $x modulo $m.
-	 * 返回$x模$m的模乘法逆
+	 * 返回$x模$m的模乘法逆。
      *
      * If $x has no multiplicative inverse mod m, this method must return null.
 	 * 如果$x没有对m取模的乘法逆，则此方法必须返回null。
@@ -458,9 +460,10 @@ abstract class Calculator
 
     /**
      * Performs a rounded division.
-	 * 执行四舍五入除法
+	 * 执行四舍五入除法。
      *
      * Rounding is performed when the remainder of the division is not zero.
+	 * 当除法的其余部分不为零时,就会进行舍入。
      *
      * @param string $a            The dividend.
      * @param string $b            The divisor, must not be zero.

@@ -1,6 +1,6 @@
 <?php
 /**
- * Egulias，EmailValidator，结果，戏弄电子邮件
+ * Egulias，EmailValidator，结果，Spoof 电子邮件
  */
 
 namespace Egulias\EmailValidator\Result;

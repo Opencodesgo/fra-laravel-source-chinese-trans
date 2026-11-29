@@ -27,7 +27,7 @@ use League\CommonMark\Node\Inline\AbstractStringContainer;
 
 /**
  * Interface for a delimiter processor
- * 分隔符处理器的接口
+ * 分隔符处理器的接口。
  */
 interface DelimiterProcessorInterface
 {
@@ -67,6 +67,7 @@ interface DelimiterProcessorInterface
      * based on the properties of the delimiter runs. An implementation can also
      * return 0 when it doesn't want to allow this particular combination of
      * delimiter runs.
+	 * 这使实现能够根据分隔符序列的属性决定使用多少个字符。如果实现不希望允许这种特定的分隔符序列组合，也可以返回 0。
      *
      * IMPORTANT: Unless this method returns the same hard-coded value in all cases,
      * you MUST implement the CacheableDelimiterProcessorInterface interface instead.

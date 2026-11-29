@@ -1,6 +1,6 @@
 <?php
 /**
- * League，CommonMark，环境，环境
+ * League，CommonMark，环境，Environment
  */
 
 declare(strict_types=1);
@@ -119,6 +119,7 @@ final class Environment implements EnvironmentInterface, EnvironmentBuilderInter
 
         // Performance optimization: always include a block "parser" that aborts parsing if a line starts with a letter
         // and is therefore unlikely to match any lines as a block start.
+		// 性能优化:总是包含一个块“解析器”,如果一行从一个字母开始,则中止解析,因此不太可能匹配任何行作为一个块的开始。
         $this->addBlockStartParser(new SkipLinesStartingWithLettersParser(), 249);
     }
 
@@ -215,6 +216,7 @@ final class Environment implements EnvironmentInterface, EnvironmentBuilderInter
         }
 
         // If renderers are defined for this specific class, return them immediately
+		// 如果为这个特定的类定义了渲染器,请立即返回。
         if (isset($this->renderersByClass[$nodeClass])) {
             return $this->renderersByClass[$nodeClass];
         }
@@ -226,6 +228,7 @@ final class Environment implements EnvironmentInterface, EnvironmentBuilderInter
             }
 
             // "Cache" this result to avoid future loops
+			// “缓存”这个结果以避免未来的循环
             return $this->renderersByClass[$nodeClass] = $this->renderersByClass[$parent];
         }
 
@@ -277,6 +280,7 @@ final class Environment implements EnvironmentInterface, EnvironmentBuilderInter
         $this->extensionsInitialized = true;
 
         // Create the special delimiter parser if any processors were registered
+		// 如果注册了任何处理器,就创建特殊的分隔器解析器。
         if ($this->delimiterProcessors->count() > 0) {
             $this->inlineParsers->add(new DelimiterParser($this->delimiterProcessors), PHP_INT_MIN);
         }

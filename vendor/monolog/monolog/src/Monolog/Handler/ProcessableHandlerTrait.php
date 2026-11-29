@@ -20,7 +20,7 @@ use Monolog\Processor\ProcessorInterface;
 
 /**
  * Helper trait for implementing ProcessableInterface
- * 实现ProcessableInterface的助手特性
+ * 实现ProcessableInterface的助手特性。
  *
  * @author Jordi Boggiano <j.boggiano@seld.be>
  *

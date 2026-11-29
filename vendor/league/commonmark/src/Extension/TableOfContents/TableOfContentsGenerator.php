@@ -87,18 +87,22 @@ final class TableOfContentsGenerator implements TableOfContentsGeneratorInterfac
             }
 
             // Skip any headings outside the configured min/max levels
+			// 跳过配置的最小/最大级别之外的任何标题
             if ($heading->getLevel() < $this->minHeadingLevel || $heading->getLevel() > $this->maxHeadingLevel) {
                 continue;
             }
 
             // Keep track of the first heading we see - we might need this later
+			// 跟踪我们看到的第一个方向——我们可能会稍后需要
             $firstHeading ??= $heading;
 
             // Keep track of the start and end lines
+			// 跟踪开始和结束线
             $toc->setStartLine($firstHeading->getStartLine());
             $toc->setEndLine($heading->getEndLine());
 
             // Create the new link
+			// 创建新链接
             $link = new Link('#' . $this->fragmentPrefix . $headingLink->getSlug(), StringContainerHelper::getChildText($heading, [RawMarkupContainerInterface::class]));
 
             $listItem = new ListItem($toc->getListData());
@@ -107,10 +111,12 @@ final class TableOfContentsGenerator implements TableOfContentsGeneratorInterfac
             $listItem->appendChild($link);
 
             // Add it to the correct place
+			// 把它加到正确的地方
             $normalizer->addItem($heading->getLevel(), $listItem);
         }
 
         // Don't add the TOC if no headings were present
+		// 如果没有标题,不要添加TOC。
         if (! $toc->hasChildren() || $firstHeading === null) {
             return null;
         }

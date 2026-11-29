@@ -1,6 +1,6 @@
 <?php
 /**
- * Egulias，EmailValidator，警告，电子邮件词法分析程序，Lexer
+ * Egulias，EmailValidator，警告，电子邮件词法分析程序
  */
 
 namespace Egulias\EmailValidator;

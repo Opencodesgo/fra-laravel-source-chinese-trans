@@ -58,7 +58,7 @@ interface DataInterface
 
     /**
      * Remove a key
-	 * 移除键
+	 * 移除键。
      *
      * No exception will be thrown if the key does not exist
 	 * 如果键不存在，则不会抛出异常。
@@ -71,10 +71,11 @@ interface DataInterface
 
     /**
      * Get the raw value for a key
-	 * 获取键的原始值
+	 * 获取键的原始值。
      *
      * If the key does not exist, an optional default value can be returned instead.
      * If no default is provided then an exception will be thrown instead.
+	 * 如果键不存在，可以返回一个可选的默认值。如果没有提供默认值，则会抛出异常。
      *
      * @param string $key
      * @param mixed $default

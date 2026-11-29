@@ -1,6 +1,6 @@
 <?php
 /**
- * League，Flysystem，Unix的可见性，能见度转换器
+ * League，Flysystem，Unix 可见性，能见度转换器
  */
 
 declare(strict_types=1);

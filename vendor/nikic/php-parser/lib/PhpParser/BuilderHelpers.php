@@ -344,7 +344,7 @@ final class BuilderHelpers {
 
     /**
      * Adds a modifier and returns new modifier bitmask.
-	 * 添加一个修饰符并返回新的修饰符位掩码。
+	 * 添加一个修饰符并返回新的修饰符位掩码
      * @return int New modifiers
      */
     public static function addClassModifier(int $existingModifiers, int $modifierToSet): int {

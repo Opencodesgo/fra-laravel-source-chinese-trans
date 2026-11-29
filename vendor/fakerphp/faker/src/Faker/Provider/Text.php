@@ -16,11 +16,12 @@ abstract class Text extends Base
 
     /**
      * Generate a text string by the Markov chain algorithm.
-	 * 生成一个文本字符串的马尔可夫链算法
+	 * 生成一个文本字符串的马尔可夫链算法。
      *
      * Depending on the $maxNbChars, returns a random valid looking text. The algorithm
      * generates a weighted table with the specified number of words as the index and the
      * possible following words as the value.
+	 * 根据 $maxNbChars 的值，返回一个看起来合理的随机文本。该算法生成一个加权表，其中指定数量的单词作为索引，可能的后续单词作为值。
      *
      * @example 'Alice, swallowing down her flamingo, and began by taking the little golden key'
      *
@@ -39,11 +40,12 @@ abstract class Text extends Base
 
     /**
      * Generate a text string by the Markov chain algorithm.
-	 * 生成一个文本字符串的马尔可夫链算法
+	 * 生成一个文本字符串的马尔可夫链算法。
      *
      * Depending on the $maxNbChars, returns a random valid looking text. The algorithm
      * generates a weighted table with the specified number of words as the index and the
      * possible following words as the value.
+	 * 根据 $maxNbChars 的值，返回一个看起来合理的随机文本。该算法生成一个加权表，其中指定数量的单词作为索引，可能的后续单词作为值。
      *
      * @example 'Alice, swallowing down her flamingo, and began by taking the little golden key'
      *
@@ -105,10 +107,12 @@ abstract class Text extends Base
         $result = [];
         $resultLength = 0;
         // take a random starting point
+		// 取一个随机的起点
         $next = static::randomKey($words);
 
         while ($resultLength < $maxNbChars && isset($words[$next])) {
             // fetch a random word to append
+			// 获取一个要追加的随机单词
             $word = static::randomElement($words[$next]);
 
             // calculate next index
@@ -128,6 +132,7 @@ abstract class Text extends Base
         }
 
         // remove the element that caused the text to overflow
+		// 删除导致文本溢出的元素
         array_pop($result);
 
         // build result
@@ -159,6 +164,7 @@ abstract class Text extends Base
                 $index[] = $word;
             }
             // cache look up words for performance
+			// 缓存查找单词以提高性能
             $this->consecutiveWords[$indexSize] = $words;
         }
 

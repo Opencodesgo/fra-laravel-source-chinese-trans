@@ -18,7 +18,7 @@ use Whoops\Exception\Frame;
 
 /**
  * Exposes useful tools for working with/in templates
- * 公开使用/in模板的有用工具
+ * 公开使用/in模板的有用工具。
  */
 class TemplateHelper
 {
@@ -68,6 +68,7 @@ class TemplateHelper
 
         // HHVM has all constants defined, but only ENT_IGNORE
         // works at the moment
+		// HHVM 已经定义了所有常量，但目前只有 ENT_IGNORE 能用。
         if (defined("ENT_SUBSTITUTE") && !defined("HHVM_VERSION")) {
             $flags |= ENT_SUBSTITUTE;
         } else {
@@ -75,6 +76,8 @@ class TemplateHelper
             // The documentation warns of a potential security issue,
             // but it seems it does not apply in our case, because
             // we do not blacklist anything anywhere.
+			// 这是5.3。
+			// 文档中提到了一个潜在的安全问题，但似乎在我们的情况下并不适用，因为我们没有在任何地方设置黑名单。
             $flags |= ENT_IGNORE;
         }
 
@@ -86,6 +89,7 @@ class TemplateHelper
     /**
      * Escapes a string for output in an HTML document, but preserves
      * URIs within it, and converts them to clickable anchor elements.
+	 * 将字符串作为 HTML 文档中的输出内容，但会保留其中的 URI，并将其转换为可点击的锚点元素。
      *
      * @param  string $raw
      * @return string
@@ -139,6 +143,7 @@ class TemplateHelper
         if (!$this->htmlDumper && class_exists('Symfony\Component\VarDumper\Cloner\VarCloner')) {
             $this->htmlDumperOutput = new HtmlDumperOutput();
             // re-use the same var-dumper instance, so it won't re-render the global styles/scripts on each dump.
+			// 重用相同的var-dumper实例，这样它就不会在每次转储时重新呈现全局样式/脚本。
             $this->htmlDumper = new HtmlDumper($this->htmlDumperOutput);
 
             $styles = [
@@ -175,6 +180,7 @@ class TemplateHelper
         if ($dumper) {
             // re-use the same DumpOutput instance, so it won't re-render the global styles/scripts on each dump.
             // exclude verbose information (e.g. exception stack traces)
+			// 重用同一个 DumpOutput 实例，因此每次导出时不会重新渲染全局样式/脚本。排除详细信息。
             if (class_exists('Symfony\Component\VarDumper\Caster\Caster')) {
                 $cloneVar = $this->getCloner()->cloneVar($value, Caster::EXCLUDE_VERBOSE);
                 // Symfony VarDumper 2.6 Caster class dont exist.
@@ -206,6 +212,7 @@ class TemplateHelper
     public function dumpArgs(Frame $frame)
     {
         // we support frame args only when the optional dumper is available
+		// 我们支持框架args,只有当可选的dumper可用。
         if (!$this->getDumper()) {
             return '';
         }
@@ -242,6 +249,7 @@ class TemplateHelper
      * Given a template path, render it within its own scope. This
      * method also accepts an array of additional variables to be
      * passed to the template.
+	 * 给定一个模板路径,将其呈现在它自己的范围内。该方法还接受一个被传递给模板的附加变量数组。
      *
      * @param string $template
      */
@@ -250,6 +258,7 @@ class TemplateHelper
         $variables = $this->getVariables();
 
         // Pass the helper to the template:
+		// 将helper传递给模板：
         $variables["tpl"] = $this;
 
         if ($additionalVariables !== null) {
@@ -265,6 +274,7 @@ class TemplateHelper
     /**
      * Sets the variables to be passed to all templates rendered
      * by this template helper.
+	 * 将变量设置为传递给此模板辅助程序所渲染的所有模板
      */
     public function setVariables(array $variables)
     {
@@ -286,6 +296,7 @@ class TemplateHelper
     /**
      * Gets a single template variable, by its name, or
      * $defaultValue if the variable does not exist
+	 * 根据名称获取单个模板变量，如果变量不存在则返回 $defaultValue。
      *
      * @param  string $variableName
      * @param  mixed  $defaultValue

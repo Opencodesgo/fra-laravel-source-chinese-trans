@@ -24,6 +24,7 @@ class BadMethodCallException extends \BadMethodCallException implements MockeryE
     {
         $this->dismissed = true;
         // we sometimes stack them
+		// 我们有时把它们叠加起来
         $previous = $this->getPrevious();
         if (! $previous instanceof self) {
             return;

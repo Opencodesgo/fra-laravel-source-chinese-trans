@@ -87,6 +87,7 @@ class OverflowHandler extends AbstractHandler implements FormattableHandlerInter
      *
      * All records may be passed to this method, and the handler should discard
      * those that it does not want to handle.
+	 * 所有记录都可以传递给此方法，处理程序应丢弃自己不需要处理的记录。
      *
      * The return value of this function controls the bubbling process of the handler stack.
      * Unless the bubbling is interrupted (by returning true), the Logger class will keep on
@@ -108,6 +109,7 @@ class OverflowHandler extends AbstractHandler implements FormattableHandlerInter
 
         if ($this->thresholdMap[$level] > 0) {
             // The overflow threshold is not yet reached, so we're buffering the record and lowering the threshold by 1
+			// 溢出阈值尚未达到，因此我们缓冲记录并将阈值降低1。
             $this->thresholdMap[$level]--;
             $this->buffer[$level][] = $record;
 
@@ -116,6 +118,7 @@ class OverflowHandler extends AbstractHandler implements FormattableHandlerInter
 
         if ($this->thresholdMap[$level] == 0) {
             // This current message is breaking the threshold. Flush the buffer and continue handling the current record
+			// 当前的消息已超出阈值。刷新缓冲区并继续处理当前记录。
             foreach ($this->buffer[$level] ?? [] as $buffered) {
                 $this->handler->handle($buffered);
             }

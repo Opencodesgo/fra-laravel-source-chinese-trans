@@ -61,6 +61,7 @@ class Parameter
 	 * 获取参数类型的反射类（如果存在）。
      *
      * This will be null if there was no type, or it was a scalar or a union.
+	 * 如果没有类型,这将是空的,或者它是一个标量或一个union。
      *
      * @return null|ReflectionClass
      *

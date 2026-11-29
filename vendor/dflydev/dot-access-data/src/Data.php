@@ -70,6 +70,7 @@ class Data implements DataInterface, ArrayAccess
         if (!is_array($currentValue[$endKey])) {
             // Promote this key to an array.
             // TODO: Is this really what we want to do?
+			// 将此键提升到一个数组。
             $currentValue[$endKey] = [$currentValue[$endKey]];
         }
 

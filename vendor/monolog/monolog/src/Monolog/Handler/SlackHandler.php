@@ -22,7 +22,7 @@ use Monolog\Handler\Slack\SlackRecord;
 
 /**
  * Sends notifications through Slack API
- * 通过Slack API发送通知
+ * 通过Slack API发送通知。
  *
  * @author Greg Kedzierski <greg@gregkedzierski.com>
  * @see    https://api.slack.com/
@@ -33,13 +33,14 @@ class SlackHandler extends SocketHandler
 {
     /**
      * Slack API token
+	 * Slack API令牌
      * @var string
      */
     private $token;
 
     /**
      * Instance of the SlackRecord util class preparing data for Slack API.
-	 * 为Slack API准备数据的SlackRecord类的实例。
+	 * 为Slack API准备数据的SlackRecord类的实例
      * @var SlackRecord
      */
     private $slackRecord;
@@ -179,6 +180,7 @@ class SlackHandler extends SocketHandler
      *
      * If we do not read some but close the socket too early, slack sometimes
      * drops the request entirely.
+	 * 如果我们没有读取部分数据，而是过早关闭套接字，slack 有时会完全丢弃请求。
      */
     protected function finalizeWrite(): void
     {

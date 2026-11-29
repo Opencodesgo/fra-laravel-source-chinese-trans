@@ -1,5 +1,9 @@
 <?php declare(strict_types=1);
 
+/**
+ * PhpParser，节点，表达式，Const Fetch
+ */
+
 namespace PhpParser\Node\Expr;
 
 use PhpParser\Node\Expr;

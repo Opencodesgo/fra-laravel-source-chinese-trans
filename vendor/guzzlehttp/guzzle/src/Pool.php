@@ -18,10 +18,13 @@ use Psr\Http\Message\RequestInterface;
  * The pool will read from an iterator until it is cancelled or until the
  * iterator is consumed. When a request is yielded, the request is sent after
  * applying the "request_options" request options (if provided in the ctor).
+ * 池会从迭代器读取数据，直到被取消或迭代器被耗尽。
+ * 当请求被返回时，会在应用“request_options”请求选项（如果在构造函数中提供了）之后发送该请求。
  *
  * When a function is yielded by the iterator, the function is provided the
  * "request_options" array that should be merged on top of any existing
  * options, and the function MUST then return a wait-able promise.
+ * 当一个函数由迭代器产生时,函数就提供了“request_options”数组,该数组应该在任何现有选项的顶部合并,然后函数必须返回一个可等待的承诺。
  *
  * @final
  */
@@ -83,6 +86,7 @@ class Pool implements PromisorInterface
     /**
      * Sends multiple requests concurrently and returns an array of responses
      * and exceptions that uses the same ordering as the provided requests.
+	 * 同时发送多个请求,并返回与提供请求相同的排序的响应和异常数组。
      *
      * IMPORTANT: This method keeps every request and response in memory, and
      * as such, is NOT recommended when sending a large number or an

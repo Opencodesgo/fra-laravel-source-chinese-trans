@@ -263,7 +263,7 @@ interface LegacyMockInterface
 
     /**
      * Shortcut method for setting an expectation that a method should not be called.
-	 * 用于设置不应调用方法的期望的快捷方法。
+	 * 用于设置不应调用方法的期望的快捷方法
      *
      * @param string ...$methodNames one or many methods that are expected not to be called in this mock
      *

@@ -1,4 +1,7 @@
 <?php
+/**
+ * Egulias，EmailValidator，警告，IPV6 DoubleColon
+ */
 
 namespace Egulias\EmailValidator\Warning;
 

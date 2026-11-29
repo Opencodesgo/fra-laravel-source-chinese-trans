@@ -13,6 +13,7 @@ use Psr\Http\Message\RequestInterface;
  * 当无法建立连接时引发的异常。
  *
  * Note that no response is present for a ConnectException
+ * 注意,一个ConnectException没有响应。
  */
 class ConnectException extends TransferException implements NetworkExceptionInterface
 {
@@ -54,6 +55,8 @@ class ConnectException extends TransferException implements NetworkExceptionInte
      * using. It may also be just an empty array. Relying on this data will
      * couple you to a specific handler, but can give more debug information
      * when needed.
+	 * 这个数组的内容会根据您使用的处理器的不同而有所不同。它也可能只是一个空数组。
+	 * 依赖此数据将使您适应特定的处理程序,但在需要时可以提供更多的调试信息。
      */
     public function getHandlerContext(): array
     {

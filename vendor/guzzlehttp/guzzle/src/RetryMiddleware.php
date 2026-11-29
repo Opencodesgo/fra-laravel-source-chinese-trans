@@ -13,6 +13,7 @@ use Psr\Http\Message\ResponseInterface;
 /**
  * Middleware that retries requests based on the boolean result of
  * invoking the provided "decider" function.
+ * 根据调用提供的“决策函数”返回的布尔值，重新尝试请求的中间件。
  *
  * @final
  */
@@ -78,6 +79,7 @@ class RetryMiddleware
 
     /**
      * Execute fulfilled closure
+	 * 执行完成
      */
     private function onFulfilled(RequestInterface $request, array $options): callable
     {
@@ -97,6 +99,7 @@ class RetryMiddleware
 
     /**
      * Execute rejected closure
+	 * 执行拒绝关闭
      */
     private function onRejected(RequestInterface $req, array $options): callable
     {

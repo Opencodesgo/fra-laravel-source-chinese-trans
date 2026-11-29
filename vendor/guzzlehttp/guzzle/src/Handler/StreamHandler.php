@@ -41,6 +41,7 @@ class StreamHandler
     public function __invoke(RequestInterface $request, array $options): PromiseInterface
     {
         // Sleep if there is a delay specified.
+		// 如果有延迟,则休眠。
         if (isset($options['delay'])) {
             \usleep($options['delay'] * 1000);
         }
@@ -55,10 +56,12 @@ class StreamHandler
 
         try {
             // Does not support the expect header.
+			// 不支持expect标头
             $request = $request->withoutHeader('Expect');
 
             // Append a content-length header if body size is zero to match
             // the behavior of `CurlHandler`
+			// 如果请求体大小为零，则添加内容长度标头，以匹配 `CurlHandler` 的行为。
             if (
                 (
                     0 === \strcasecmp('PUT', $request->getMethod())
@@ -79,8 +82,10 @@ class StreamHandler
             throw $e;
         } catch (\Exception $e) {
             // Determine if the error was a networking error.
+			// 确定该错误是否是网络错误
             $message = $e->getMessage();
             // This list can probably get more comprehensive.
+			// 这个列表可能会更全面
             if (false !== \strpos($message, 'getaddrinfo') // DNS lookup failed
                 || false !== \strpos($message, 'Connection refused')
                 || false !== \strpos($message, "couldn't connect to host") // error on HHVM
@@ -153,6 +158,7 @@ class StreamHandler
 
         // Do not drain when the request is a HEAD request because they have
         // no body.
+		// 当请求是头部请求时,不要漏漏,因为它们没有主体。
         if ($sink !== $stream) {
             $this->drain($stream, $sink, $response->getHeaderLine('Content-Length'));
         }
@@ -179,6 +185,7 @@ class StreamHandler
     private function checkDecode(array $options, array $headers, $stream): array
     {
         // Automatically decode responses when instructed.
+		// 在指示时自动解码响应
         if (!empty($options['decode_content'])) {
             $normalizedKeys = Utils::normalizeHeaderKeys($headers);
             if (isset($normalizedKeys['content-encoding'])) {
@@ -188,9 +195,11 @@ class StreamHandler
                     $headers['x-encoded-content-encoding'] = $headers[$normalizedKeys['content-encoding']];
 
                     // Remove content-encoding header
+					// 删除内容编码头
                     unset($headers[$normalizedKeys['content-encoding']]);
 
                     // Fix content-length header
+					// 修复内容长度头
                     if (isset($normalizedKeys['content-length'])) {
                         $headers['x-encoded-content-length'] = $headers[$normalizedKeys['content-length']];
                         $length = (int) $stream->getSize();
@@ -222,6 +231,8 @@ class StreamHandler
         // that number of bytes has been read. This can prevent infinitely
         // reading from a stream when dealing with servers that do not honor
         // Connection: Close headers.
+		// 如果提供了内容长度标头，则在读取到指定字节数后停止读取。
+		// 这可以防止在处理不支持 Connection: Close 标头的服务器时，从流中无限读取数据。
         Psr7\Utils::copyToStream(
             $source,
             $sink,
@@ -292,6 +303,7 @@ class StreamHandler
 
         // HTTP/1.1 streams using the PHP stream wrapper require a
         // Connection: close header
+		// 使用 PHP 流包装器的 HTTP/1.1 流需要设置 Connection: close 头部信息
         if ($request->getProtocolVersion() === '1.1'
             && !$request->hasHeader('Connection')
         ) {
@@ -299,6 +311,7 @@ class StreamHandler
         }
 
         // Ensure SSL is verified by default
+		// 确保SSL在默认情况下验证
         if (!isset($options['verify'])) {
             $options['verify'] = true;
         }
@@ -327,6 +340,7 @@ class StreamHandler
         }
 
         // Microsoft NTLM authentication only supported with curl handler
+		// 只支持curl处理程序的Microsoft NTLM认证
         if (isset($options['auth'][2]) && 'ntlm' === $options['auth'][2]) {
             throw new \InvalidArgumentException('Microsoft NTLM authentication only supported with curl handler');
         }
@@ -567,6 +581,7 @@ class StreamHandler
             static function ($code, $a, $b, $c, $transferred, $total) use ($value) {
                 if ($code == \STREAM_NOTIFY_PROGRESS) {
                     // The upload progress cannot be determined. Use 0 for cURL compatibility:
+					// 上传进度不能确定。使用0用于旋度兼容性:
                     // https://curl.se/libcurl/c/CURLOPT_PROGRESSFUNCTION.html
                     $value($total, $transferred, 0, 0);
                 }
@@ -614,6 +629,7 @@ class StreamHandler
     private static function addNotification(array &$params, callable $notify): void
     {
         // Wrap the existing function if needed.
+		// 如果需要,关闭现有的函数。
         if (!isset($params['notification'])) {
             $params['notification'] = $notify;
         } else {

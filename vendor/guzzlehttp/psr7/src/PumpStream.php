@@ -19,6 +19,8 @@ use Psr\Http\Message\StreamInterface;
  * returned by the provided callable is buffered internally until drained using
  * the read() function of the PumpStream. The provided callable MUST return
  * false when there is no more data to read.
+ * 当调用提供的可调用时,流流将传递请求读取的数据量。
+ * callable可以选择忽略这个值,返回比请求更少或更多的字节。
  */
 final class PumpStream implements StreamInterface
 {

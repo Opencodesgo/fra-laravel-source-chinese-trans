@@ -38,6 +38,7 @@ final class AttributesHelper
         $cursor->advanceToNextNonSpaceOrNewline();
 
         // Quick check to see if we might have attributes
+		// 快速查看是否有属性
         if ($cursor->getCharacter() !== '{') {
             $cursor->restoreState($state);
 
@@ -49,6 +50,8 @@ final class AttributesHelper
         // matching individual attributes since they won't need to look ahead for the closing '}'
         // while dealing with the fact that attributes can technically contain curly braces.
         // So we'll just match the start and end braces up front.
+		// 尝试与整个属性列表表达式相匹配,而这比“现在”和“}”更少的性能,它简化了匹配的个人属性,因为它们不需要在处理属性时,在处理属性时,就不需要查看关闭的“}”。
+		// 所以我们只匹配开始和结束括号。
         $attributeExpression = $cursor->match(self::ATTRIBUTE_LIST);
         if ($attributeExpression === null) {
             $cursor->restoreState($state);
@@ -157,14 +160,17 @@ final class AttributesHelper
             $attrNameLower = \strtolower($name);
 
             // Remove any unsafe links
+			// 删除任何不安全的链接
             if (! $allowUnsafeLinks && ($attrNameLower === 'href' || $attrNameLower === 'src') && \is_string($value) && RegexHelper::isLinkPotentiallyUnsafe($value)) {
                 unset($attributes[$name]);
                 continue;
             }
 
             // No allowlist?
+			// 没有允许列表?
             if ($allowList === []) {
                 // Just remove JS event handlers
+				// 只需删除JS事件处理程序
                 if (\str_starts_with($attrNameLower, 'on')) {
                     unset($attributes[$name]);
                 }
@@ -173,6 +179,7 @@ final class AttributesHelper
             }
 
             // Remove any attributes not in that allowlist (case-sensitive)
+			// 删除不在allowlist(区分大小写)中的任何属性
             if (! isset($allowList[$name])) {
                 unset($attributes[$name]);
             }

@@ -19,7 +19,7 @@ use DateTimeInterface;
 
 /**
  * Trait Cast.
- * Cast 特征
+ * Cast 特征。
  *
  * Utils to cast into an other class.
  */

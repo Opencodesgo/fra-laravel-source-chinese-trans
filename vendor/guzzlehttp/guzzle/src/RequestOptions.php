@@ -19,6 +19,8 @@ final class RequestOptions
      * This option only works if your handler has the RedirectMiddleware. When
      * passing an associative array, you can provide the following key value
      * pairs:
+	 * allow_redirect:(bool | array)控制重定向行为。
+	 * 通过错误来禁用重定向,通过true启用重定向,传递一个关联来提供自定义重定向设置。
      *
      * - max: (int, default=5) maximum number of allowed redirects.
      * - strict: (bool, default=false) Set to true to use strict redirects
@@ -41,6 +43,7 @@ final class RequestOptions
      * the password in index [1], and you can optionally provide a built-in
      * authentication type in index [2]. Pass null to disable authentication
      * for a request.
+	 * auth:(数组)通过一个HTTP身份验证参数数组来使用请求。
      */
     public const AUTH = 'auth';
 

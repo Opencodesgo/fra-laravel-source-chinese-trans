@@ -20,6 +20,7 @@ namespace Monolog\Attribute;
  * 帮助将类或方法配置为处理器的可重用属性。
  * 
  * Using it offers no guarantee: it needs to be leveraged by a Monolog third-party consumer.
+ * 使用它不能保证:它需要由一个Monolog的第三方消费者来杠杆。
  * 
  * Using it with the Monolog library only has no effect at all: processors should still be turned into a callable if
  * needed and manually pushed to the loggers and to the processable handlers.

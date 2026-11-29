@@ -17,6 +17,7 @@ final class Query
      * value pair will become an array. This function does not parse nested
      * PHP style arrays into an associative array (e.g., `foo[a]=1&foo[b]=2`
      * will be parsed into `['foo[a]' => '1', 'foo[b]' => '2'])`.
+	 * 如果为相同的键找到多个值,那么密钥值对的值将成为一个数组。
      *
      * @param string   $str         Query string to parse
      * @param int|bool $urlEncoding How the query string is encoded
@@ -67,6 +68,7 @@ final class Query
      * This function can use the return value of `parse()` to build a query
      * string. This function does not modify the provided keys when an array is
      * encountered (like `http_build_query()` would).
+	 * 这个函数可以使用“解析()”的返回值()“构建查询字符串。
      *
      * @param array     $params           Query string parameters.
      * @param int|false $encoding         Set to false to not encode,

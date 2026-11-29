@@ -19,7 +19,7 @@ use Throwable;
 
 /**
  * Encodes whatever record data is passed to it as json
- * 将传递给它的任何记录数据编码为json
+ * 将传递给它的任何记录数据编码为json。
  *
  * This can be useful to log to databases or remote APIs
  *
@@ -60,6 +60,9 @@ class JsonFormatter extends NormalizerFormatter
      * formatted as a JSON-encoded array. However, for
      * compatibility with some API endpoints, alternative styles
      * are available.
+	 * 批处理模式选项用于配置多个记录的格式化样式。默认情况下，多个记录将以 JSON 编码的数组形式进行格式化。
+	 * 但为了与某些 API 端点兼容，还提供了其他格式选项。
+	 * 
      */
     public function getBatchMode(): int
     {
@@ -139,6 +142,7 @@ class JsonFormatter extends NormalizerFormatter
     /**
      * Use new lines to separate records instead of a
      * JSON-encoded array.
+	 * 使用换行符分隔记录，而不是用 JSON 编码的数组。
      *
      * @phpstan-param Record[] $records
      */
@@ -196,6 +200,7 @@ class JsonFormatter extends NormalizerFormatter
             }
 
             // if the object has specific json serializability we want to make sure we skip the __toString treatment below
+			// 如果对象具有特定的json序列化性，我们要确保跳过下面的__toString处理。
             if ($data instanceof \JsonSerializable) {
                 return $data;
             }
@@ -221,6 +226,7 @@ class JsonFormatter extends NormalizerFormatter
     /**
      * Normalizes given exception with or without its own stack trace based on
      * `includeStacktraces` property.
+	 * 根据 `includeStacktraces` 属性，将给定的异常进行规范化，并可选择是否包含其自身的堆栈跟踪。
      *
      * {@inheritDoc}
      */

@@ -19,7 +19,7 @@ use DateTimeInterface;
 
 /**
  * Format a log message into an Elasticsearch record
- * 将日志信息格式化为Elasticsearch记录
+ * 将日志信息格式化为Elasticsearch记录。
  *
  * @author Avtandil Kikabidze <akalongman@gmail.com>
  */
@@ -42,6 +42,7 @@ class ElasticsearchFormatter extends NormalizerFormatter
     public function __construct(string $index, string $type)
     {
         // Elasticsearch requires an ISO 8601 format date with optional millisecond precision.
+		// 弹性搜索需要一个ISO 8601格式的日期,可选毫秒精度。
         parent::__construct(DateTimeInterface::ISO8601);
 
         $this->index = $index;

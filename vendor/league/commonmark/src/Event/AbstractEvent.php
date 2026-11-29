@@ -27,6 +27,7 @@ use Psr\EventDispatcher\StoppableEventInterface;
  *
  * This class contains no event data. It is used by events that do not pass
  * state information to an event handler when an event is raised.
+ * 这个类包含没有事件数据。当事件被提出时,它被使用的事件使用,而这些事件不会将状态信息传递给事件处理程序。
  *
  * You can call the method stopPropagation() to abort the execution of
  * further listeners in your event listener.
@@ -52,6 +53,7 @@ abstract class AbstractEvent implements StoppableEventInterface
      * If multiple event listeners are connected to the same event, no
      * further event listener will be triggered once any trigger calls
      * stopPropagation().
+	 * 如果多个事件侦听器连接到相同的事件,那么在任何触发调用停止传播()时,就不会触发任何进一步的事件侦听器。
      */
     final public function stopPropagation(): void
     {

@@ -40,6 +40,7 @@ final class ThematicBreakParser extends AbstractBlockContinueParser
     public function tryContinue(Cursor $cursor, BlockContinueParserInterface $activeBlockParser): ?BlockContinue
     {
         // a horizontal rule can never container > 1 line, so fail to match
+		// 水平规则不能使用容器> 1行,所以不能匹配。
         return BlockContinue::none();
     }
 }

@@ -15,6 +15,7 @@ use Psr\Http\Message\RequestInterface;
  * When using the CurlHandler, custom curl options can be specified as an
  * associative array of curl option constants mapping to values in the
  * **curl** key of the "client" key of the request.
+ * 使用 CurlHandler 时，可以将自定义的 curl 选项指定为一个关联数组，其中 curl 选项常量映射到请求中“client”键下的“curl”键中的值。
  *
  * @final
  */

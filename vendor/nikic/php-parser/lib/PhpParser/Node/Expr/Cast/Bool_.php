@@ -1,5 +1,10 @@
 <?php declare(strict_types=1);
 
+
+/**
+ * PhpParser，节点，表达式，Cast，Bool_
+ */
+
 namespace PhpParser\Node\Expr\Cast;
 
 use PhpParser\Node\Expr\Cast;

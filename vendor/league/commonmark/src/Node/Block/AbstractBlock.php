@@ -24,7 +24,7 @@ use League\CommonMark\Node\Node;
 
 /**
  * Block-level element
- * 区块层级元素
+ * 区块层级元素。
  *
  * @method parent() ?AbstractBlock
  */

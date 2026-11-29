@@ -1,6 +1,6 @@
 <?php
 /**
- * League，Flysystem，无法检查文件是否存在
+ * League，Flysystem，无法检查文件存在
  */
 
 declare(strict_types=1);

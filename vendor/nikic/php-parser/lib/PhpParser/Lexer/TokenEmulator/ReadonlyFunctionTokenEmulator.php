@@ -14,6 +14,7 @@ use PhpParser\PhpVersion;
  * this reason, PHP 8.2 instead treats this as T_READONLY and then handles it specially in the
  * parser. This emulator only exists to handle this special case, which is skipped by the
  * PHP 8.1 ReadonlyTokenEmulator.
+ * 在 PHP 8.1 中，为了支持名为 readonly 的函数，lexer 对 "readonly(" 进行了特殊处理。
  */
 class ReadonlyFunctionTokenEmulator extends KeywordEmulator {
     public function getKeywordString(): string {

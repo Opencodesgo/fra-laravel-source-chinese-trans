@@ -58,11 +58,13 @@ final class Utils
         }
 
         // other type of stream, not supported
+		// 其他类型的流，不支持。
         if (false !== strpos($streamUrl, '://')) {
             return $streamUrl;
         }
 
         // already absolute
+		// 已经绝对
         if (substr($streamUrl, 0, 1) === '/' || substr($streamUrl, 1, 1) === ':' || substr($streamUrl, 0, 2) === '\\\\') {
             return $prefix.$streamUrl;
         }
@@ -107,12 +109,14 @@ final class Utils
 
     /**
      * Handle a json_encode failure.
-	 * 处理json_encode失败
+	 * 处理json_encode失败。
      *
      * If the failure is due to invalid string encoding, try to clean the
      * input and encode again. If the second encoding attempt fails, the
      * initial error is not encoding related or the input can't be cleaned then
      * raise a descriptive exception.
+	 * 如果失败是由于字符串编码无效导致的，请尝试清理输入内容后重新编码。
+	 * 如果第二次编码尝试失败，且初始错误与编码无关或输入无法清理，则抛出一个描述性异常。
      *
      * @param  int               $code        return code of json_last_error function
      * @param  mixed             $data        data that was meant to be encoded
@@ -200,7 +204,7 @@ final class Utils
 
     /**
      * Detect invalid UTF-8 string characters and convert to valid UTF-8.
-	 * 检测无效的UTF-8字符串字符并转换为有效的UTF-8
+	 * 检测无效的UTF-8字符串字符并转换为有效的UTF-8。
      *
      * Valid UTF-8 input will be left unmodified, but strings containing
      * invalid UTF-8 codepoints will be reencoded as UTF-8 with an assumed
@@ -208,6 +212,8 @@ final class Utils
      * incorrect output if the actual encoding was not ISO-8859-15, but it
      * will be clean UTF-8 output and will not rely on expensive and fragile
      * detection algorithms.
+	 * 有效的 UTF-8 输入将保持不变，但包含无效 UTF-8 字符编码的字符串会以假设原始编码为 ISO-8859-15 的方式重新编码为 UTF-8。
+	 * 如果实际编码并非 ISO-8859-15，这种转换可能导致输出结果错误，但它会产生干净的 UTF-8 输出，并且无需依赖昂贵且脆弱的检测算法。
      *
      * Function converts the input in place in the passed variable so that it
      * can be used as a callback for array_walk_recursive.

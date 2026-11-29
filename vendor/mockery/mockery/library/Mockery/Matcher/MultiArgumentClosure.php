@@ -31,6 +31,7 @@ class MultiArgumentClosure extends MatcherAbstract implements ArgumentListMatche
      * Actual passed by reference to preserve reference trail (where applicable)
      * back to the original method parameter.
 	 * 检查实际值是否与预期值匹配。
+	 * 实际通过引用保存引用跟踪(适用于适用的地方)回到原方法参数。
      *
      * @template TMixed
      *

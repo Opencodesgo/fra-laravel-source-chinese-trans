@@ -25,6 +25,7 @@ use Monolog\Utils;
  *
  * This rotation is only intended to be used as a workaround. Using logrotate to
  * handle the rotation is strongly encouraged when you can use it.
+ * 此旋转仅作为临时解决方案使用。当可以使用时，强烈建议采用 logrotate 来处理日志轮转。
  *
  * @author Christophe Coevoet <stof@notk.org>
  * @author Jordi Boggiano <j.boggiano@seld.be>
@@ -124,6 +125,7 @@ class RotatingFileHandler extends StreamHandler
         }
 
         // if the next rotation is expired, then we rotate immediately
+		// 如果下一次旋转已过期，则立即旋转。
         if ($this->nextRotation <= $record['datetime']) {
             $this->mustRotate = true;
             $this->close(); // triggers rotation
@@ -143,12 +145,14 @@ class RotatingFileHandler extends StreamHandler
     protected function rotate(): void
     {
         // update filename
+		// 更新文件名
         $this->url = $this->getTimedFilename();
         $this->nextRotation = new \DateTimeImmutable('tomorrow');
 
         $this->mustRotate = false;
 
         // skip GC of old logs if files are unlimited
+		// 如果文件是无限的，跳过旧日志的GC。
         if (0 === $this->maxFiles) {
             return;
         }
@@ -165,6 +169,7 @@ class RotatingFileHandler extends StreamHandler
         }
 
         // Sorting the files by name to remove the older ones
+		// 按名称对文件进行排序以删除较旧的文件
         usort($logFiles, function ($a, $b) {
             return strcmp($b, $a);
         });
@@ -173,6 +178,7 @@ class RotatingFileHandler extends StreamHandler
             if (is_writable($file)) {
                 // suppress errors here as unlink() might fail if two processes
                 // are cleaning up/rotating at the same time
+				// 在此处抑制错误，因为如果两个进程同时进行清理/旋转操作，unlink() 可能会失败。
                 set_error_handler(function (int $errno, string $errstr, string $errfile, int $errline): bool {
                     return false;
                 });

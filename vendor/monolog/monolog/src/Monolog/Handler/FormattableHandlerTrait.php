@@ -20,7 +20,7 @@ use Monolog\Formatter\LineFormatter;
 
 /**
  * Helper trait for implementing FormattableInterface
- * 实现FormattableInterface的辅助特性
+ * 实现FormattableInterface的辅助特性。
  *
  * @author Jordi Boggiano <j.boggiano@seld.be>
  */
@@ -58,6 +58,7 @@ trait FormattableHandlerTrait
 	 * 获取默认格式化程序。
      *
      * Overwrite this if the LineFormatter is not a good default for your handler.
+	 * 如果LineFormatter不是处理程序的良好默认值，请覆盖此设置。
      */
     protected function getDefaultFormatter(): FormatterInterface
     {

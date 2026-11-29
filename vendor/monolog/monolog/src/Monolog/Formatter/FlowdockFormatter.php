@@ -17,7 +17,7 @@ namespace Monolog\Formatter;
 
 /**
  * formats the record to be used in the FlowdockHandler
- * 格式化要在FlowdockHandler中使用的记录
+ * 格式化要在FlowdockHandler中使用的记录。
  *
  * @author Dominik Liebler <liebler.dominik@gmail.com>
  * @deprecated Since 2.9.0 and 3.3.0, Flowdock was shutdown we will thus drop this handler in Monolog 4

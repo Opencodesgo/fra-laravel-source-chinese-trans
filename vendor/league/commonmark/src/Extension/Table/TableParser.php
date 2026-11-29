@@ -134,8 +134,10 @@ final class TableParser extends AbstractBlockContinueParser implements BlockCont
 			// 主体不能有比头部更多的柱子
             for ($i = 0; $i < $headerColumns; $i++) {
                 // It can have less columns though, in which case we'll autocomplete the empty ones (up to some limit)
+				// 它可以有更少的列，在这种情况下，我们将自动完成空的（在某种限制下）。
                 if (! isset($cells[$i]) && $this->remainingAutocompletedCells-- <= 0) {
                     // Too many cells were auto-completed, so we'll just stop here
+					// 太多的细胞都是自动完成的,所以我们就在这里停下来。
                     return;
                 }
 
@@ -146,6 +148,7 @@ final class TableParser extends AbstractBlockContinueParser implements BlockCont
 
             if ($body === null) {
                 // It's valid to have a table without body. In that case, don't add an empty TableBody node.
+				// 有一张没有主体的桌子是有效的。在这种情况下,不要添加空的TableBody节点。
                 $body = new TableSection();
                 $this->block->appendChild($body);
             }
@@ -188,10 +191,12 @@ final class TableParser extends AbstractBlockContinueParser implements BlockCont
                         // Pipe is special for table parsing. An escaped pipe doesn't result in a new cell, but is
                         // passed down to inline parsing as an unescaped pipe. Note that that applies even for the `\|`
                         // in an input like `\\|` - in other words, table parsing doesn't support escaping backslashes.
+						// 管道符在表格解析中具有特殊用途。转义的管道符不会创建新单元格，而是作为未转义的管道符传递给内联解析。
                         $sb .= '|';
                         $cursor->advanceBy(1);
                     } else {
                         // Preserve backslash before other characters or at end of line.
+						// 在其他字符之前或行尾保留反斜杠
                         $sb .= '\\';
                     }
 

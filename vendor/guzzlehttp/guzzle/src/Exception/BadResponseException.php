@@ -10,7 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 
 /**
  * Exception when an HTTP error occurs (4xx or 5xx error)
- * HTTP错误发生时的异常（4xx或5xx错误）
+ * HTTP错误发生时的异常（4xx或5xx错误）。
  */
 class BadResponseException extends RequestException
 {

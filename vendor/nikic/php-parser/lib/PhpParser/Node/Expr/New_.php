@@ -1,5 +1,9 @@
 <?php declare(strict_types=1);
 
+/**
+ * PhpParser，节点，表达式，New_
+ */
+
 namespace PhpParser\Node\Expr;
 
 use PhpParser\Node;
@@ -15,6 +19,7 @@ class New_ extends CallLike {
 
     /**
      * Constructs a function call node.
+	 * 构造函数调用节点
      *
      * @param Node\Name|Expr|Node\Stmt\Class_ $class Class name (or class node for anonymous classes)
      * @param array<Arg|VariadicPlaceholder> $args Arguments

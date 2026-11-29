@@ -19,7 +19,7 @@ use DateTimeZone;
 
 /**
  * Overrides default json encoding of date time objects
- * 覆盖日期时间对象的默认json编码
+ * 覆盖日期时间对象的默认json编码。
  *
  * @author Menno Holtkamp
  * @author Jordi Boggiano <j.boggiano@seld.be>

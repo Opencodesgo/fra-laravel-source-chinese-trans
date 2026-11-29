@@ -17,6 +17,7 @@ use Nette;
 
 /**
  * Paginating math.
+ * 分页计算。
  *
  * @property   int $page
  * @property-read int $firstPage
@@ -50,6 +51,7 @@ class Paginator
 
 	/**
 	 * Sets current page number.
+	 * 设置当前页码
 	 */
 	public function setPage(int $page): static
 	{
@@ -92,6 +94,7 @@ class Paginator
 
 	/**
 	 * Returns the sequence number of the first element on the page
+	 * 返回页面上第一个元素的序号
 	 * @return int<0, max>
 	 */
 	public function getFirstItemOnPage(): int
@@ -104,6 +107,7 @@ class Paginator
 
 	/**
 	 * Returns the sequence number of the last element on the page
+	 * 返回页面上最后一个元素的序列号
 	 * @return int<0, max>
 	 */
 	public function getLastItemOnPage(): int
@@ -114,6 +118,7 @@ class Paginator
 
 	/**
 	 * Sets first page (base) number.
+	 * 设置第一页（基）号
 	 */
 	public function setBase(int $base): static
 	{
@@ -124,6 +129,7 @@ class Paginator
 
 	/**
 	 * Returns first page (base) number.
+	 * 返回第一页（基）号
 	 */
 	public function getBase(): int
 	{
@@ -133,6 +139,7 @@ class Paginator
 
 	/**
 	 * Returns zero-based page number.
+	 * 返回从零开始的页码
 	 * @return int<0, max>
 	 */
 	protected function getPageIndex(): int
@@ -168,6 +175,7 @@ class Paginator
 
 	/**
 	 * Returns the total number of pages.
+	 * 返回总页数
 	 * @return int<0, max>|null
 	 */
 	public function getPageCount(): ?int
@@ -191,6 +199,7 @@ class Paginator
 
 	/**
 	 * Returns the number of items to display on a single page.
+	 * 返回要在单个页面上显示的项数
 	 * @return positive-int
 	 */
 	public function getItemsPerPage(): int
@@ -201,6 +210,7 @@ class Paginator
 
 	/**
 	 * Sets the total number of items.
+	 * 设置项目的总数
 	 */
 	public function setItemCount(?int $itemCount = null): static
 	{
@@ -211,6 +221,7 @@ class Paginator
 
 	/**
 	 * Returns the total number of items.
+	 * 返回项目的总数
 	 * @return int<0, max>|null
 	 */
 	public function getItemCount(): ?int

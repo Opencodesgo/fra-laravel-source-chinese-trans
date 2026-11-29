@@ -186,6 +186,7 @@ class CarbonTimeZone extends DateTimeZone
     /**
      * Returns the first region string (such as "America/Toronto") that matches the current timezone or
      * false if no match is found.
+	 * 返回与当前时区匹配的第一个时区字符串（例如“America/Toronto”），如果未找到匹配项则返回 false。
      *
      * @see timezone_name_from_abbr native PHP function.
      *
@@ -206,6 +207,7 @@ class CarbonTimeZone extends DateTimeZone
         $date = $date ?: Carbon::now($this);
 
         // Integer construction no longer supported since PHP 8
+		// 自PHP 8起不再支持整数构造
         // @codeCoverageIgnoreStart
         try {
             $offset = @$this->getOffset($date) ?: 0;

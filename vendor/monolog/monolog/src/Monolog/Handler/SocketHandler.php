@@ -118,6 +118,7 @@ class SocketHandler extends AbstractProcessingHandler
 
     /**
      * Close socket, if open
+	 * 关闭套接字，如果打开。
      */
     public function closeSocket(): void
     {
@@ -449,6 +450,7 @@ class SocketHandler extends AbstractProcessingHandler
     private function writingIsTimedOut(int $sent): bool
     {
         // convert to ms
+		// 转换为ms
         if (0.0 == $this->writingTimeout) {
             return false;
         }

@@ -12,6 +12,7 @@ use PhpParser\NodeVisitorAbstract;
 /**
  * Visitor that connects a child node to its parent node
  * as well as its sibling nodes.
+ * 连接子节点与其父节点以及兄弟节点的访问者。
  *
  * With <code>$weakReferences=false</code> on the child node, the parent node can be accessed through
  * <code>$node->getAttribute('parent')</code>, the previous

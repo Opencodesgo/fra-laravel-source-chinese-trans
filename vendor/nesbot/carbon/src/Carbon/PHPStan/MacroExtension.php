@@ -24,7 +24,7 @@ use PHPStan\Type\TypehintHelper;
 
 /**
  * Class MacroExtension.
- * 类 MacroExtension
+ * 类 MacroExtension。
  *
  * @codeCoverageIgnore Pure PHPStan wrapper.
  */

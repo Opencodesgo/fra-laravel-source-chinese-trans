@@ -215,12 +215,13 @@ class Container
 
     /**
      * Generates a new mock object for this container
-	 * 为这个容器生成一个新的模拟对象
+	 * 为这个容器生成一个新的模拟对象。
      *
      * I apologies in advance for this. A God Method just fits the API which
      * doesn't require differentiating between classes, interfaces, abstracts,
      * names or partials - just so long as it's something that can be mocked.
      * I'll refactor it one day so it's easier to follow.
+	 * 我提前道歉了。上帝的方法就是适合于不需要区分类、接口、抽象、名称或部分的API——只要它是可以被愚弄的东西。我将重新考虑它,所以它更容易遵循。
      *
      * @template TMock of object
      *
@@ -270,6 +271,7 @@ class Container
             $arg = array_shift($args);
 
             // check for multiple interfaces
+			// 检查多个接口
             if (is_string($arg)) {
                 foreach (explode('|', $arg) as $type) {
                     if ($arg === 'null') {

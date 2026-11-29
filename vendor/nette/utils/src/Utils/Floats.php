@@ -63,6 +63,7 @@ class Floats
 
 	/**
 	 * Returns true if $a = $b
+	 * 如果$a = $b返回true
 	 * @throws \LogicException if one of parameters is NAN
 	 */
 	public static function areEqual(float $a, float $b): bool
@@ -73,6 +74,7 @@ class Floats
 
 	/**
 	 * Returns true if $a < $b
+	 * 如果$a < $b返回true
 	 * @throws \LogicException if one of parameters is NAN
 	 */
 	public static function isLessThan(float $a, float $b): bool
@@ -103,6 +105,7 @@ class Floats
 
 	/**
 	 * Returns true if $a >= $b
+	 * 如果$a >= $b返回true
 	 * @throws \LogicException if one of parameters is NAN
 	 */
 	public static function isGreaterThanOrEqualTo(float $a, float $b): bool

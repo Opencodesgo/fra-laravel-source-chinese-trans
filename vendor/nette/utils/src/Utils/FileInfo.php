@@ -57,7 +57,7 @@ final class FileInfo extends \SplFileInfo
 
 	/**
 	 * Returns the contents of the file.
-	 * 返回文件的内容。
+	 * 返回文件的内容
 	 * @throws Nette\IOException
 	 */
 	public function read(): string
@@ -68,7 +68,7 @@ final class FileInfo extends \SplFileInfo
 
 	/**
 	 * Writes the contents to the file.
-	 * 将内容写入文件。
+	 * 将内容写入文件
 	 * @throws Nette\IOException
 	 */
 	public function write(string $content): void

@@ -57,11 +57,13 @@ final class ListBlockStartParser implements BlockStartParserInterface, Configura
         $listItemParser = new ListItemParser($listData);
 
         // prepend the list block if needed
+		// 如果需要,预包列表块。
         $matched = $parserState->getLastMatchedBlockParser();
         if (! ($matched instanceof ListBlockParser) || ! $listData->equals($matched->getBlock()->getListData())) {
             $listBlockParser = new ListBlockParser($listData);
             // We start out with assuming a list is tight. If we find a blank line, we set it to loose later.
             // TODO for 3.0: Just make them tight by default in the block so we can remove this call
+			// 我们首先假设列表是紧缩的。如果发现空行，之后再将其设为松散。3.0版本待办事项：默认在块中将它们设为紧缩，以便我们可以移除此调用。
             $listBlockParser->getBlock()->setTight(true);
 
             return BlockStart::of($listBlockParser, $listItemParser)->at($cursor);
@@ -98,12 +100,14 @@ final class ListBlockStartParser implements BlockStartParserInterface, Configura
         }
 
         // Make sure we have spaces after
+		// 确保我们有空间
         $nextChar = $tmpCursor->peek($markerLength);
         if (! ($nextChar === null || $nextChar === "\t" || $nextChar === ' ')) {
             return null;
         }
 
         // If it interrupts paragraph, make sure first line isn't blank
+		// 如果中断段落,确保第一行不是空白。
         if ($inParagraph && ! RegexHelper::matchAt(RegexHelper::REGEX_NON_SPACE, $rest, $markerLength)) {
             return null;
         }
@@ -145,6 +149,7 @@ final class ListBlockStartParser implements BlockStartParserInterface, Configura
     private function generateListMarkerRegex(): string
     {
         // No configuration given - use the defaults
+		// 没有配置-使用默认值。
         if ($this->config === null) {
             return $this->listMarkerRegex = '/^[*+-]/';
         }

@@ -53,6 +53,7 @@ final class Html5EntityDecoder
     {
         // Only convert code points within planes 0-2, excluding NULL
         // phpcs:ignore Generic.PHP.ForbiddenFunctions.Found
+		// 只转换平面0-2内的代码点，不包括NULL。
         if (empty($number) || $number > 0x2FFFF) {
             return self::fromHex('fffd');
         }

@@ -97,12 +97,14 @@ final class UrlAutolinkParser implements InlineParserInterface
         $cursor = $inlineContext->getCursor();
 
         // Autolinks can only come at the beginning of a line, after whitespace, or certain delimiting characters
+		// Autolinks只能在一行的开头,在空白之后,或者某些限定字符。
         $previousChar = $cursor->peek(-1);
         if (! \in_array($previousChar, self::ALLOWED_AFTER, true)) {
             return false;
         }
 
         // Check if we have a valid URL
+		// 检查我们是否有一个有效的URL
         if (! \preg_match($this->finalRegex, $cursor->getRemainder(), $matches)) {
             return false;
         }
@@ -110,17 +112,21 @@ final class UrlAutolinkParser implements InlineParserInterface
         $url = $matches[0];
 
         // Does the URL end with punctuation that should be stripped?
+		// URL是否以应该去掉的标点符号结尾？
         if (\preg_match('/(.+?)([?!.,:*_~]+)$/', $url, $matches)) {
             // Add the punctuation later
+			// 稍后再加标点符号
             $url = $matches[1];
         }
 
         // Does the URL end with something that looks like an entity reference?
+		// URL以类似实体引用的东西结束吗?
         if (\preg_match('/(.+)(&[A-Za-z0-9]+;)$/', $url, $matches)) {
             $url = $matches[1];
         }
 
         // Does the URL need unmatched parens chopped off?
+		// URL是否需要不匹配的快照?
         if (\substr($url, -1) === ')' && ($diff = self::diffParens($url)) > 0) {
             $url = \substr($url, 0, -$diff);
         }
@@ -148,6 +154,8 @@ final class UrlAutolinkParser implements InlineParserInterface
         // If there is a greater number of closing parentheses than opening ones,
         // we don’t consider ANY of the last characters as part of the autolink,
         // in order to facilitate including an autolink inside a parenthesis.
+		// 扫描整个自动链接，统计括号的总数。
+		// 如果闭合括号的数量多于打开括号的数量，则我们不将最后的任何字符视为自动链接的一部分，以便能够将自动链接包含在括号内。
         \preg_match_all('/[()]/', $content, $matches);
 
         $charCount = ['(' => 0, ')' => 0];

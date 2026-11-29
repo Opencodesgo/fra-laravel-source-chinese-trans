@@ -12,7 +12,7 @@ use Psr\Http\Message\StreamInterface;
 
 /**
  * Trait implementing functionality common to requests and responses.
- * 实现请求和响应通用功能的特征
+ * 实现请求和响应通用功能的特征。
  */
 trait MessageTrait
 {
@@ -152,6 +152,7 @@ trait MessageTrait
         $this->headerNames = $this->headers = [];
         foreach ($headers as $header => $value) {
             // Numeric array keys are converted to int by PHP.
+			// 数字数组键被PHP转换成int
             $header = (string) $header;
 
             $this->assertHeader($header);
@@ -187,9 +188,10 @@ trait MessageTrait
 
     /**
      * Trims whitespace from the header values.
-	 * 从标头值中裁剪空白
+	 * 从标头值中裁剪空白。
      *
      * Spaces and tabs ought to be excluded by parsers when extracting the field value from a header field.
+	 * 当从标题字段中提取字段值时,空格和选项卡应该被解析器排除在外。
      *
      * header-field = field-name ":" OWS field-value OWS
      * OWS          = *( SP / HTAB )
@@ -252,11 +254,14 @@ trait MessageTrait
     {
         // The regular expression intentionally does not support the obs-fold production, because as
         // per RFC 7230#3.2.4:
+		// 通常的表达式不支持obs -折版,因为按RFC 7230 # 3.2.4:
         //
         // A sender MUST NOT generate a message that includes
         // line folding (i.e., that has any field-value that contains a match to
         // the obs-fold rule) unless the message is intended for packaging
         // within the message/http media type.
+		// 发送方不能生成包含行折叠式(即)的信息。
+		// 除非消息是用于消息/ http媒体类型的包装,否则它具有任何与obs -折叠规则相匹配的字段值。
         //
         // Clients must not send a request with line folding and a server sending folded headers is
         // likely very rare. Line folding is a fairly obscure feature of HTTP/1.1 and thus not accepting

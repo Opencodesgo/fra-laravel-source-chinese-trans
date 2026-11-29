@@ -50,6 +50,7 @@ class NewRelicHandler extends AbstractProcessingHandler
     /**
      * Some context and extra data is passed into the handler as arrays of values. Do we send them as is
      * (useful if we are using the API), or explode them for display on the NewRelic RPM website?
+	 * 一些上下文和额外数据以值的数组形式传递给处理器。我们是直接原样发送（如果使用 API 时有用），还是将其拆分后在 NewRelic RPM 网站上显示？
      *
      * @var bool
      */
@@ -140,6 +141,7 @@ class NewRelicHandler extends AbstractProcessingHandler
     /**
      * Returns the appname where this log should be sent. Each log can override the default appname, set in this
      * handler's constructor, by providing the appname in it's context.
+	 * 返回应发送此日志的应用程序名称。每个日志可以通过在上下文中提供应用程序名称，来覆盖本处理器构造函数中设置的默认应用程序名称。
      *
      * @param mixed[] $context
      */
@@ -155,7 +157,7 @@ class NewRelicHandler extends AbstractProcessingHandler
     /**
      * Returns the name of the current transaction. Each log can override the default transaction name, set in this
      * handler's constructor, by providing the transaction_name in it's context
-	 * 返回当前事务的名称。
+	 * 返回当前事务的名称。每个日志都可以通过在上下文中提供 transaction_name 来覆盖此处理器构造函数中设置的默认事务名称。
      *
      * @param mixed[] $context
      */
@@ -170,7 +172,7 @@ class NewRelicHandler extends AbstractProcessingHandler
 
     /**
      * Sets the NewRelic application that should receive this log.
-	 * 设置应该接收此日志的NewRelic应用程序。
+	 * 设置应该接收此日志的NewRelic应用程序
      */
     protected function setNewRelicAppName(string $appName): void
     {

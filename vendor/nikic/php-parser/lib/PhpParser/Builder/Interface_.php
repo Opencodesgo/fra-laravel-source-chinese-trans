@@ -64,6 +64,7 @@ class Interface_ extends Declaration {
             $this->constants[] = $stmt;
         } elseif ($stmt instanceof Stmt\ClassMethod) {
             // we erase all statements in the body of an interface method
+			// 我们擦除接口方法体中的所有语句
             $stmt->stmts = null;
             $this->methods[] = $stmt;
         } else {

@@ -189,6 +189,7 @@ final class FileSystem
 	/**
 	 * Reads the file content line by line. Because it reads continuously as we iterate over the lines,
 	 * it is possible to read files larger than the available memory.
+	 * 逐行读取文件内容。由于在遍历行时持续读取，因此可以读取比可用内存更大的文件。
 	 * @return \Generator<int, string>
 	 * @throws Nette\IOException  on error occurred
 	 */
@@ -219,6 +220,7 @@ final class FileSystem
 
 	/**
 	 * Writes the string to a file.
+	 * 将字符串写入文件
 	 * @throws Nette\IOException  on error occurred
 	 */
 	public static function write(string $file, string $content, ?int $mode = 0666): void
@@ -246,6 +248,7 @@ final class FileSystem
 	/**
 	 * Sets file permissions to `$fileMode` or directory permissions to `$dirMode`.
 	 * Recursively traverses and sets permissions on the entire contents of the directory as well.
+	 * 将文件权限设置为 `$fileMode`，或将目录权限设置为 `$dirMode`。同时递归遍历并设置目录内所有内容的权限。
 	 * @throws Nette\IOException  on error occurred
 	 */
 	public static function makeWritable(string $path, int $dirMode = 0777, int $fileMode = 0666): void
@@ -280,6 +283,7 @@ final class FileSystem
 
 	/**
 	 * Determines if the path is absolute.
+	 * 确定路径是否是绝对的
 	 */
 	public static function isAbsolute(string $path): bool
 	{
@@ -310,6 +314,7 @@ final class FileSystem
 
 	/**
 	 * Joins all segments of the path and normalizes the result.
+	 * 连接路径的所有片段并规范化结果
 	 */
 	public static function joinPaths(string ...$paths): string
 	{
@@ -319,6 +324,7 @@ final class FileSystem
 
 	/**
 	 * Resolves a path against a base path. If the path is absolute, returns it directly, if it's relative, joins it with the base path.
+	 * 根据基路径解析路径。如果路径是绝对的，直接返回，如果是相对的，将它与基本路径连接。
 	 */
 	public static function resolvePath(string $basePath, string $path): string
 	{

@@ -56,6 +56,7 @@ class Frame implements Serializable
         // @todo: This can be made more reliable by checking if we've entered
         // eval() in a previous trace, but will need some more work on the upper
         // trace collector(s).
+		// 检查这个帧是否发生在eval（）中。
         if (preg_match('/^(.*)\((\d+)\) : (?:eval\(\)\'d|assert) code$/', $file, $matches)) {
             $file = $this->frame['file'] = $matches[1];
             $this->frame['line'] = (int) $matches[2];
@@ -63,6 +64,7 @@ class Frame implements Serializable
 
         if ($shortened && is_string($file)) {
             // Replace the part of the path that all frames have in common, and add 'soft hyphens' for smoother line-breaks.
+			// 替换所有帧中常见的路径的一部分,并添加“软连字符”,以实现更平滑的线路中断。
             $dirname = dirname(dirname(dirname(dirname(dirname(dirname(__DIR__))))));
             if ($dirname !== '/') {
                 $file = str_replace($dirname, "&hellip;", $file);
@@ -108,6 +110,7 @@ class Frame implements Serializable
     /**
      * Returns the full contents of the file for this frame,
      * if it's known.
+	 * 如果已知，返回此帧的文件完整内容。
      * @return string|null
      */
     public function getFileContents()
@@ -124,6 +127,7 @@ class Frame implements Serializable
                 $this->fileContentsCache = file_get_contents($filePath);
             } catch (ErrorException $exception) {
                 // Internal file paths of PHP extensions cannot be opened
+				// PHP扩展的内部文件路径无法打开
             }
         }
 
@@ -134,9 +138,11 @@ class Frame implements Serializable
      * Adds a comment to this frame, that can be received and
      * used by other handlers. For example, the PrettyPage handler
      * can attach these comments under the code for each frame.
+	 * 为该框架添加一条评论，其他处理器可以接收并使用。例如，PrettyPage 处理器可以在每个框架的代码下方附加这些评论。
      *
      * An interesting use for this would be, for example, code analysis
      * & annotations.
+	 * 这将是一个有趣的用法,例如,代码分析和注释。
      *
      * @param string $comment
      * @param string $context Optional string identifying the origin of the comment
@@ -153,6 +159,7 @@ class Frame implements Serializable
      * Returns all comments for this frame. Optionally allows
      * a filter to only retrieve comments from a specific
      * context.
+	 * 返回此框架下的所有评论。可选地允许使用过滤器，仅获取特定上下文中的评论。
      *
      * @param  string  $filter
      * @return array[]
@@ -173,6 +180,7 @@ class Frame implements Serializable
     /**
      * Returns the array containing the raw frame data from which
      * this Frame object was built
+	 * 返回包含此 Frame 对象所构建的原始帧数据的数组
      *
      * @return array
      */
@@ -184,6 +192,7 @@ class Frame implements Serializable
     /**
      * Returns the contents of the file for this frame as an
      * array of lines, and optionally as a clamped range of lines.
+	 * 返回此帧文件的内容，作为一行行的数组，并可选择性地返回一个限定范围的行。
      *
      * NOTE: lines are 0-indexed
      *
@@ -205,6 +214,7 @@ class Frame implements Serializable
             $lines = explode("\n", $contents);
 
             // Get a subset of lines from $start to $end
+			// 这将是一个有趣的用法,例如,代码分析和注释。
             if ($length !== null) {
                 $start  = (int) $start;
                 $length = (int) $length;
@@ -228,6 +238,7 @@ class Frame implements Serializable
     /**
      * Implements the Serializable interface, with special
      * steps to also save the existing comments.
+	 * 实现 Serializable 接口，并包含特殊步骤以保存现有的评论。
      *
      * @see Serializable::serialize
      * @return string
@@ -254,6 +265,7 @@ class Frame implements Serializable
     /**
      * Unserializes the frame data, while also preserving
      * any existing comment data.
+	 * 反序列化帧数据，同时保留现有的任何注释数据。
      *
      * @see Serializable::unserialize
      * @param string $serializedFrame
@@ -295,6 +307,7 @@ class Frame implements Serializable
 
     /**
      * Returns whether this frame belongs to the application or not.
+	 * 返回该框架是否属于应用程序
      *
      * @return boolean
      */

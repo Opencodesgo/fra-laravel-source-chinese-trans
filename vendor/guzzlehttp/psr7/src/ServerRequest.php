@@ -15,18 +15,21 @@ use Psr\Http\Message\UriInterface;
 
 /**
  * Server-side HTTP request
- * 服务器端HTTP请求
+ * 服务器端HTTP请求。
  *
  * Extends the Request definition to add methods for accessing incoming data,
  * specifically server parameters, cookies, matched path parameters, query
  * string arguments, body parameters, and upload file information.
+ * 扩展请求定义,以添加访问传入数据的方法,具体服务器参数、cookie、匹配路径参数、查询字符串参数、body参数和上传文件信息。
  *
  * "Attributes" are discovered via decomposing the request (and usually
  * specifically the URI path), and typically will be injected by the application.
+ * “属性”是通过分解请求(通常是URI路径)来发现的,通常会被应用程序注入。
  *
  * Requests are considered immutable; all methods that might change state are
  * implemented such that they retain the internal state of the current
  * message and return a new instance that contains the changed state.
+ * 请求被认为是不可变的;所有可能改变状态的方法都实现了这样的方法,这样它们保留了当前消息的内部状态,并返回一个包含更改状态的新实例。
  */
 class ServerRequest extends Request implements ServerRequestInterface
 {
@@ -115,6 +118,7 @@ class ServerRequest extends Request implements ServerRequestInterface
      *
      * If the specification represents an array of values, this method will
      * delegate to normalizeNestedFileSpec() and return that return value.
+	 * 如果该规范表示一个值数组,那么该方法将委托实现normalizeNestedFileSpec(),并返回返回值。
      *
      * @param array $value $_FILES struct
      *
@@ -141,6 +145,7 @@ class ServerRequest extends Request implements ServerRequestInterface
      *
      * Loops through all nested files and returns a normalized array of
      * UploadedFileInterface instances.
+	 * 循环遍历所有嵌套文件,并返回一组归一化数组的UploadedFileInterface实例。
      *
      * @return UploadedFileInterface[]
      */
@@ -164,6 +169,7 @@ class ServerRequest extends Request implements ServerRequestInterface
 
     /**
      * Return a ServerRequest populated with superglobals:
+	 * 返回使用超全局的服务器请求:
      * $_GET
      * $_POST
      * $_COOKIE

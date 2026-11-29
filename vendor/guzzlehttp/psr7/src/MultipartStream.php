@@ -12,6 +12,7 @@ use Psr\Http\Message\StreamInterface;
 /**
  * Stream that when read returns bytes for a streaming multipart or
  * multipart/form-data stream.
+ * 流时,当读取流媒体多部分或多部分/表单数据流的字节字节时。
  */
 final class MultipartStream implements StreamInterface
 {
@@ -83,6 +84,7 @@ final class MultipartStream implements StreamInterface
         }
 
         // Add the trailing boundary with CRLF
+		// 添加与CRLF的尾随边界
         $stream->addStream(Utils::streamFor("--{$this->boundary}--\r\n"));
 
         return $stream;
@@ -125,6 +127,7 @@ final class MultipartStream implements StreamInterface
     private function createElement(string $name, StreamInterface $stream, ?string $filename, array $headers): array
     {
         // Set a default content-disposition header if one was no provided
+		// 如果没有提供默认的内容处理头,设置一个默认的内容处理头。
         $disposition = self::getHeader($headers, 'content-disposition');
         if (!$disposition) {
             $headers['Content-Disposition'] = ($filename === '0' || $filename)
@@ -137,6 +140,7 @@ final class MultipartStream implements StreamInterface
         }
 
         // Set a default content-length header if one was no provided
+		// 如果没有提供默认内容,则设置默认的内容-长度头。
         $length = self::getHeader($headers, 'content-length');
         if (!$length) {
             if ($length = $stream->getSize()) {
@@ -145,6 +149,7 @@ final class MultipartStream implements StreamInterface
         }
 
         // Set a default Content-Type if one was not supplied
+		// 设置默认内容-类型,如果没有提供。
         $type = self::getHeader($headers, 'content-type');
         if (!$type && ($filename === '0' || $filename)) {
             $headers['Content-Type'] = MimeType::fromFilename($filename) ?? 'application/octet-stream';

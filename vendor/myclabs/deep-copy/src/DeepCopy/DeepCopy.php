@@ -1,6 +1,6 @@
 <?php
 /**
- * DeepCopy，深层复制
+ * DeepCopy，深度复制
  */
 
 namespace DeepCopy;
@@ -242,16 +242,19 @@ class DeepCopy
     private function copyObjectProperty($object, ReflectionProperty $property)
     {
         // Ignore static properties
+		// 忽略静态属性
         if ($property->isStatic()) {
             return;
         }
 
         // Ignore readonly properties
+		// 忽略只读属性
         if (method_exists($property, 'isReadOnly') && $property->isReadOnly()) {
             return;
         }
 
         // Apply the filters
+		// 应用过滤器
         foreach ($this->filters as $item) {
             /** @var Matcher $matcher */
             $matcher = $item['matcher'];
@@ -281,6 +284,7 @@ class DeepCopy
         }
 
         // Ignore uninitialized properties (for PHP >7.4)
+		// 忽略未初始化的属性（对于PHP >7.4）
         if (method_exists($property, 'isInitialized') && !$property->isInitialized($object)) {
             return;
         }

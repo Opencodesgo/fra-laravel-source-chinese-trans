@@ -166,6 +166,7 @@ class DomainPart extends PartParser
                 $commentsResult = $this->parseComments();
 
                 //Invalid comment parsing
+				// 无效的注释解析
                 if ($commentsResult->isInvalid()) {
                     return $commentsResult;
                 }

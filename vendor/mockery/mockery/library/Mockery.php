@@ -314,6 +314,7 @@ class Mockery
     /**
      * Lazy loader and Getter for the global
      * configuration container.
+	 * 用于全局配置容器的懒惰装载机和Getter
      *
      * @return Configuration
      */
@@ -344,6 +345,7 @@ class Mockery
     /**
      * Creates and returns a default generator
      * used inside this class.
+	 * 创建并返回在这个类中使用的默认生成器
      *
      * @return CachingGenerator
      */
@@ -366,6 +368,7 @@ class Mockery
     /**
      * Lazy loader method and getter for
      * the generator property.
+	 * 惰性加载方法和生成器属性
      *
      * @return Generator
      */
@@ -381,6 +384,7 @@ class Mockery
     /**
      * Lazy loader method and getter for
      * the $_loader property.
+	 * 懒加载方法以及 $_loader 属性的获取器
      *
      * @return Loader
      */
@@ -587,6 +591,7 @@ class Mockery
     /**
      * Utility function to parse shouldReceive() arguments and generate
      * expectations from such as needed.
+	 * 用于解析 shouldReceive() 参数并根据需要生成期望的实用函数
      *
      * @template TReturnArgs
      *
@@ -749,6 +754,7 @@ class Mockery
     /**
      * Sets up expectations on the members of the CompositeExpectation and
      * builds up any demeter chain that was passed to shouldReceive.
+	 * 为复合期望的成员设置预期，并构建传递给应接收方的任何德墨忒尔链。
      *
      * @param string  $arg
      * @param Closure $add
@@ -848,6 +854,7 @@ class Mockery
     /**
      * Utility method used for recursively generating
      * an object or array representation.
+	 * 用于递归生成对象或数组表示的实用方法
      *
      * @template TArgument
      *
@@ -896,6 +903,7 @@ class Mockery
          * We could eval here, but it doesn't play well with the way
          * PHPUnit tries to backup global state and the require definition
          * loader
+		 * 我们本可以在这里进行评估，但与 PHPUnit 尝试备份全局状态以及 require 定义加载器的方式不兼容。
          */
         $fileName = \tempnam(\sys_get_temp_dir(), 'Mockery');
 
@@ -938,6 +946,7 @@ class Mockery
     /**
      * Gets the string representation
      * of any passed argument.
+	 * 获取传递的任何参数的字符串表示形式
      *
      * @param mixed $argument
      * @param int   $depth
@@ -992,7 +1001,7 @@ class Mockery
 
     /**
      * Gets a specific demeter mock from the ones kept by the container.
-	 * 从容器保存的模拟中获取特定的直径模拟。
+	 * 从容器保存的模拟中获取特定的直径模拟
      *
      * @template TMock of object
      *
@@ -1008,6 +1017,7 @@ class Mockery
     /**
      * Gets a new demeter configured
      * mock from the container.
+	 * 从容器中获取一个已配置的新 demeter 模拟实例
      *
      * @param string $parent
      * @param string $method

@@ -46,6 +46,7 @@ abstract class BigNumber implements \Serializable, \JsonSerializable
 	 * 创建给定值的bignnumber
      *
      * The concrete return type is dependent on the given value, with the following rules:
+	 * 具体的返回类型依赖于给定的值,遵循以下规则:
      *
      * - BigNumber instances are returned as is
      * - integer numbers are returned as BigInteger
@@ -524,6 +525,7 @@ abstract class BigNumber implements \Serializable, \JsonSerializable
      *
      * Note that this method can discard information as the precision of a floating-point value
      * is inherently limited.
+	 * 注意,该方法可以丢弃信息,因为浮点值的精度本质上是有限的。
      *
      * If the number is greater than the largest representable floating point number, positive infinity is returned.
      * If the number is less than the smallest representable floating point number, negative infinity is returned.

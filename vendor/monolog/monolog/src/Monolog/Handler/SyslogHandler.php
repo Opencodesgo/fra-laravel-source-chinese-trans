@@ -20,7 +20,7 @@ use Monolog\Utils;
 
 /**
  * Logs to syslog service.
- * 日志到syslog服务
+ * 日志到syslog服务。
  *
  * usage example:
  *

@@ -12,7 +12,7 @@ use Psr\Http\Message\UriInterface;
 /**
  * Represents data at the point after it was transferred either successfully
  * or after a network error.
- * 表示成功传输后或网络错误后的数据点
+ * 表示成功传输后或网络错误后的数据点。
  */
 final class TransferStats
 {
@@ -87,11 +87,12 @@ final class TransferStats
 
     /**
      * Gets handler specific error data.
-	 * 获取特定于处理程序的错误数据
+	 * 获取特定于处理程序的错误数据。
      *
      * This might be an exception, a integer representing an error code, or
      * anything else. Relying on this value assumes that you know what handler
      * you are using.
+	 * 这可能是个例外情况，一个表示错误代码的整数，或其他任何内容。依赖此值意味着你已知所使用的处理程序。
      *
      * @return mixed
      */

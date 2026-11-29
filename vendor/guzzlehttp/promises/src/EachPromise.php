@@ -10,6 +10,7 @@ namespace GuzzleHttp\Promise;
 /**
  * Represents a promise that iterates over many promises and invokes
  * side-effect functions in the process.
+ * 表示一个承诺，它会遍历多个承诺，并在过程中调用副作用函数。
  *
  * @final
  */
@@ -108,6 +109,7 @@ class EachPromise implements PromisorInterface
             reset($this->pending);
             // Consume a potentially fluctuating list of promises while
             // ensuring that indexes are maintained (precluding array_shift).
+			// 在确保索引保持有效的同时，消费可能波动的承诺列表（避免使用 array_shift）。
             while ($promise = current($this->pending)) {
                 next($this->pending);
                 $promise->wait();
@@ -118,6 +120,7 @@ class EachPromise implements PromisorInterface
         });
 
         // Clear the references when the promise is resolved.
+		// 当承诺得到解决时,清除引用。
         $clearFn = function (): void {
             $this->iterable = $this->concurrency = $this->pending = null;
             $this->onFulfilled = $this->onRejected = null;
@@ -131,6 +134,7 @@ class EachPromise implements PromisorInterface
     {
         if (!$this->concurrency) {
             // Add all pending promises.
+			// 添加所有未决的承诺
             while ($this->addPending() && $this->advanceIterator()) {
             }
 
@@ -138,11 +142,13 @@ class EachPromise implements PromisorInterface
         }
 
         // Add only up to N pending promises.
+		// 只加到N未决的承诺
         $concurrency = is_callable($this->concurrency)
             ? ($this->concurrency)(count($this->pending))
             : $this->concurrency;
         $concurrency = max($concurrency - count($this->pending), 0);
         // Concurrency may be set to 0 to disallow new promises.
+		// 并发可能设置为0,以不允许新的承诺。
         if (!$concurrency) {
             return;
         }
@@ -169,6 +175,7 @@ class EachPromise implements PromisorInterface
 
         // Iterable keys may not be unique, so we use a counter to
         // guarantee uniqueness
+		// 可迭代的键可能不唯一，因此我们使用计数器来确保唯一性。
         $idx = $this->nextPendingIndex++;
 
         $this->pending[$idx] = $promise->then(
@@ -201,6 +208,7 @@ class EachPromise implements PromisorInterface
     {
         // Place a lock on the iterator so that we ensure to not recurse,
         // preventing fatal generator errors.
+		// 在迭代器上设置一个锁，以确保不会递归，从而避免致命的生成器错误。
         if ($this->mutex) {
             return false;
         }
@@ -223,6 +231,7 @@ class EachPromise implements PromisorInterface
     private function step(int $idx): void
     {
         // If the promise was already resolved, then ignore this step.
+		// 如果承诺已经解决，那么忽略此步骤。
         if (Is::settled($this->aggregate)) {
             return;
         }
@@ -232,8 +241,10 @@ class EachPromise implements PromisorInterface
         // Only refill pending promises if we are not locked, preventing the
         // EachPromise to recursively invoke the provided iterator, which
         // cause a fatal error: "Cannot resume an already running generator"
+		// 只有在没有锁定的情况下,才重新填充承诺,防止each承诺再次调用提供的迭代器,这导致了一个致命的错误:“不能恢复已经运行的生成器”
         if ($this->advanceIterator() && !$this->checkIfFinished()) {
             // Add more pending promises if possible.
+			// 如果可能的话,增加更多悬而未决的承诺。
             $this->refillPending();
         }
     }
@@ -242,6 +253,7 @@ class EachPromise implements PromisorInterface
     {
         if (!$this->pending && !$this->iterable->valid()) {
             // Resolve the promise if there's nothing left to do.
+			// 如果没有什么可做的，就解决这个承诺。
             $this->aggregate->resolve(null);
 
             return true;

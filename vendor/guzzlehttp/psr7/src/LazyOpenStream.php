@@ -12,6 +12,7 @@ use Psr\Http\Message\StreamInterface;
 /**
  * Lazily reads or writes to a file that is opened only after an IO operation
  * take place on the stream.
+ * 延迟读取或写入文件,只有在在流上进行IO操作后才打开的文件。
  */
 final class LazyOpenStream implements StreamInterface
 {
@@ -39,6 +40,7 @@ final class LazyOpenStream implements StreamInterface
 
         // unsetting the property forces the first access to go through
         // __get().
+		// 取消属性迫使第一个访问通过__get()
         unset($this->stream);
     }
 

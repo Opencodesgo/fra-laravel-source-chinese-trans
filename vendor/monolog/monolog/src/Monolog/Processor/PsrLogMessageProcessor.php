@@ -19,7 +19,7 @@ use Monolog\Utils;
 
 /**
  * Processes a record's message according to PSR-3 rules
- * 根据PSR-3规则处理记录的消息
+ * 根据PSR-3规则处理记录的消息。
  *
  * It replaces {foo} with the value from $context['foo']
  *
@@ -67,6 +67,7 @@ class PsrLogMessageProcessor implements ProcessorInterface
                 if (!$this->dateFormat && $val instanceof \Monolog\DateTimeImmutable) {
                     // handle monolog dates using __toString if no specific dateFormat was asked for
                     // so that it follows the useMicroseconds flag
+					// 如果未指定特定的日期格式，则使用 __toString 处理单声道日期，以遵循 useMicroseconds 标志。
                     $replacements[$placeholder] = (string) $val;
                 } else {
                     $replacements[$placeholder] = $val->format($this->dateFormat ?: static::SIMPLE_DATE);

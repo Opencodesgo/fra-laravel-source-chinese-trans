@@ -13,7 +13,7 @@ use Psr\Http\Message\ResponseInterface;
 
 /**
  * HTTP Request exception
- * HTTP请求异常
+ * HTTP请求异常。
  */
 class RequestException extends TransferException implements RequestExceptionInterface
 {
@@ -40,6 +40,7 @@ class RequestException extends TransferException implements RequestExceptionInte
         array $handlerContext = []
     ) {
         // Set the code of the exception if the response is set and not future.
+		// 如果响应设置但未设置,设置异常代码。
         $code = $response ? $response->getStatusCode() : 0;
         parent::__construct($message, $code, $previous);
         $this->request = $request;
@@ -49,6 +50,7 @@ class RequestException extends TransferException implements RequestExceptionInte
 
     /**
      * Wrap non-RequestExceptions with a RequestException
+	 * 向RequestException包装非请求异常
      */
     public static function wrapException(RequestInterface $request, \Throwable $e): RequestException
     {
@@ -136,6 +138,7 @@ class RequestException extends TransferException implements RequestExceptionInte
 
     /**
      * Check if a response was received
+	 * 检查是否收到回复
      */
     public function hasResponse(): bool
     {
@@ -144,12 +147,14 @@ class RequestException extends TransferException implements RequestExceptionInte
 
     /**
      * Get contextual information about the error from the underlying handler.
-	 * 从底层处理程序获取有关错误的上下文信息
+	 * 从底层处理程序获取有关错误的上下文信息。
      *
      * The contents of this array will vary depending on which handler you are
      * using. It may also be just an empty array. Relying on this data will
      * couple you to a specific handler, but can give more debug information
      * when needed.
+	 * 这个数组的内容会根据您使用的处理器的不同而有所不同。它也可能只是一个空数组。
+	 * 依赖此数据将使您适应特定的处理程序,但在需要时可以提供更多的调试信息。
      */
     public function getHandlerContext(): array
     {

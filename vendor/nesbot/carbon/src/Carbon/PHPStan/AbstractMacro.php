@@ -1,6 +1,6 @@
 <?php
 /**
- * Carbon，PHPStan，抽象的宏观 
+ * Carbon，PHPStan，抽象的宏
  */
 
 declare(strict_types=1);
@@ -77,6 +77,7 @@ abstract class AbstractMacro implements BuiltinMethodReflection
 
     /**
      * Macro constructor.
+	 * 宏观构造函数
      *
      * @param class-string $className
      * @param string       $methodName

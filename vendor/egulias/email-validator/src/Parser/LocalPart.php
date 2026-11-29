@@ -49,6 +49,7 @@ class LocalPart extends PartParser
                 $dquoteParsingResult = $this->parseDoubleQuote();
 
                 //Invalid double quote parsing
+				// 无效的双引号解析
                 if ($dquoteParsingResult->isInvalid()) {
                     return $dquoteParsingResult;
                 }
@@ -61,6 +62,7 @@ class LocalPart extends PartParser
                 $commentsResult = $this->parseComments();
 
                 //Invalid comment parsing
+				// 无效的注释解析
                 if ($commentsResult->isInvalid()) {
                     return $commentsResult;
                 }
@@ -153,6 +155,7 @@ class LocalPart extends PartParser
     private function validateEscaping(): Result
     {
         //Backslash found
+		// 反斜杠
         if (!$this->lexer->current->isA(EmailLexer::S_BACKSLASH)) {
             return new ValidEmail();
         }

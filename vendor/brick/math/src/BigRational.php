@@ -81,6 +81,7 @@ final class BigRational extends BigNumber
      *
      * If the denominator is negative, the signs of both the numerator and the denominator
      * will be inverted to ensure that the denominator is always positive.
+	 * 如果分母是负的,分子和分母的符号就会被倒置,以确保分母总是正的。
      *
      * @param BigNumber|int|float|string $numerator   The numerator. Must be convertible to a BigInteger.
      * @param BigNumber|int|float|string $denominator The denominator. Must be convertible to a BigInteger.

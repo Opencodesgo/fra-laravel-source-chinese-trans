@@ -21,7 +21,7 @@ use Swift_Message;
 
 /**
  * MandrillHandler uses cURL to send the emails to the Mandrill API
- * MandrillHandler使用cURL将电子邮件发送到Mandrill API
+ * MandrillHandler使用cURL将电子邮件发送到Mandrill API。
  *
  * @author Adam Nicholson <adamnicholson10@gmail.com>
  */

@@ -21,7 +21,7 @@ use Monolog\Utils;
 
 /**
  * Writes to any sqs queue.
- * 写入任何sqs队列
+ * 写入任何sqs队列。
  *
  * @author Martijn van Calker <git@amvc.nl>
  */

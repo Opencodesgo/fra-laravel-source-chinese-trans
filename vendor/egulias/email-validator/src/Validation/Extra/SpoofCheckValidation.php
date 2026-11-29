@@ -1,6 +1,6 @@
 <?php
 /**
- * Egulias，EmailValidator，解析器，额外的，欺骗检测验证
+ * Egulias，EmailValidator，解析器，额外的，Spoof 检测验证
  */
 
 namespace Egulias\EmailValidator\Validation\Extra;

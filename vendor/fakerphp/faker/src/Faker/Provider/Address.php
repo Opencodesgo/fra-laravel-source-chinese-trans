@@ -142,6 +142,7 @@ class Address extends Base
 
     /**
      * Uses signed degrees format (returns a float number between -180 and 180)
+	 * 使用有符号度格式（返回一个介于-180和180之间的浮点数）
      *
      * @example '86.211205'
      *

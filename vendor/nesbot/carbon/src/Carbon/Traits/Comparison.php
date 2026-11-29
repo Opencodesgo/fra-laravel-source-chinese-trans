@@ -846,6 +846,7 @@ trait Comparison
 
     /**
      * Check if the instance is start of day / midnight.
+	 * 检查实例是否为白天/午夜的开始
      *
      * @example
      * ```
@@ -870,7 +871,7 @@ trait Comparison
 
     /**
      * Check if the instance is end of day.
-	 * 检查实例是否已结束。
+	 * 检查实例是否已结束
      *
      * @example
      * ```
@@ -980,6 +981,7 @@ trait Comparison
     /**
      * Checks if the (date)time string is in a given format and valid to create a
      * new instance.
+	 * 检查日期时间字符串是否符合指定格式，并验证其有效性以创建新实例。
      *
      * @example
      * ```
@@ -997,6 +999,7 @@ trait Comparison
         try {
             // Try to create a DateTime object. Throws an InvalidArgumentException if the provided time string
             // doesn't match the format in any way.
+			// 尝试创建一个 DateTime 对象。如果提供的时间字符串与格式完全不匹配，则会抛出 InvalidArgumentException 异常。
             if (!static::rawCreateFromFormat($format, $date)) {
                 return false;
             }
@@ -1106,6 +1109,7 @@ trait Comparison
     /**
      * Checks if the (date)time string is in a given format with
      * given list of pattern replacements.
+	 * 检查日期时间字符串是否符合指定格式，并使用给定的模式替换列表进行匹配。
      *
      * @example
      * ```
@@ -1122,6 +1126,7 @@ trait Comparison
     private static function matchFormatPattern(string $date, string $format, array $replacements): bool
     {
         // Preg quote, but remove escaped backslashes since we'll deal with escaped characters in the format string.
+		// 省略引号，但去掉转义反斜杠，因为我们将在格式字符串中处理转义字符。
         $regex = str_replace('\\\\', '\\', $format);
         // Replace not-escaped letters
         $regex = preg_replace_callback(
@@ -1132,6 +1137,7 @@ trait Comparison
             $regex
         );
         // Replace escaped letters by the letter itself
+		// 用字母本身替换转义的字母
         $regex = preg_replace('/(?<!\\\\)((?:\\\\{2})*)\\\\(\w)/', '$1$2', $regex);
         // Escape not escaped slashes
         $regex = preg_replace('#(?<!\\\\)((?:\\\\{2})*)/#', '$1\\/', $regex);
@@ -1141,6 +1147,7 @@ trait Comparison
 
     /**
      * Returns true if the date was created using CarbonImmutable::startOfTime()
+	 * 如果日期是使用CarbonImmutable::startOfTime（）创建的，则返回true。
      *
      * @return bool
      */
@@ -1151,7 +1158,7 @@ trait Comparison
 
     /**
      * Returns true if the date was created using CarbonImmutable::endOfTime()
-	 * 如果日期是使用CarbonImmutable::endOfTime（）创建的，则返回true
+	 * 如果日期是使用CarbonImmutable::endOfTime（）创建的，则返回true。
      *
      * @return bool
      */

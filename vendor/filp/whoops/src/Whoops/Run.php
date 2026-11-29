@@ -76,6 +76,7 @@ final class Run implements RunInterface
 
     /**
      * The inspector factory to create inspectors.
+	 * 检查员工厂要制造检查员
      *
      * @var InspectorFactoryInterface
      */
@@ -113,6 +114,7 @@ final class Run implements RunInterface
 
     /**
      * Explicitly request your handler runs as the first of all currently registered handlers.
+	 * 显式请求您的处理程序作为所有当前注册的处理程序中的第一个运行
      *
      * @param callable|HandlerInterface $handler
      *
@@ -126,6 +128,7 @@ final class Run implements RunInterface
     /**
      * Register your handler as the last of all currently registered handlers (to be executed first).
      * Prefer using appendHandler and prependHandler for clarity.
+	 * 将您的处理器注册为当前所有已注册处理器中的最后一个（优先执行）。建议使用 appendHandler 和 prependHandler 以提高可读性。
      *
      * @param callable|HandlerInterface $handler
      *
@@ -141,6 +144,7 @@ final class Run implements RunInterface
 
     /**
      * Removes and returns the last handler pushed to the handler stack.
+	 * 删除并返回推到处理程序堆栈的最后一个处理程序
      *
      * @see Run::removeFirstHandler(), Run::removeLastHandler()
      *
@@ -153,6 +157,7 @@ final class Run implements RunInterface
 
     /**
      * Removes the first handler.
+	 * 删除第一个处理程序
      *
      * @return void
      */
@@ -163,6 +168,7 @@ final class Run implements RunInterface
 
     /**
      * Removes the last handler.
+	 * 删除最后一个处理程序
      *
      * @return void
      */
@@ -173,6 +179,7 @@ final class Run implements RunInterface
 
     /**
      * Returns an array with all handlers, in the order they were added to the stack.
+	 * 返回一个包含所有处理程序的数组，按照它们被添加到堆栈中的顺序。
      *
      * @return array
      */
@@ -206,6 +213,7 @@ final class Run implements RunInterface
 
     /**
      * Registers this instance as an error handler.
+	 * 将此实例注册为错误处理程序
      *
      * @return Run
      */
@@ -232,6 +240,7 @@ final class Run implements RunInterface
 
     /**
      * Unregisters all handlers registered by this Whoops\Run instance.
+	 * 取消注册在这个Whoops \运行实例中注册的所有处理程序
      *
      * @return Run
      */
@@ -249,6 +258,7 @@ final class Run implements RunInterface
 
     /**
      * Should Whoops allow Handlers to force the script to quit?
+	 * 谁应该允许处理程序强制脚本退出?
      *
      * @param bool|int $exit
      *
@@ -265,6 +275,7 @@ final class Run implements RunInterface
 
     /**
      * Silence particular errors in particular files.
+	 * 在特定文件中保持特定的错误
      *
      * @param array|string $patterns List or a single regex pattern to match.
      * @param int          $levels   Defaults to E_STRICT | E_DEPRECATED.
@@ -291,6 +302,7 @@ final class Run implements RunInterface
 
     /**
      * Returns an array with silent errors in path configuration.
+	 * 返回路径配置中的静默错误数组
      *
      * @return array
      */
@@ -303,6 +315,7 @@ final class Run implements RunInterface
      * Should Whoops send HTTP error code to the browser if possible?
      * Whoops will by default send HTTP code 500, but you may wish to
      * use 502, 503, or another 5xx family code.
+	 * 如果可能的话,谁应该将HTTP错误代码发送到浏览器?Whoops将默认发送HTTP代码500,但您可能希望使用502、503或另外5xx家代码。
      *
      * @param bool|int $code
      *
@@ -336,6 +349,7 @@ final class Run implements RunInterface
     /**
      * Should Whoops exit with a specific code on the CLI if possible?
      * Whoops will exit with 1 by default, but you can specify something else.
+	 * 如果可能的话,是否应该在CLI上使用特定的代码?在默认情况下,Whoops将退出1,但您可以指定一些其他的东西。
      *
      * @param int $code
      *
@@ -361,6 +375,7 @@ final class Run implements RunInterface
     /**
      * Should Whoops push output directly to the client?
      * If this is false, output will be returned by handleException.
+	 * 谁应该把输出直接推到客户端?如果这是错误的,输出将由handleException返回。
      *
      * @param bool|int $send
      *
@@ -387,14 +402,17 @@ final class Run implements RunInterface
     {
         // Walk the registered handlers in the reverse order
         // they were registered, and pass off the exception
+		// 在注册的处理程序中,他们被注册,并传递异常。
         $inspector = $this->getInspector($exception);
 
         // Capture output produced while handling the exception,
         // we might want to send it straight away to the client,
         // or return it silently.
+		// 在处理异常时捕获输出,我们可能希望直接将其发送到客户端,/ /或悄无声息地返回。
         $this->system->startOutputBuffering();
 
         // Just in case there are no handlers:
+		// 以防没有处理程序：
         $handlerResponse = null;
         $handlerContentType = null;
 
@@ -408,9 +426,12 @@ final class Run implements RunInterface
                 // and neither of our bundled handlers use it.
                 // However, 3rd party handlers may have already relied on this parameter,
                 // and removing it would be possibly breaking for users.
+				// HandlerInterface 不需要在 handle() 方法中传递异常，而且我们内置的两个处理器均未使用它。
+				// 然而，第三方处理程序可能已经依赖了此参数，移除它可能会对用户造成影响。
                 $handlerResponse = $handler->handle($exception);
 
                 // Collect the content type for possible sending in the headers.
+				// 收集报头中可能发送的内容类型。
                 $handlerContentType = method_exists($handler, 'contentType') ? $handler->contentType() : null;
 
                 if (in_array($handlerResponse, [Handler::LAST_HANDLER, Handler::QUIT])) {
@@ -430,10 +451,12 @@ final class Run implements RunInterface
         // If we're allowed to, send output generated by handlers directly
         // to the output, otherwise, and if the script doesn't quit, return
         // it so that it may be used by the caller
+		// 如果我们被允许,将直接处理程序生成的输出发送到输出,否则,如果脚本没有退出,则返回它,以便它可以被调用者使用。
         if ($this->writeToOutput()) {
             // @todo Might be able to clean this up a bit better
             if ($willQuit) {
                 // Cleanup all other output buffers before sending our output:
+				// 在发送输出之前清理所有其他输出缓冲区:
                 while ($this->system->getOutputBufferLevel() > 0) {
                     $this->system->endOutputBuffering();
                 }
@@ -496,6 +519,7 @@ final class Run implements RunInterface
                 $this->handleException($exception);
             }
             // Do not propagate errors which were already handled by Whoops.
+			// 不要传播已经由Whoops处理的错误
             return true;
         }
 
@@ -515,9 +539,11 @@ final class Run implements RunInterface
         // If we reached this step, we are in shutdown handler.
         // An exception thrown in a shutdown handler will not be propagated
         // to the exception handler. Pass that information along.
+		// 如果我们到达了这一步，说明我们正处于关闭处理器中。在关闭处理器中抛出的异常不会被传递到异常处理器。请将该信息继续传递下去。
         $this->canThrowExceptions = false;
 
         // If we are not currently registered, we should not do anything
+		// 如果我们目前没有注册,我们不应该做任何事情
         if (!$this->isRegistered) {
             return;
         }
@@ -526,6 +552,7 @@ final class Run implements RunInterface
         if ($error && Misc::isLevelFatal($error['type'])) {
             // If there was a fatal error,
             // it was not handled in handleError yet.
+			// 如果发生致命错误，尚未在 handleError 中进行处理。
             $this->allowQuit = false;
             $this->handleError(
                 $error['type'],

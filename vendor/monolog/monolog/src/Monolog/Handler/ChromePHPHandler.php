@@ -22,7 +22,7 @@ use Monolog\Utils;
 
 /**
  * Handler sending logs to the ChromePHP extension (http://www.chromephp.com/)
- * 处理程序发送日志到ChromePHP扩展
+ * 处理程序发送日志到ChromePHP扩展。
  *
  * This also works out of the box with Firefox 43+
  *
@@ -47,6 +47,7 @@ class ChromePHPHandler extends AbstractProcessingHandler
 
     /**
      * Regular expression to detect supported browsers (matches any Chrome, or Firefox 43+)
+	 * 用于检测支持的浏览器的正则表达式（匹配任何Chrome或Firefox 43+）
      */
     protected const USER_AGENT_REGEX = '{\b(?:Chrome/\d+(?:\.\d+)*|HeadlessChrome|Firefox/(?:4[3-9]|[5-9]\d|\d{3,})(?:\.\d)*)\b}';
 
@@ -55,9 +56,10 @@ class ChromePHPHandler extends AbstractProcessingHandler
 
     /**
      * Tracks whether we sent too much data
-	 * 追踪我们是否发送了太多数据
+	 * 追踪我们是否发送了太多数据。
      *
      * Chrome limits the headers to 4KB, so when we sent 3KB we stop sending
+	 * Chrome限制头为4KB，所以当我们发送3KB时，我们停止发送。
      *
      * @var bool
      */
@@ -118,6 +120,7 @@ class ChromePHPHandler extends AbstractProcessingHandler
 
     /**
      * Creates & sends header for a record
+	 * 创建并发送记录的标头
      *
      * @see sendHeader()
      * @see send()

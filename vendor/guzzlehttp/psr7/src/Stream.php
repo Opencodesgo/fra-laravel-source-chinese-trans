@@ -73,6 +73,7 @@ class Stream implements StreamInterface
 
     /**
      * Closes the stream when the destructed
+	 * 破坏时关闭流
      */
     public function __destruct()
     {
@@ -145,6 +146,7 @@ class Stream implements StreamInterface
         }
 
         // Clear the stat cache if the stream has a URI
+		// 如果流有URI,清除stat缓存。
         if ($this->uri) {
             clearstatcache(true, $this->uri);
         }
@@ -258,6 +260,7 @@ class Stream implements StreamInterface
         }
 
         // We can't know the size after writing anything
+		// 写什么东西后,我们不知道大小。
         $this->size = null;
         $result = fwrite($this->stream, $string);
 

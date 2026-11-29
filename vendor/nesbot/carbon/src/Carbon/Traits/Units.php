@@ -25,15 +25,17 @@ use ReturnTypeWillChange;
 
 /**
  * Trait Units.
- * 单位特征
+ * 单位特征。
  *
  * Add, subtract and set units.
+ * 加减和设置单位。
  */
 trait Units
 {
     /**
      * Add seconds to the instance using timestamp. Positive $value travels
      * forward while negative $value travels into the past.
+	 * 使用时间戳为实例增加秒数。正数 $value 向前移动，负数 $value 向后移动。
      *
      * @param string $unit
      * @param int    $value
@@ -148,6 +150,7 @@ trait Units
 
     /**
      * Returns true if a property can be changed via setter.
+	 * 如果属性可以通过setter改变，则返回true。
      *
      * @param string $unit
      *
@@ -175,6 +178,7 @@ trait Units
 
     /**
      * Call native PHP DateTime/DateTimeImmutable add() method.
+	 * 调用本地PHP DateTime/DateTimeImmutable add（）方法
      *
      * @param DateInterval $interval
      *
@@ -187,6 +191,7 @@ trait Units
 
     /**
      * Add given units or interval to the current instance.
+	 * 向当前实例添加给定的单位或间隔
      *
      * @example $date->add('hour', 3)
      * @example $date->add(15, 'days')
@@ -226,6 +231,7 @@ trait Units
 
     /**
      * Add given units to the current instance.
+	 * 将给定的单元添加到当前实例
      *
      * @param string    $unit
      * @param int       $value
@@ -331,6 +337,7 @@ trait Units
 
     /**
      * Subtract given units to the current instance.
+	 * 减去给定的单位到当前实例
      *
      * @param string    $unit
      * @param int       $value
@@ -345,6 +352,7 @@ trait Units
 
     /**
      * Call native PHP DateTime/DateTimeImmutable sub() method.
+	 * 调用本地PHP DateTime/DateTimeImmutable sub（）方法
      *
      * @param DateInterval $interval
      *
@@ -357,6 +365,7 @@ trait Units
 
     /**
      * Subtract given units or interval to the current instance.
+	 * 减去给定的单位或间隔到当前实例
      *
      * @example $date->sub('hour', 3)
      * @example $date->sub(15, 'days')
@@ -396,6 +405,7 @@ trait Units
 
     /**
      * Subtract given units or interval to the current instance.
+	 * 减去给定的单位或间隔到当前实例
      *
      * @see sub()
      *

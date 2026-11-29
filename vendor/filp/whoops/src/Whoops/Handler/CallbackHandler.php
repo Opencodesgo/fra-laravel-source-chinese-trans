@@ -52,6 +52,7 @@ class CallbackHandler extends Handler
 
         // invoke the callable directly, to get simpler stacktraces (in comparison to call_user_func).
         // this assumes that $callable is a properly typed php-callable, which we check in __construct().
+		// 直接调用可调用函数，以获得更简洁的堆栈跟踪（与 call_user_func 相比）。这假设 $callable 是一个类型正确的 PHP 可调用函数，我们在 __construct() 中会检查这一点。
         return $callable($exception, $inspector, $run);
     }
 }

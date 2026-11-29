@@ -1,4 +1,7 @@
 <?php
+/**
+ * Egulias，EmailValidator，警告，域的文字
+ */
 
 namespace Egulias\EmailValidator\Warning;
 

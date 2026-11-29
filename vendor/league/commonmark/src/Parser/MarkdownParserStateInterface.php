@@ -22,6 +22,7 @@ interface MarkdownParserStateInterface
 {
     /**
      * Returns the deepest open block parser
+	 * 返回最深的开放块解析器
      */
     public function getActiveBlockParser(): BlockContinueParserInterface;
 
@@ -35,7 +36,7 @@ interface MarkdownParserStateInterface
     /**
      * Returns the current content of the paragraph if the matched block is a paragraph. The content can be multiple
      * lines separated by newlines.
-	 * 如果匹配的块是一个段落，则返回该段的当前内容。
+	 * 如果匹配的块是一个段落，则返回该段的当前内容。内容可以是多行，用换行符分隔。
      */
     public function getParagraphContent(): ?string;
 }

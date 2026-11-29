@@ -133,7 +133,7 @@ class ClassConst implements PhpParser\Builder {
 
     /**
      * Sets the constant type.
-	 * 
+	 * 设置常量类型
      *
      * @param string|Node\Name|Identifier|Node\ComplexType $type
      *

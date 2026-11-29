@@ -46,6 +46,7 @@ class IsArrayContainingKeyValuePair extends TypeSafeMatcher
     protected function describeMismatchSafely($array, Description $mismatchDescription)
     {
         //Not using appendValueList() so that keys can be shown
+		// 不使用appendValueList(),以便显示密钥。
         $mismatchDescription->appendText('array was ')
                                                 ->appendText('[')
                                                 ;

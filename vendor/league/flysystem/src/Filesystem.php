@@ -283,7 +283,7 @@ class Filesystem implements FilesystemOperator
          * By default, we retain visibility. When we do not retain visibility, the visibility setting
          * from the default configuration is ignored. Only when it is set explicitly, we propagate the
          * setting.
-		 * 默认情况下，我们保留可见性。
+		 * 默认情况下，我们保留可见性。当我们不保留可见性时,默认配置的可见性设置被忽略。只有当它被明确设置时,我们就会传播设置。
          */
         if ($retainVisibility && ! array_key_exists(Config::OPTION_VISIBILITY, $config)) {
             $fullConfig = $fullConfig->withoutSettings(Config::OPTION_VISIBILITY)->extend($config);

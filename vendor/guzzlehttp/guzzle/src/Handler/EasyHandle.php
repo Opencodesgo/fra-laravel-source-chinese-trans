@@ -13,7 +13,7 @@ use Psr\Http\Message\StreamInterface;
 
 /**
  * Represents a cURL easy handle and the data it populates.
- * 表示cURL简单句柄及其填充的数据
+ * 表示cURL简单句柄及其填充的数据。
  *
  * @internal
  */

@@ -63,6 +63,7 @@ class CombinableMatcher extends BaseMatcher
     /**
      * This is useful for fluently combining matchers where either may pass,
      * for example:
+	 * 这对于熟练地组合matchers可以通过,例如:
      * <pre>
      *   assertThat($string, either(containsString("a"))->orElse(containsString("b")));
      * </pre>

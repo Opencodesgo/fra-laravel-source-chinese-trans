@@ -39,6 +39,7 @@ class IsEqual extends BaseMatcher
     /**
      * Is the value equal to another value, as tested by the use of the "=="
      * comparison operator?
+	 * 值是否等于另一个值,就像使用“= = =”比较操作符一样?
      *
      * @factory
      */

@@ -9,6 +9,7 @@ namespace GuzzleHttp\Promise;
 
 /**
  * Promises/A+ implementation that avoids recursion when possible.
+ * 承诺/ A +实现,当可能时避免递归。
  *
  * @see https://promisesaplus.com/
  *
@@ -49,6 +50,7 @@ class Promise implements PromiseInterface
         }
 
         // Return a fulfilled promise and immediately invoke any callbacks.
+		// 返回一个完成的promise并立即调用任何回调
         if ($this->state === self::FULFILLED) {
             $promise = Create::promiseFor($this->result);
 
@@ -57,6 +59,7 @@ class Promise implements PromiseInterface
 
         // It's either cancelled or rejected, so return a rejected promise
         // and immediately invoke any callbacks.
+		// 要么取消，要么拒绝，因此返回一个被拒绝的 Promise，并立即调用任何回调函数。
         $rejection = Create::rejectionFor($this->result);
 
         return $onRejected ? $rejection->then(null, $onRejected) : $rejection;
@@ -79,6 +82,7 @@ class Promise implements PromiseInterface
                 return $this->result;
             }
             // It's rejected so "unwrap" and throw an exception.
+			// 它被拒绝了，所以“unwrap”并抛出异常。
             throw Create::exceptionFor($this->result);
         }
     }
@@ -107,6 +111,7 @@ class Promise implements PromiseInterface
         }
 
         // Reject the promise only if it wasn't rejected in a then callback.
+		// 只有在没有被拒绝的时候拒绝承诺
         /** @psalm-suppress RedundantCondition */
         if ($this->state === self::PENDING) {
             $this->reject(new CancellationException('Promise has been cancelled'));
@@ -127,6 +132,7 @@ class Promise implements PromiseInterface
     {
         if ($this->state !== self::PENDING) {
             // Ignore calls with the same resolution.
+			// 忽略具有相同分辨率的调用
             if ($state === $this->state && $value === $this->result) {
                 return;
             }
@@ -154,6 +160,7 @@ class Promise implements PromiseInterface
 
         // If the value was not a settled promise or a thenable, then resolve
         // it in the task queue using the correct ID.
+		// 如果该值不是已确定的承诺或可处理的事项，则使用正确的ID在任务队列中将其解决。
         if (!is_object($value) || !method_exists($value, 'then')) {
             $id = $state === self::FULFILLED ? 1 : 2;
             // It's a success, so resolve the handlers in the queue.
@@ -164,9 +171,11 @@ class Promise implements PromiseInterface
             });
         } elseif ($value instanceof Promise && Is::pending($value)) {
             // We can just merge our handlers onto the next promise.
+			// 我们可以把我们的处理程序合并到下一个承诺
             $value->handlers = array_merge($value->handlers, $handlers);
         } else {
             // Resolve the handlers when the forwarded promise is resolved.
+			// 当被转发的承诺解决后,解析处理程序。
             $value->then(
                 static function ($value) use ($handlers): void {
                     foreach ($handlers as $handler) {
@@ -197,6 +206,7 @@ class Promise implements PromiseInterface
 
         // The promise may have been cancelled or resolved before placing
         // this thunk in the queue.
+		// 在把这个扣篮插队之前,这个承诺可能已经取消或解决了。
         if (Is::settled($promise)) {
             return;
         }
@@ -208,6 +218,7 @@ class Promise implements PromiseInterface
                  * stack trace. Since $handler contains a reference to the callable
                  * itself we get a circular reference. We clear the $handler
                  * here to avoid that memory leak.
+				 * 如果$ f抛出一个异常,那么$ handler将处于异常堆栈跟踪中。
                  */
                 $f = $handler[$index];
                 unset($handler);
@@ -234,6 +245,7 @@ class Promise implements PromiseInterface
             $this->invokeWaitList();
         } else {
             // If there's no wait function, then reject the promise.
+			// 如果没有等待功能,那么拒绝承诺。
             $this->reject('Cannot wait on a promise that has '
                 .'no internal wait function. You must provide a wait '
                 .'function when constructing the promise to be able to '
@@ -258,10 +270,12 @@ class Promise implements PromiseInterface
             if ($this->state === self::PENDING) {
                 // The promise has not been resolved yet, so reject the promise
                 // with the exception.
+				// 承诺尚未解决，因此用异常拒绝该承诺。
                 $this->reject($reason);
             } else {
                 // The promise was already resolved, so there's a problem in
                 // the application.
+				// 承诺已经解决，因此应用程序中存在问题。
                 throw $reason;
             }
         }

@@ -1,6 +1,6 @@
 <?php
 /**
- * Faker，扩展，扩展
+ * Faker，扩展，Extension
  */
 
 declare(strict_types=1);

@@ -58,6 +58,7 @@ final class InlineParserMatch
 
     /**
      * Match any of the given strings (case-insensitive)
+	 * 匹配任何给定的字符串（不区分大小写）
      */
     public static function oneOf(string ...$str): self
     {

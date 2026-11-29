@@ -33,6 +33,7 @@ interface LanguageInflectorFactory
 
     /**
      * Builds the inflector instance with all applicable rules
+	 * 使用所有适用规则构建影响器实例
      */
     public function build(): Inflector;
 }

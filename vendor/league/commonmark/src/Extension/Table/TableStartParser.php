@@ -90,16 +90,19 @@ final class TableStartParser implements BlockStartParserInterface
                     $pipes++;
                     if ($pipes > 1) {
                         // More than one adjacent pipe not allowed
+						// 不止一个相邻的管道是不允许的
                         return [];
                     }
 
                     // Need at least one pipe, even for a one-column table
+					// 至少需要一个管道,即使是一列表。
                     $valid = true;
                     break;
                 case '-':
                 case ':':
                     if ($pipes === 0 && \count($columns) > 0) {
                         // Need a pipe after the first column (first column doesn't need to start with one)
+						// 在第一列之后需要一个管道（第一列不需要以管道开始）
                         return [];
                     }
 
@@ -112,6 +115,7 @@ final class TableStartParser implements BlockStartParserInterface
 
                     if ($cursor->match('/^-+/') === null) {
                         // Need at least one dash
+						// 至少需要一个破折号
                         return [];
                     }
 
@@ -122,15 +126,18 @@ final class TableStartParser implements BlockStartParserInterface
 
                     $columns[] = self::getAlignment($left, $right);
                     // Next, need another pipe
+					// 接下来，需要另一个管道。
                     $pipes = 0;
                     break;
                 case ' ':
                 case "\t":
                     // White space is allowed between pipes and columns
+					// 管道和柱子之间要留有空白
                     $cursor->advanceToNextNonSpaceOrTab();
                     break;
                 default:
                     // Any other character is invalid
+					// 其他字符无效
                     return [];
             }
         }

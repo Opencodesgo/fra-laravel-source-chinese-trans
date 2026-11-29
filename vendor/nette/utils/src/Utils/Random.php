@@ -29,7 +29,7 @@ final class Random
 	/**
 	 * Generates a random string of given length from characters specified in second argument.
 	 * Supports intervals, such as `0-9` or `A-Z`.
-	 * 从第二个参数中指定的字符生成给定长度的随机字符串。
+	 * 从第二个参数中指定的字符生成给定长度的随机字符串。支持区间，如‘ 0-9 ’或‘ A-Z ’。
 	 */
 	public static function generate(int $length = 10, string $charlist = '0-9a-z'): string
 	{

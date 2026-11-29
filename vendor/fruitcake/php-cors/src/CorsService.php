@@ -97,6 +97,7 @@ class CorsService
     private function normalizeOptions(): void
     {
         // Normalize case
+		// 使正常化
         $this->allowedHeaders = array_map('strtolower', $this->allowedHeaders);
         $this->allowedMethods = array_map('strtoupper', $this->allowedMethods);
 
@@ -106,6 +107,7 @@ class CorsService
         $this->allowAllMethods = in_array('*', $this->allowedMethods);
 
         // Transform wildcard pattern
+		// 转换通配符模式
         if (!$this->allowAllOrigins) {
             foreach ($this->allowedOrigins as $origin) {
                 if (strpos($origin, '*') !== false) {
@@ -117,6 +119,7 @@ class CorsService
 
     /**
      * Create a pattern for a wildcard, based on Str::is() from Laravel
+	 * 创建一个基于Str的通通卡模式:from Laravel
      *
      * @see https://github.com/laravel/framework/blob/5.5/src/Illuminate/Support/Str.php
      * @param string $pattern
@@ -129,6 +132,7 @@ class CorsService
         // Asterisks are translated into zero-or-more regular expression wildcards
         // to make it convenient to check if the strings starts with the given
         // pattern such as "*.example.com", making any string check convenient.
+		// 星号被转换为零个或多个正则表达式通配符，以便方便地检查字符串是否以指定模式开头，例如“*.example.com”，从而让任何字符串的检查都变得便捷。
         $pattern = str_replace('\*', '.*', $pattern);
 
         return '#^' . $pattern . '\z#u';
@@ -208,12 +212,15 @@ class CorsService
     {
         if ($this->allowAllOrigins === true && !$this->supportsCredentials) {
             // Safe+cacheable, allow everything
+			// 安全+可缓存，允许一切。
             $response->headers->set('Access-Control-Allow-Origin', '*');
         } elseif ($this->isSingleOriginAllowed()) {
             // Single origins can be safely set
+			// 单源可以安全设置
             $response->headers->set('Access-Control-Allow-Origin', array_values($this->allowedOrigins)[0]);
         } else {
             // For dynamic headers, set the requested Origin header when set and allowed
+			// 对于动态报头，在设置和允许时设置请求的Origin报头。
             if ($this->isCorsRequest($request) && $this->isOriginAllowed($request)) {
                 $response->headers->set('Access-Control-Allow-Origin', (string) $request->headers->get('Origin'));
             }

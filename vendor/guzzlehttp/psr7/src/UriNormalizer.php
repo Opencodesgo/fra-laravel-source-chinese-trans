@@ -33,6 +33,7 @@ final class UriNormalizer
 
     /**
      * All letters within a percent-encoding triplet (e.g., "%3A") are case-insensitive, and should be capitalized.
+	 * 所有的字母在一个百分比的三元。“% 3A”是不区分大小写的,应该大写。
      *
      * Example: http://example.org/a%c2%b1b → http://example.org/a%C2%B1b
      */
@@ -40,6 +41,7 @@ final class UriNormalizer
 
     /**
      * Decodes percent-encoded octets of unreserved characters.
+	 * 解码未保留字符的编码的octets。
      *
      * For consistency, percent-encoded octets in the ranges of ALPHA (%41–%5A and %61–%7A), DIGIT (%30–%39),
      * hyphen (%2D), period (%2E), underscore (%5F), or tilde (%7E) should not be created by URI producers and,
@@ -51,6 +53,7 @@ final class UriNormalizer
 
     /**
      * Converts the empty path to "/" for http and https URIs.
+	 * 将http和https uri的空路径转换为“/”。
      *
      * Example: http://example.org → http://example.org/
      */
@@ -58,6 +61,7 @@ final class UriNormalizer
 
     /**
      * Removes the default host of the given URI scheme from the URI.
+	 * 从URI中删除给定URI方案的默认主机。
      *
      * Only the "file" scheme defines the default host "localhost".
      * All of `file:/myfile`, `file:///myfile`, and `file://localhost/myfile`
@@ -79,10 +83,11 @@ final class UriNormalizer
 
     /**
      * Removes unnecessary dot-segments.
-	 * 删除不必要的点段
+	 * 删除不必要的点段。
      *
      * Dot-segments in relative-path references are not removed as it would
      * change the semantics of the URI reference.
+	 * 在返回路径引用中没有删除的字符串,因为它将更改URI引用的语义。
      *
      * Example: http://example.org/../a/b/../c/./d.html → http://example.org/a/c/d.html
      */
@@ -90,10 +95,13 @@ final class UriNormalizer
 
     /**
      * Paths which include two or more adjacent slashes are converted to one.
+	 * 路径包括两个或多个相邻的斜杠转换为1的路径。
      *
      * Webservers usually ignore duplicate slashes and treat those URIs equivalent.
      * But in theory those URIs do not need to be equivalent. So this normalization
      * may change the semantics. Encoded slashes (%2F) are not removed.
+	 * 网络服务器通常忽略了重复的斜杠,并对这些uri等价。但理论上,这些uri不需要是等价的。
+	 * 所以这种归一化可能会改变语义。不删除编码的slash(% 2F)。
      *
      * Example: http://example.org//foo///bar.html → http://example.org/foo/bar.html
      */
@@ -101,9 +109,11 @@ final class UriNormalizer
 
     /**
      * Sort query parameters with their values in alphabetical order.
+	 * 按字母顺序排序查询参数。
      *
      * However, the order of parameters in a URI may be significant (this is not defined by the standard).
      * So this normalization is not safe and may change the semantics of the URI.
+	 * 但是,URI中参数的顺序可能是重要的(这不是由标准定义的)。因此,这种规范化并不安全,可能会改变URI的语义。
      *
      * Example: ?lang=en&article=fred → ?article=fred&lang=en
      *
@@ -114,9 +124,11 @@ final class UriNormalizer
 
     /**
      * Returns a normalized URI.
+	 * 返回规范化URI。
      *
      * The scheme and host component are already normalized to lowercase per PSR-7 UriInterface.
      * This methods adds additional normalizations that can be configured with the $flags parameter.
+	 * 方案和主机组件已被标准化到每个PSR-7 UriInterface的小写。这种方法增加了额外的标准化,可以用$ flag参数配置。
      *
      * PSR-7 UriInterface cannot distinguish between an empty component and a missing component as
      * getQuery(), getFragment() etc. always return a string. This means the URIs "/?#" and "/" are
@@ -177,6 +189,8 @@ final class UriNormalizer
      * accepts relative URI references and returns true when they are equivalent. This of course assumes they will be
      * resolved against the same base URI. If this is not the case, determination of equivalence or difference of
      * relative references does not mean anything.
+	 * 在与给定的$ normalize bitmask相比之前,uri都是自动标准化的。该方法还接受相关的URI引用,当它们等价时返回true。
+	 * 这当然假设它们将在相同的基本URI上解决。如果不是这种情况,对相关引用的等价或差异的确定并不意味着任何东西。
      *
      * @param UriInterface $uri1           An URI to compare
      * @param UriInterface $uri2           An URI to compare
@@ -224,5 +238,6 @@ final class UriNormalizer
     private function __construct()
     {
         // cannot be instantiated
+		// 不能实例化
     }
 }

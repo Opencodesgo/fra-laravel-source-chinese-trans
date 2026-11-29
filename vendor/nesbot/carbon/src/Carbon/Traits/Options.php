@@ -20,9 +20,10 @@ use Throwable;
 
 /**
  * Trait Options.
- * 特征选项
+ * 特征选项。
  *
  * Embed base methods to change settings of Carbon classes.
+ * 嵌入基方法以更改Carbon类的设置。
  *
  * Depends on the following methods:
  *
@@ -50,6 +51,7 @@ trait Options
 
     /**
      * Last day of week.
+	 * 一周的最后一天
      *
      * @var int|string
      */
@@ -57,6 +59,7 @@ trait Options
 
     /**
      * Days of weekend.
+	 * 周末的日子
      *
      * @var array
      */
@@ -67,6 +70,7 @@ trait Options
 
     /**
      * Format regex patterns.
+	 * 格式化正则表达式模式
      *
      * @var array<string, string>
      */
@@ -133,6 +137,7 @@ trait Options
     /**
      * Indicates if months should be calculated with overflow.
      * Global setting.
+	 * 表示是否应使用溢出计算月份。全局设置。
      *
      * @var bool
      */
@@ -141,6 +146,7 @@ trait Options
     /**
      * Indicates if years should be calculated with overflow.
      * Global setting.
+	 * 表示是否应使用全局设置计算年份的溢出
      *
      * @var bool
      */
@@ -149,6 +155,7 @@ trait Options
     /**
      * Indicates if the strict mode is in use.
      * Global setting.
+	 * 表示是否启用了严格模式。全局设置。
      *
      * @var bool
      */
@@ -181,6 +188,7 @@ trait Options
     /**
      * Indicates if months should be calculated with overflow.
      * Specific setting.
+	 * 表示是否应使用溢出计算月份。特定设置。
      *
      * @var bool|null
      */
@@ -189,6 +197,7 @@ trait Options
     /**
      * Indicates if years should be calculated with overflow.
      * Specific setting.
+	 * 表示是否应使用溢出计算年份。特定设置。
      *
      * @var bool|null
      */
@@ -197,6 +206,7 @@ trait Options
     /**
      * Indicates if the strict mode is in use.
      * Specific setting.
+	 * 表示是否启用了严格模式。具体设置。
      *
      * @var bool|null
      */
@@ -220,6 +230,7 @@ trait Options
 
     /**
      * Format to use on JSON serialization.
+	 * 在JSON序列化中使用的格式
      *
      * @var string|null
      */
@@ -227,6 +238,7 @@ trait Options
 
     /**
      * Instance-specific macros.
+	 * 特定于宏
      *
      * @var array|null
      */
@@ -234,6 +246,7 @@ trait Options
 
     /**
      * Instance-specific generic macros.
+	 * 特定于实例的通用宏
      *
      * @var array|null
      */
@@ -241,6 +254,7 @@ trait Options
 
     /**
      * Function to call instead of format.
+	 * 要调用的函数而不是format
      *
      * @var string|callable|null
      */
@@ -263,6 +277,7 @@ trait Options
     /**
      * Returns true if the strict mode is globally in use, false else.
      * (It can be overridden in specific instances.)
+	 * 如果全局使用了严格模式，则返回 true，否则返回 false。（在特定情况下可以被覆盖。）
      *
      * @return bool
      */

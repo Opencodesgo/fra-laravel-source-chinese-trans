@@ -273,6 +273,8 @@ class Inflector
      * ucwords function. This extends that behavior, however, by allowing the
      * word delimiters to be configured, rather than only separating on
      * whitespace.
+	 * 接收一个字符串并把所有单词转为大写，类似于 PHP 内置的 ucwords 函数。
+	 * 不过，它扩展了这一功能，允许配置单词分隔符，而不仅仅按空格进行分割。
      *
      * Here is an example:
      * <code>
@@ -449,6 +451,7 @@ class Inflector
     /**
      * Convert any passed string to a url friendly string.
      * Converts 'My first blog post' to 'my-first-blog-post'
+	 * 将传入的任何字符串转换为友好的URL格式字符串。例如，将“我的第一篇博客文章”转换为“my-first-blog-post”。
      *
      * @param  string $string String to urlize.
      *

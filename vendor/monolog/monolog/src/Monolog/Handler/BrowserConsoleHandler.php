@@ -66,9 +66,11 @@ class BrowserConsoleHandler extends AbstractProcessingHandler
     protected function write(array $record): void
     {
         // Accumulate records
+		// 累积记录
         static::$records[] = $record;
 
         // Register shutdown handler if not already done
+		// 如果尚未完成，请注册关机处理程序。
         if (!static::$initialized) {
             static::$initialized = true;
             $this->registerShutdownFunction();
@@ -79,6 +81,7 @@ class BrowserConsoleHandler extends AbstractProcessingHandler
      * Convert records to javascript console commands and send it to the browser.
      * This method is automatically called on PHP shutdown if output is HTML or Javascript.
 	 * 将记录转换为javascript控制台命令并将其发送到浏览器。
+	 * 如果输出是HTML或Javascript，则在PHP关闭时自动调用此方法。
      */
     public static function send(): void
     {
@@ -169,6 +172,7 @@ class BrowserConsoleHandler extends AbstractProcessingHandler
     {
         // This handler only works with HTML and javascript outputs
         // text/javascript is obsolete in favour of application/javascript, but still used
+		// 此处理器仅适用于 HTML 和 JavaScript 输出。text/javascript 已过时，取而代之的是 application/javascript，但仍被使用。
         if (stripos($contentType, 'application/javascript') !== false || stripos($contentType, 'text/javascript') !== false) {
             return self::FORMAT_JS;
         }
@@ -248,6 +252,7 @@ class BrowserConsoleHandler extends AbstractProcessingHandler
         $style = preg_replace_callback('/macro\s*:(.*?)(?:;|$)/', function (array $m) use ($string, &$colors, &$labels) {
             if (trim($m[1]) === 'autolabel') {
                 // Format the string as a label with consistent auto assigned background color
+				// 将字符串格式化为具有一致的自动分配背景颜色的标签
                 if (!isset($labels[$string])) {
                     $labels[$string] = $colors[count($labels) % count($colors)];
                 }

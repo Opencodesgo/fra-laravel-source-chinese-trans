@@ -43,6 +43,7 @@ final class DelimiterParser implements InlineParserInterface
         $processor = $this->collection->getDelimiterProcessor($character);
 
         \assert($processor !== null); // Delimiter processor should never be null here
+		// 分隔符处理器在这里永远不应该是空的
 
         $charBefore = $cursor->peek(-1);
         if ($charBefore === null) {

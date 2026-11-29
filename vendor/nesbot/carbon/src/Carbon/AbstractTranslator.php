@@ -58,6 +58,7 @@ abstract class AbstractTranslator extends Translation\Translator
 
     /**
      * List of locales aliases.
+	 * 区域设置别名列表
      *
      * @var array<string, string>
      */
@@ -158,6 +159,7 @@ abstract class AbstractTranslator extends Translation\Translator
      * Reset messages of a locale (all locale if no locale passed).
      * Remove custom messages and reload initial messages from matching
      * file in Lang directory.
+	 * 重置某个区域的提示信息（若未指定区域，则重置所有区域）。删除自定义消息，并从语言目录中匹配的文件重新加载初始消息。
      *
      * @param string|null $locale
      *
@@ -213,6 +215,7 @@ abstract class AbstractTranslator extends Translation\Translator
     /**
      * Returns the list of internally available locales and already loaded custom locales.
      * (It will ignore custom translator dynamic loading.)
+	 * 返回内部可用区域设置和已加载的自定义区域设置的列表。
      *
      * @param string $prefix prefix required to filter result
      *
@@ -387,7 +390,7 @@ abstract class AbstractTranslator extends Translation\Translator
 
     /**
      * Show locale on var_dump().
-	 * 在var_dump()上显示区域设置。
+	 * 在var_dump()上显示区域设置
      *
      * @return array
      */

@@ -104,6 +104,7 @@ final class ReferenceParser
                 case self::PARAGRAPH:
                     // We're in a paragraph now. Link reference definitions can only appear at the beginning, so once
                     // we're in a paragraph, there's no going back.
+					// 我们现在在一段。链接引用定义只能在开始时出现,所以一旦我们在段落中,就不会返回。
                     return;
                 case self::START_DEFINITION:
                     $result = $this->parseStartDefinition($cursor);
@@ -122,6 +123,7 @@ final class ReferenceParser
                     break;
                 default:
                     // this should never happen
+					// 这种事不应该发生
                     break;
             }
 
@@ -165,6 +167,7 @@ final class ReferenceParser
 
         if ($cursor->isAtEnd()) {
             // label might continue on next line
+			// 标签可能在下一行继续
             $this->label .= "\n";
 
             return true;
@@ -177,6 +180,7 @@ final class ReferenceParser
         $cursor->advance();
 
         // end of label
+		// 标签结束
         if ($cursor->getCurrentCharacter() !== ':') {
             return false;
         }
@@ -184,6 +188,7 @@ final class ReferenceParser
         $cursor->advance();
 
         // spec: A link label can have at most 999 characters inside the square brackets
+		// 规范:一个链接标签可以在方括号内的大多数999字符
         if (\mb_strlen($this->label, 'UTF-8') > 999) {
             return false;
         }
@@ -215,10 +220,13 @@ final class ReferenceParser
         if ($cursor->isAtEnd()) {
             // Destination was at end of line, so this is a valid reference for sure (and maybe a title).
             // If not at end of line, wait for title to be valid first.
+			// 目的地位于行尾，所以这肯定是一个有效的引用（也可能是一个标题）。
+			// 如果不在行尾，则首先等待title有效。
             $this->referenceValid = true;
             $this->paragraph      = '';
         } elseif ($advanced === 0) {
             // spec: The title must be separated from the link destination by whitespace
+			// 规范：标题和链接目标之间必须用空格隔开
             return false;
         }
 
@@ -273,10 +281,12 @@ final class ReferenceParser
 
         if ($title === null) {
             // Invalid title, stop
+			// 无效标题,停止。
             return false;
         }
 
         // Did we find the end delimiter?
+		// 我们找到结束分隔符了吗？
         $endDelimiterFound = false;
         if (\substr($title, -1) === $this->titleDelimiter) {
             $endDelimiterFound = true;
@@ -288,6 +298,7 @@ final class ReferenceParser
 
         if (! $endDelimiterFound && $cursor->isAtEnd()) {
             // Title still going, continue on next line
+			// 标题还在继续，继续下一行。
             $this->title .= "\n";
 
             return true;
@@ -306,6 +317,7 @@ final class ReferenceParser
         $this->paragraph = '';
 
         // See if there's another definition
+		// 看看有没有别的定义
         $this->state = self::START_DEFINITION;
 
         return true;

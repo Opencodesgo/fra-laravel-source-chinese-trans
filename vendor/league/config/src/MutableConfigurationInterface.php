@@ -20,7 +20,7 @@ use League\Config\Exception\UnknownOptionException;
 
 /**
  * Interface for setting/merging user-defined configuration values into the configuration object
- * 设置/合并自定义配置值到配置对象
+ * 设置/合并自定义配置值到配置对象。
  */
 interface MutableConfigurationInterface
 {

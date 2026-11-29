@@ -25,10 +25,11 @@ use Stringable;
 
 /**
  * Monolog log channel
- * Monolog日志通道
+ * Monolog日志通道。
  *
  * It contains a stack of Handlers and a stack of Processors,
  * and uses them to store records that are added to it.
+ * 它包含一组处理器和一组处理程序，并利用它们来存储添加到其中的记录。
  *
  * @author Jordi Boggiano <j.boggiano@seld.be>
  *
@@ -98,6 +99,7 @@ class Logger implements LoggerInterface, ResettableInterface
 
     /**
      * Monolog API version
+	 * Monolog API 版本
      *
      * This is only bumped when API breaks are done and should
      * follow the major version of the library
@@ -108,7 +110,7 @@ class Logger implements LoggerInterface, ResettableInterface
 
     /**
      * This is a static variable and not a constant to serve as an extension point for custom levels
-	 * 这是一个静态变量，而不是作为自定义级别扩展点的常量
+	 * 这是一个静态变量，而不是作为自定义级别扩展点的常量。
      *
      * @var array<int, string> $levels Logging levels with the levels as key
      *
@@ -157,9 +159,10 @@ class Logger implements LoggerInterface, ResettableInterface
 
     /**
      * Processors that will process all log records
-	 * 处理所有日志记录的处理器
+	 * 处理所有日志记录的处理器。
      *
      * To process records of a single handler instead, add the processor on that specific handler
+	 * 要处理单个处理程序的记录，请在该特定处理程序上添加处理程序。
      *
      * @var callable[]
      */
@@ -328,11 +331,14 @@ class Logger implements LoggerInterface, ResettableInterface
     /**
      * Control the use of microsecond resolution timestamps in the 'datetime'
      * member of new records.
+	 * 控制新记录中“datetime”成员的微秒级时间戳的使用。
      *
      * As of PHP7.1 microseconds are always included by the engine, so
      * there is no performance penalty and Monolog 2 enabled microseconds
      * by default. This function lets you disable them though in case you want
      * to suppress microseconds from the output.
+	 * 从 PHP 7.1 开始，引擎始终包含微秒（microseconds），因此不会产生性能开销，且 Monolog 2 默认已启用微秒功能。
+	 * 不过，您也可以通过此函数将其禁用，以便在需要时抑制输出中的微秒信息。
      *
      * @param bool $micro True to use microtime() to create timestamps
      */
@@ -384,6 +390,7 @@ class Logger implements LoggerInterface, ResettableInterface
             $this->warning('A possible infinite logging loop was detected and aborted. It appears some of your handler code is triggering logging, see the previous log record for a hint as to what may be the cause.');
             return false;
         } elseif ($logDepth >= 5) { // log depth 4 is let through, so we can log the warning above
+		// 日志深度4被允许通过，因此我们可以记录上面的警告。
             return false;
         }
 
@@ -393,6 +400,7 @@ class Logger implements LoggerInterface, ResettableInterface
             foreach ($this->handlers as $handler) {
                 if (null === $record) {
                     // skip creating the record as long as no handler is going to handle it
+					// 只要没有处理程序处理记录，就跳过创建记录。
                     if (!$handler->isHandling(['level' => $level])) {
                         continue;
                     }
@@ -421,6 +429,7 @@ class Logger implements LoggerInterface, ResettableInterface
                 }
 
                 // once the record exists, send it to all handlers as long as the bubbling chain is not interrupted
+				// 一旦记录存在，只要冒泡链没有中断，就将其发送给所有处理程序。
                 try {
                     if (true === $handler->handle($record)) {
                         break;
@@ -451,6 +460,8 @@ class Logger implements LoggerInterface, ResettableInterface
      * Closing a Handler means flushing all buffers and freeing any open resources/handles.
      * Handlers that have been closed should be able to accept log records again and re-open
      * themselves on demand, but this may not always be possible depending on implementation.
+	 * 关闭处理器意味着刷新所有缓冲区并释放任何已打开的资源/句柄。
+	 * 已关闭的处理器应能够再次接受日志记录，并在需要时重新打开自身，但根据具体实现情况，这可能并非总是可行。
      *
      * This is useful at the end of a request and will be called automatically on every handler
      * when they get destructed.
@@ -468,6 +479,7 @@ class Logger implements LoggerInterface, ResettableInterface
      *
      * Resetting a Handler or a Processor means flushing/cleaning all buffers, resetting internal
      * state, and getting it back to a state in which it can receive log records again.
+	 * 重置处理器或处理程序意味着清空所有缓冲区、重置内部状态，并使其恢复到可以再次接收日志记录的状态。
      *
      * This is useful in case you want to avoid logs leaking between two requests or jobs when you
      * have a long running process like a worker or an application server serving multiple requests
@@ -520,7 +532,7 @@ class Logger implements LoggerInterface, ResettableInterface
 
     /**
      * Converts PSR-3 levels to Monolog ones if necessary
-	 * 必要时转换PSR-3电平为独白电平
+	 * 必要时转换PSR-3级别为Monolog级别
      *
      * @param  string|int                        $level Level number (monolog) or name (PSR-3)
      * @throws \Psr\Log\InvalidArgumentException If level is not defined
@@ -538,6 +550,7 @@ class Logger implements LoggerInterface, ResettableInterface
 
             // Contains chars of all log levels and avoids using strtoupper() which may have
             // strange results depending on locale (for example, "i" will become "İ" in Turkish locale)
+			// 包含所有日志级别的字符，并避免使用 strtoupper()，因为根据区域设置可能会产生奇怪的结果（例如，在土耳其语区域中，“i”会变成“İ”）。
             $upper = strtr($level, 'abcdefgilmnortuwy', 'ABCDEFGILMNORTUWY');
             if (defined(__CLASS__.'::'.$upper)) {
                 return constant(__CLASS__ . '::' . $upper);
@@ -579,6 +592,7 @@ class Logger implements LoggerInterface, ResettableInterface
 	 * 设置一个自定义异常处理程序，如果添加新记录失败将调用该处理程序。
      *
      * The callable will receive an exception object and the record that failed to be logged
+	 * 可调用对象将接收一个异常对象和未被记录的记录。
      */
     public function setExceptionHandler(?callable $callback): self
     {
@@ -597,6 +611,7 @@ class Logger implements LoggerInterface, ResettableInterface
 	 * 在任意级别添加日志记录。
      *
      * This method allows for compatibility with common interfaces.
+	 * 这种方法允许与通用接口兼容。
      *
      * @param mixed             $level   The log level (a Monolog, PSR-3 or RFC 5424 level)
      * @param string|Stringable $message The log message
@@ -624,6 +639,7 @@ class Logger implements LoggerInterface, ResettableInterface
 	 * 添加DEBUG级别的日志记录。
      *
      * This method allows for compatibility with common interfaces.
+	 * 这种方法允许与通用接口兼容。
      *
      * @param string|Stringable $message The log message
      * @param mixed[]           $context The log context
@@ -638,6 +654,7 @@ class Logger implements LoggerInterface, ResettableInterface
 	 * 添加INFO级别的日志记录。
      *
      * This method allows for compatibility with common interfaces.
+	 * 这种方法允许与通用接口兼容。
      *
      * @param string|Stringable $message The log message
      * @param mixed[]           $context The log context
@@ -652,6 +669,7 @@ class Logger implements LoggerInterface, ResettableInterface
 	 * 添加NOTICE级别的日志记录。
      *
      * This method allows for compatibility with common interfaces.
+	 * 这种方法允许与通用接口兼容。
      *
      * @param string|Stringable $message The log message
      * @param mixed[]           $context The log context
@@ -666,6 +684,7 @@ class Logger implements LoggerInterface, ResettableInterface
 	 * 添加WARNING级别的日志记录。
      *
      * This method allows for compatibility with common interfaces.
+	 * 这种方法允许与通用接口兼容。
      *
      * @param string|Stringable $message The log message
      * @param mixed[]           $context The log context
@@ -677,8 +696,10 @@ class Logger implements LoggerInterface, ResettableInterface
 
     /**
      * Adds a log record at the ERROR level.
+	 * 添加ERROR级别的日志记录。
      *
      * This method allows for compatibility with common interfaces.
+	 * 这种方法允许与通用接口兼容。
      *
      * @param string|Stringable $message The log message
      * @param mixed[]           $context The log context
@@ -690,8 +711,10 @@ class Logger implements LoggerInterface, ResettableInterface
 
     /**
      * Adds a log record at the CRITICAL level.
+	 * 添加一条CRITICAL级别的日志记录。
      *
      * This method allows for compatibility with common interfaces.
+	 * 这种方法允许与通用接口兼容。
      *
      * @param string|Stringable $message The log message
      * @param mixed[]           $context The log context
@@ -703,8 +726,10 @@ class Logger implements LoggerInterface, ResettableInterface
 
     /**
      * Adds a log record at the ALERT level.
+	 * 添加ALERT级别的日志记录。
      *
      * This method allows for compatibility with common interfaces.
+	 * 这种方法允许与通用接口兼容。
      *
      * @param string|Stringable $message The log message
      * @param mixed[]           $context The log context
@@ -716,8 +741,10 @@ class Logger implements LoggerInterface, ResettableInterface
 
     /**
      * Adds a log record at the EMERGENCY level.
+	 * 添加EMERGENCY级别的日志记录。
      *
      * This method allows for compatibility with common interfaces.
+	 * 这种方法允许与通用接口兼容。
      *
      * @param string|Stringable $message The log message
      * @param mixed[]           $context The log context
@@ -729,6 +756,7 @@ class Logger implements LoggerInterface, ResettableInterface
 
     /**
      * Sets the timezone to be used for the timestamp of log records.
+	 * 设置要用于日志记录的时间戳的时区
      */
     public function setTimezone(DateTimeZone $tz): self
     {
@@ -749,6 +777,7 @@ class Logger implements LoggerInterface, ResettableInterface
     /**
      * Delegates exception management to the custom exception handler,
      * or throws the exception if no custom handler is set.
+	 * 将异常管理委托给自定义异常处理器，如果未设置自定义处理器则抛出异常。
      *
      * @param array $record
      * @phpstan-param Record $record

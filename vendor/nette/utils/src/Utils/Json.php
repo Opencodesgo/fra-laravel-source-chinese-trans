@@ -38,6 +38,7 @@ final class Json
 	/**
 	 * Converts value to JSON format. Use $pretty for easier reading and clarity, $asciiSafe for ASCII output
 	 * and $htmlSafe for HTML escaping, $forceObjects enforces the encoding of non-associateve arrays as objects.
+	 * 将值转换为JSON格式。使用 $pretty 可提升可读性和清晰度，$asciiSafe 用于 ASCII 输出，$htmlSafe 用于 HTML 转义，$forceObjects 则强制将非关联数组编码为对象。
 	 * @throws JsonException
 	 */
 	public static function encode(

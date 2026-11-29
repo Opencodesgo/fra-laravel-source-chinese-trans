@@ -1,6 +1,6 @@
 <?php
 /**
- * League，CommonMark，扩展，描述列表，节点，用语说明
+ * League，CommonMark，扩展，描述列表，节点，描述术语
  */
 
 declare(strict_types=1);

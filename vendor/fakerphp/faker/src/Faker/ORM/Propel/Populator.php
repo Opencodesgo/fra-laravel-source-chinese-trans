@@ -83,6 +83,7 @@ class Populator
     protected function getConnection()
     {
         // use the first connection available
+		// 使用第一个可用的连接
         $class = key($this->entities);
 
         if (!$class) {

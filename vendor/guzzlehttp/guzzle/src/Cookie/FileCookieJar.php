@@ -9,6 +9,7 @@ use GuzzleHttp\Utils;
 
 /**
  * Persists non-session cookies using a JSON formatted file
+ * 使用JSON格式文件持久化非会话cookie。
  */
 class FileCookieJar extends CookieJar
 {
@@ -45,6 +46,7 @@ class FileCookieJar extends CookieJar
 
     /**
      * Saves the file when shutting down
+	 * 关机时保存文件
      */
     public function __destruct()
     {

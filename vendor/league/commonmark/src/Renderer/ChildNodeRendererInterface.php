@@ -20,7 +20,7 @@ use League\CommonMark\Node\Node;
 
 /**
  * Renders multiple nodes by delegating to the individual node renderers and adding spacing where needed
- * 通过委托给单个节点渲染器并在需要的地方添加间距来呈现多个节点
+ * 通过委托给单个节点渲染器并在需要的地方添加间距来呈现多个节点。
  */
 interface ChildNodeRendererInterface
 {

@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 
 /**
- * Monolog，处理器，处理器
+ * Monolog，处理器，Handler
  */
 
 /*
@@ -17,7 +17,7 @@ namespace Monolog\Handler;
 
 /**
  * Base Handler class providing basic close() support as well as handleBatch
- * 基Handler类提供基本的close（）支持以及handleBatch
+ * 基Handler类提供基本的close（）支持以及handleBatch。
  *
  * @author Jordi Boggiano <j.boggiano@seld.be>
  */

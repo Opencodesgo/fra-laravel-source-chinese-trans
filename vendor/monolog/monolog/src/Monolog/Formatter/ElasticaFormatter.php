@@ -19,7 +19,7 @@ use Elastica\Document;
 
 /**
  * Format a log message into an Elastica Document
- * 将日志信息格式化为Elastica文档
+ * 将日志信息格式化为Elastica文档。
  *
  * @author Jelle Vink <jelle.vink@gmail.com>
  *
@@ -44,6 +44,7 @@ class ElasticaFormatter extends NormalizerFormatter
     public function __construct(string $index, ?string $type)
     {
         // elasticsearch requires a ISO 8601 format date with optional millisecond precision.
+		// elasticsearch需要ISO 8601格式日期，可选毫秒精度。
         parent::__construct('Y-m-d\TH:i:s.uP');
 
         $this->index = $index;

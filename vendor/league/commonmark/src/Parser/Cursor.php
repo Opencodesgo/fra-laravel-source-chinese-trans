@@ -1,6 +1,6 @@
 <?php
 /**
- * League，CommonMark，解析器，指针
+ * League，CommonMark，解析器，游标
  */
 
 declare(strict_types=1);
@@ -93,6 +93,7 @@ class Cursor
 
         for ($i = $this->currentPosition; $i < $this->length; $i++) {
             // This if-else was copied out of getCharacter() for performance reasons
+			// 出于性能原因，这个if-else从getCharacter（）中复制出来。
             if ($this->isMultibyte) {
                 $c = $this->charCache[$i] ??= \mb_substr($this->line, $i, 1, 'UTF-8');
             } else {
@@ -164,6 +165,7 @@ class Cursor
         }
 
         // Index out-of-bounds, or we're at the end
+		// 下标越界，否则就到最后了。
         if ($index < 0 || $index >= $this->length) {
             return null;
         }
@@ -236,6 +238,7 @@ class Cursor
         }
 
         // Optimization to avoid tab handling logic if we have no tabs
+		// 优化避免选项卡处理逻辑，如果我们没有选项卡。
         if ($this->lastTabPosition === false || $this->currentPosition > $this->lastTabPosition) {
             $length                     = \min($characters, $this->length - $this->currentPosition);
             $this->partiallyConsumedTab = false;
@@ -322,6 +325,7 @@ class Cursor
         // We've just advanced to where that non-space is,
         // so any subsequent calls to find the next one will
         // always return the current position.
+		// 我们刚刚移动到了那个非空位置，因此后续调用查找下一个位置时，将始终返回当前位置。
         $this->nextNonSpaceCache = $this->currentPosition;
         $this->indent            = 0;
 
@@ -333,6 +337,7 @@ class Cursor
 	 * 解析零个或多个空格字符，最多包括一个换行符。
      *
      * Tab characters are not parsed with this function.
+	 * 选项卡字符不受此函数的约束。
      *
      * @return int Number of positions moved
      */
@@ -341,6 +346,7 @@ class Cursor
         $currentCharacter = $this->getCurrentCharacter();
 
         // Optimization: Avoid the regex if we know there are no spaces or newlines
+		// 优化:如果我们知道没有空格或新行,请避免regex。
         if ($currentCharacter !== ' ' && $currentCharacter !== "\n") {
             $this->previousPosition = $this->currentPosition;
 
@@ -409,10 +415,10 @@ class Cursor
 
     /**
      * Try to match a regular expression
-	 * 尝试匹配正则表达式
+	 * 尝试匹配正则表达式。
      *
      * Returns the matching text and advances to the end of that match
-	 * 返回匹配文本并前进到该匹配的末尾
+	 * 返回匹配文本并前进到该匹配的末尾。
      *
      * @psalm-param non-empty-string $regex
      */
@@ -429,6 +435,7 @@ class Cursor
 
         if ($this->isMultibyte) {
             // PREG_OFFSET_CAPTURE always returns the byte offset, not the char offset, which is annoying
+			// PREG_OFFSET_CAPTURE总是返回字节偏移量,而不是char偏移,这很烦人。
             $offset      = \mb_strlen(\substr($subject, 0, $matches[0][1]), 'UTF-8');
             $matchLength = \mb_strlen($matches[0][0], 'UTF-8');
         } else {

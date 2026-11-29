@@ -13,6 +13,7 @@
  * 控制提取@工厂doctag和生成工厂方法文件的过程。
  *
  * Uses File_Iterator to scan for PHP files.
+ * 使用File_Iterator扫描PHP文件。
  */
 class FactoryGenerator
 {

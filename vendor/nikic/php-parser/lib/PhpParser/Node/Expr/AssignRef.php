@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 
 /**
- * PhpParser，节点，表达式，箭头函数
+ * PhpParser，节点，表达式，指定参考
  */
 
 namespace PhpParser\Node\Expr;

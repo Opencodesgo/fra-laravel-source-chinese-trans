@@ -12,6 +12,7 @@ use DateTimeZone;
 
 /**
  * Hours field.  Allows: * , / -.
+ * 小时字段。
  */
 class HoursField extends AbstractField
 {
@@ -52,6 +53,7 @@ class HoursField extends AbstractField
         }
 
         // Are we on the edge of a transition
+		// 我们正处在转型的边缘吗
         $lastTransition = $this->getPastTransition($date);
         if (($lastTransition !== null) && ($lastTransition["ts"] > ((int) $date->format('U') - 3600))) {
             $dtLastOffset = clone $date;
@@ -131,6 +133,7 @@ class HoursField extends AbstractField
         // Change timezone to UTC temporarily. This will
         // allow us to go back or forwards and hour even
         // if DST will be changed between the hours.
+		// 暂时将时区更改为UTC。这将使我们即使在小时之间进行夏令时调整，也能实现向前或向后调整一小时。
         if (null === $parts || '*' === $parts) {
             if ($invert) {
                 $date = $date->sub(new \DateInterval('PT1H'));

@@ -24,7 +24,7 @@ use Monolog\Logger;
 
 /**
  * Amazon DynamoDB handler (http://aws.amazon.com/dynamodb/)
- * Amazon DynamoDB 处理程序
+ * Amazon DynamoDB 处理程序。
  *
  * @link https://github.com/aws/aws-sdk-php/
  * @author Andrew Lawson <adlawson@gmail.com>

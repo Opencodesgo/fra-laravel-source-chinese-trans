@@ -32,6 +32,7 @@ use ReturnTypeWillChange;
  *
  * Change date into different string formats and types and
  * handle the string cast.
+ * 将日期转换为不同的字符串格式和类型，并处理字符串的类型转换。
  *
  * Depends on the following methods:
  *
@@ -269,6 +270,7 @@ trait Converter
 
     /**
      * Format the instance as COOKIE
+	 * 将实例格式化为COOKIE
      *
      * @example
      * ```
@@ -284,6 +286,7 @@ trait Converter
 
     /**
      * Format the instance as ISO8601
+	 * 将实例格式化为ISO8601
      *
      * @example
      * ```
@@ -299,6 +302,7 @@ trait Converter
 
     /**
      * Format the instance as RFC822
+	 * 将实例格式化为RFC822
      *
      * @example
      * ```
@@ -314,6 +318,7 @@ trait Converter
 
     /**
      * Convert the instance to UTC and return as Zulu ISO8601
+	 * 将实例转换为UTC并返回为祖鲁ISO8601
      *
      * @example
      * ```
@@ -333,6 +338,7 @@ trait Converter
 
     /**
      * Format the instance as RFC850
+	 * 将实例格式化为RFC850
      *
      * @example
      * ```
@@ -348,6 +354,7 @@ trait Converter
 
     /**
      * Format the instance as RFC1036
+	 * 将实例格式化为RFC1036
      *
      * @example
      * ```
@@ -363,6 +370,7 @@ trait Converter
 
     /**
      * Format the instance as RFC1123
+	 * 将实例格式化为RFC1123
      *
      * @example
      * ```
@@ -378,6 +386,7 @@ trait Converter
 
     /**
      * Format the instance as RFC2822
+	 * 将实例格式化为RFC2822
      *
      * @example
      * ```
@@ -393,6 +402,7 @@ trait Converter
 
     /**
      * Format the instance as RFC3339
+	 * 将实例格式化为RFC3339
      *
      * @param bool $extended
      *
@@ -416,6 +426,7 @@ trait Converter
 
     /**
      * Format the instance as RSS
+	 * 将实例格式化为RSS
      *
      * @example
      * ```
@@ -431,6 +442,7 @@ trait Converter
 
     /**
      * Format the instance as W3C
+	 * 将实例格式化为W3C
      *
      * @example
      * ```
@@ -446,6 +458,7 @@ trait Converter
 
     /**
      * Format the instance as RFC7231
+	 * 将实例格式化为RFC7231
      *
      * @example
      * ```
@@ -551,6 +564,7 @@ trait Converter
 
     /**
      * Return the ISO-8601 string (ex: 1977-04-22T06:00:00Z) with UTC timezone.
+	 * 返回带有UTC时区的ISO-8601字符串（例如：1977-04-22T06:00:00Z）。
      *
      * @example
      * ```

@@ -154,6 +154,7 @@ trait Boundaries
 
     /**
      * Resets the date to end of the year and time to 23:59:59.999999
+	 * 将日期重置为年末，时间重置为23:59:59.999999。
      *
      * @example
      * ```
@@ -169,6 +170,7 @@ trait Boundaries
 
     /**
      * Resets the date to the first day of the decade and the time to 00:00:00
+	 * 将日期重置为十年的第一天，时间重置为00:00:00。
      *
      * @example
      * ```
@@ -186,7 +188,7 @@ trait Boundaries
 
     /**
      * Resets the date to end of the decade and time to 23:59:59.999999
-	 * 将日期重置为十年的末尾，将时间重置为23:59:59.999999
+	 * 将日期重置为十年的末尾，将时间重置为23:59:59.999999。
      *
      * @example
      * ```
@@ -204,6 +206,7 @@ trait Boundaries
 
     /**
      * Resets the date to the first day of the century and the time to 00:00:00
+	 * 将日期重置为世纪的第一天，将时间重置为00:00:00。
      *
      * @example
      * ```
@@ -221,6 +224,7 @@ trait Boundaries
 
     /**
      * Resets the date to end of the century and time to 23:59:59.999999
+	 * 将日期重置为世纪末，时间重置为23:59:59.999999。
      *
      * @example
      * ```
@@ -238,6 +242,7 @@ trait Boundaries
 
     /**
      * Resets the date to the first day of the millennium and the time to 00:00:00
+	 * 将日期重置为千禧年的第一天，将时间重置为00:00:00。
      *
      * @example
      * ```
@@ -255,6 +260,7 @@ trait Boundaries
 
     /**
      * Resets the date to end of the millennium and time to 23:59:59.999999
+	 * 将日期重置为千禧年结束，时间重置为23:59:59.999999。
      *
      * @example
      * ```
@@ -272,6 +278,7 @@ trait Boundaries
 
     /**
      * Resets the date to the first day of week (defined in $weekStartsAt) and the time to 00:00:00
+	 * 将日期重置为一周的第一天（在$weekStartsAt中定义），将时间重置为00:00:00。
      *
      * @example
      * ```
@@ -291,6 +298,7 @@ trait Boundaries
 
     /**
      * Resets the date to end of week (defined in $weekEndsAt) and time to 23:59:59.999999
+	 * 将日期重置为一周的结束（在$weekEndsAt中定义），时间重置为23:59:59.999999。
      *
      * @example
      * ```
@@ -310,7 +318,7 @@ trait Boundaries
 
     /**
      * Modify to start of current hour, minutes and seconds become 0
-	 * 修改为当前时、分、秒的起始值为0
+	 * 修改为当前时、分、秒的起始值为0。
      *
      * @example
      * ```
@@ -326,7 +334,7 @@ trait Boundaries
 
     /**
      * Modify to end of current hour, minutes and seconds become 59
-	 * 修改到当前时、分、秒结束时变为59
+	 * 修改到当前时、分、秒结束时变为59。
      *
      * @example
      * ```
@@ -342,7 +350,7 @@ trait Boundaries
 
     /**
      * Modify to start of current minute, seconds become 0
-	 * 修改为当前分钟开始，秒变为0
+	 * 修改为当前分钟开始，秒变为0。
      *
      * @example
      * ```
@@ -358,7 +366,7 @@ trait Boundaries
 
     /**
      * Modify to end of current minute, seconds become 59
-	 * 修改到当前分结束时，秒变为59
+	 * 修改到当前分结束时，秒变为59。
      *
      * @example
      * ```
@@ -374,7 +382,7 @@ trait Boundaries
 
     /**
      * Modify to start of current second, microseconds become 0
-	 * 修改为当前秒开始时，微秒变为0
+	 * 修改为当前秒开始时，微秒变为0。
      *
      * @example
      * ```
@@ -392,7 +400,7 @@ trait Boundaries
 
     /**
      * Modify to end of current second, microseconds become 999999
-	 * 修改为当前秒的结尾，微秒变为999999
+	 * 修改为当前秒的结尾，微秒变为999999。
      *
      * @example
      * ```
@@ -410,6 +418,7 @@ trait Boundaries
 
     /**
      * Modify to start of current given unit.
+	 * 修改为当前给定单元的开始
      *
      * @example
      * ```

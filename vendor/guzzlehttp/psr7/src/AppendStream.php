@@ -14,6 +14,7 @@ use Psr\Http\Message\StreamInterface;
  * 一个接一个地从多个流中读取。
  *
  * This is a read-only stream decorator.
+ * 这是一个只读的流装饰器。
  */
 final class AppendStream implements StreamInterface
 {
@@ -71,6 +72,7 @@ final class AppendStream implements StreamInterface
         }
 
         // The stream is only seekable if all streams are seekable
+		// 如果所有的流动都是可听的,河流只能被挖掘出来。
         if (!$stream->isSeekable()) {
             $this->seekable = false;
         }
@@ -85,6 +87,7 @@ final class AppendStream implements StreamInterface
 
     /**
      * Closes each attached stream.
+	 * 关闭每个附加流
      */
     public function close(): void
     {
@@ -100,9 +103,10 @@ final class AppendStream implements StreamInterface
 
     /**
      * Detaches each attached stream.
-	 * 分离每个附加流
+	 * 分离每个附加流。
      *
      * Returns null as it's not clear which underlying stream resource to return.
+	 * 返回null，因为不清楚要返回哪个底层流资源。
      */
     public function detach()
     {
@@ -125,9 +129,11 @@ final class AppendStream implements StreamInterface
 
     /**
      * Tries to calculate the size by adding the size of each stream.
+	 * 尝试通过将每个流的大小相加来计算大小。
      *
      * If any of the streams do not return a valid number, then the size of the
      * append stream cannot be determined and null is returned.
+	 * 如果任何一条流不返回有效的数字,则无法确定append流的大小,并返回null。
      */
     public function getSize(): ?int
     {
@@ -158,6 +164,7 @@ final class AppendStream implements StreamInterface
 
     /**
      * Attempts to seek to the given position. Only supports SEEK_SET.
+	 * 试图寻找到给定的位置。只支持SEEK_SET。
      */
     public function seek($offset, $whence = SEEK_SET): void
     {
@@ -170,6 +177,7 @@ final class AppendStream implements StreamInterface
         $this->pos = $this->current = 0;
 
         // Rewind each stream
+		// 逆流
         foreach ($this->streams as $i => $stream) {
             try {
                 $stream->rewind();
@@ -180,6 +188,7 @@ final class AppendStream implements StreamInterface
         }
 
         // Seek to the actual position by reading from each stream
+		// 通过从每条流中阅读来寻找实际位置
         while ($this->pos < $offset && !$this->eof()) {
             $result = $this->read(min(8096, $offset - $this->pos));
             if ($result === '') {
@@ -190,6 +199,7 @@ final class AppendStream implements StreamInterface
 
     /**
      * Reads from all of the appended streams until the length is met or EOF.
+	 * 从所有附加的流中读取，直到满足长度或EOF。
      */
     public function read($length): string
     {
@@ -200,6 +210,7 @@ final class AppendStream implements StreamInterface
 
         while ($remaining > 0) {
             // Progress to the next stream if needed.
+			// 如果需要的话,可以进入下一条流。
             if ($progressToNext || $this->streams[$this->current]->eof()) {
                 $progressToNext = false;
                 if ($this->current === $total) {

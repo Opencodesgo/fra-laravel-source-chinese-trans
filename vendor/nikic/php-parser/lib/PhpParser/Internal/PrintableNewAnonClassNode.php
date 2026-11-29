@@ -17,6 +17,7 @@ use PhpParser\Node\Expr;
  * Namely, the constructor arguments are part of the Expr\New_ node and follow the class node, even
  * though they are actually interleaved with them. This special node type is used temporarily to
  * restore a sane token offset order.
+ * 普通的匿名类结构违反了关于令牌偏移顺序的假设。
  *
  * @internal
  */
@@ -60,6 +61,7 @@ class PrintableNewAnonClassNode extends Expr {
         assert($class instanceof Node\Stmt\Class_);
         // We don't assert that $class->name is null here, to allow consumers to assign unique names
         // to anonymous classes for their own purposes. We simplify ignore the name here.
+		// 我们在此不强制要求 $class->name 为 null，以便允许消费者为匿名类分配唯一名称以满足其自身需求。我们在此简化处理，忽略名称。
         return new self(
             $class->attrGroups, $class->flags, $newNode->args, $class->extends, $class->implements,
             $class->stmts, $newNode->getAttributes()

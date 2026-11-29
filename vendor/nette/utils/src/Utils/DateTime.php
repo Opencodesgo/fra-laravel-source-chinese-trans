@@ -96,7 +96,7 @@ class DateTime extends \DateTime implements \JsonSerializable
 
 	/**
 	 * Returns a new DateTime object formatted according to the specified format.
-	 * 返回一个按照指定格式格式化的新DateTime对象。
+	 * 返回一个按照指定格式格式化的新DateTime对象
 	 */
 	public static function createFromFormat(
 		string $format,
@@ -151,6 +151,7 @@ class DateTime extends \DateTime implements \JsonSerializable
 
 	/**
 	 * Converts a relative time string (e.g. '10 minut') to seconds.
+	 * 转换相对时间字符串(例如：“10分钟”)到“秒”。
 	 */
 	public static function relativeToSeconds(string $relativeTime): int
 	{
@@ -189,6 +190,7 @@ class DateTime extends \DateTime implements \JsonSerializable
 
 	/**
 	 * Returns JSON representation in ISO 8601 (used by JavaScript).
+	 * 返回ISO 8601格式的JSON表示（由JavaScript使用）
 	 */
 	public function jsonSerialize(): string
 	{

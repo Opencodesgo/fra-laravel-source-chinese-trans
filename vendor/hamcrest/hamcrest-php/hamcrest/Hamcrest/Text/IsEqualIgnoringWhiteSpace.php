@@ -1,4 +1,8 @@
 <?php
+/**
+ * Hamcrest，文本，是相等的空格
+ */
+
 namespace Hamcrest\Text;
 
 /*
@@ -10,6 +14,7 @@ use Hamcrest\TypeSafeMatcher;
 /**
  * Tests if a string is equal to another string, ignoring any changes in
  * whitespace.
+ * 检查一个字符串是否等于另一个字符串，忽略任何空格变化。
  */
 class IsEqualIgnoringWhiteSpace extends TypeSafeMatcher
 {
@@ -44,6 +49,7 @@ class IsEqualIgnoringWhiteSpace extends TypeSafeMatcher
 
     /**
      * Matches if value is a string equal to $string, regardless of whitespace.
+	 * 匹配如果值是一个字符串等于$ string,而不考虑空格。
      *
      * @factory
      */

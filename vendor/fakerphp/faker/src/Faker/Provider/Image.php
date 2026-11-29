@@ -7,6 +7,7 @@ namespace Faker\Provider;
 
 /**
  * Depends on image generation from http://lorempixel.com/
+ * 取决于图像生成从。
  */
 class Image extends Base
 {
@@ -63,6 +64,7 @@ class Image extends Base
         );
 
         // Validate image format
+		// 验证图像格式
         $imageFormats = static::getFormats();
 
         if (!in_array(strtolower($format), $imageFormats, true)) {
@@ -130,12 +132,14 @@ class Image extends Base
         $dir = null === $dir ? sys_get_temp_dir() : $dir; // GNU/Linux / OS X / Windows compatible
 
         // Validate directory path
+		// 验证目录路径
         if (!is_dir($dir) || !is_writable($dir)) {
             throw new \InvalidArgumentException(sprintf('Cannot write to directory "%s"', $dir));
         }
 
         // Generate a random filename. Use the server address so that a file
         // generated at the same time on a different server won't have a collision.
+		// 生成一个随机文件名。使用服务器地址，以确保在不同服务器上同时生成的文件不会发生冲突。
         $name = md5(uniqid(empty($_SERVER['SERVER_ADDR']) ? '' : $_SERVER['SERVER_ADDR'], true));
         $filename = sprintf('%s.%s', $name, $format);
         $filepath = $dir . DIRECTORY_SEPARATOR . $filename;
@@ -156,6 +160,7 @@ class Image extends Base
                 unlink($filepath);
 
                 // could not contact the distant URL or HTTP error - fail silently.
+				// 无法连接远程URL或HTTP错误-静默失败
                 return false;
             }
         } elseif (ini_get('allow_url_fopen')) {

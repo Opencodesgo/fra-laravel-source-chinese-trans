@@ -1,6 +1,6 @@
 <?php
 /**
- * League，CommonMark，扩展，注脚，事件，收集脚注听众
+ * League，CommonMark，扩展，注脚，事件，收集脚注监听器
  */
 
 /*
@@ -42,12 +42,15 @@ final class GatherFootnotesListener implements ConfigurationAwareInterface
             }
 
             // Look for existing reference with footnote label
+			// 查找带有脚注标签的现有参考资料
             $ref = $document->getReferenceMap()->get($node->getReference()->getLabel());
             if ($ref !== null) {
                 // Use numeric title to get footnotes order
+				// 使用数字标题获得脚注顺序
                 $footnotes[(int) $ref->getTitle()] = $node;
             } else {
                 // Footnote call is missing, append footnote at the end
+				// 缺少脚注调用，请在末尾添加脚注。
                 $footnotes[\PHP_INT_MAX] = $node;
             }
 
@@ -58,6 +61,7 @@ final class GatherFootnotesListener implements ConfigurationAwareInterface
         }
 
         // Only add a footnote container if there are any
+		// 如果有的话，只添加一个脚注容器。
         if (\count($footnotes) === 0) {
             return;
         }
@@ -88,9 +92,11 @@ final class GatherFootnotesListener implements ConfigurationAwareInterface
     private function createBackrefs(Footnote $node, array $backrefs): void
     {
         // Backrefs should be added to the child paragraph
+		// 应将背面添加到子段
         $target = $node->lastChild();
         if ($target === null) {
             // This should never happen, but you never know
+			// 这不应该发生，但你永远不知道。
             $target = $node;
         }
 

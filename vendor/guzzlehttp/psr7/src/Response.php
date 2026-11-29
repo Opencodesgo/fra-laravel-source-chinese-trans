@@ -12,6 +12,7 @@ use Psr\Http\Message\StreamInterface;
 
 /**
  * PSR-7 response implementation.
+ * PSR-7响应实现。
  */
 class Response implements ResponseInterface
 {

@@ -19,7 +19,7 @@ use Monolog\ResettableInterface;
 
 /**
  * Adds a unique identifier into records
- * 在记录中添加唯一标识符
+ * 在记录中添加唯一标识符。
  *
  * @author Simon Mönch <sm@webfactory.de>
  */

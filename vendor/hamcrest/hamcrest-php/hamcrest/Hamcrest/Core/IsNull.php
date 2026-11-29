@@ -13,7 +13,7 @@ use Hamcrest\Description;
 
 /**
  * Is the value null?
- * 是否值空
+ * 是否值空。
  */
 class IsNull extends BaseMatcher
 {
@@ -48,6 +48,7 @@ class IsNull extends BaseMatcher
 
     /**
      * Matches if value is not null.
+	 * 匹配如果值不为空
      *
      * @factory
      */

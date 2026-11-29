@@ -16,7 +16,7 @@ if (\PHP_VERSION_ID >= 80000) {
  * This is a polyfill for the PhpToken class introduced in PHP 8.0. We do not actually polyfill
  * PhpToken, because composer might end up picking a different polyfill implementation, which does
  * not meet our requirements.
- * 这是PHP 8.0中引入的PhpToken类的polyfill。
+ * 这是PHP 8.0中引入的PhpToken类的polyfill。我们实际上并不使用 PhpToken 的 polyfill，因为 composer 可能会选用不同的 polyfill 实现，而该实现不符合我们的要求。
  *
  * @internal
  */
@@ -71,6 +71,7 @@ class TokenPolyfill {
      * the token ID, a string that matches the token text, or an array of integers/strings. In the
      * latter case, the function returns true if any of the kinds in the array match.
 	 * 检查令牌是否为给定类型。
+	 * 类型可以是与令牌ID匹配的整数、与令牌文本匹配的字符串，或整数/字符串数组。在后一种情况下，如果数组中的任何一种类型匹配，则函数返回 true。
      *
      * @param int|string|(int|string)[] $kind
      */
@@ -113,6 +114,7 @@ class TokenPolyfill {
 
     /**
      * Return the textual content of the token.
+	 * 返回令牌的文本内容
      */
     public function __toString(): string {
         return $this->text;
@@ -144,6 +146,7 @@ class TokenPolyfill {
             if (\is_string($token)) {
                 if (\strlen($token) === 2) {
                     // b" and B" are tokenized as single-char tokens, even though they aren't.
+					// b“和b”被标记为单字符标记，即使它们不是。
                     $tokens[] = new static(\ord('"'), $token, $line, $pos);
                     $pos += 2;
                 } else {
@@ -155,6 +158,7 @@ class TokenPolyfill {
                 $text = $token[1];
 
                 // Emulate PHP 8.0 comment format, which does not include trailing whitespace anymore.
+				// 模仿PHP 8.0注释格式，不再包含尾随空格。
                 if ($id === \T_COMMENT && \substr($text, 0, 2) !== '/*' &&
                     \preg_match('/(\r\n|\n|\r)$/D', $text, $matches)
                 ) {

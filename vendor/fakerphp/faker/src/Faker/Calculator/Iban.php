@@ -16,6 +16,7 @@ class Iban
     public static function checksum(string $iban)
     {
         // Move first four digits to end and set checksum to '00'
+		// 将前四位数字移到末尾，并将校验和设置为‘00’。
         $checkString = substr($iban, 4) . substr($iban, 0, 2) . '00';
 
         // Replace all letters with their number equivalents
@@ -28,6 +29,7 @@ class Iban
         );
 
         // Perform mod 97 and subtract from 98
+		// 对97进行mod，然后从98中减去。
         $checksum = 98 - self::mod97($checkString);
 
         return str_pad($checksum, 2, '0', STR_PAD_LEFT);

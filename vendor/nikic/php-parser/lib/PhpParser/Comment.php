@@ -208,6 +208,7 @@ class Comment implements \JsonSerializable {
      */
     public function jsonSerialize(): array {
         // Technically not a node, but we make it look like one anyway
+		// 从技术上讲，它不是一个节点，但我们让它看起来像一个节点。
         $type = $this instanceof Comment\Doc ? 'Comment_Doc' : 'Comment';
         return [
             'nodeType' => $type,

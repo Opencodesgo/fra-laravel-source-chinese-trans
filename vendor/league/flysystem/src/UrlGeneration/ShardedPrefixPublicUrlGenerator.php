@@ -1,6 +1,6 @@
 <?php
 /**
- * League，Flysystem，Url生成，分片前缀公共Url生成器
+ * League，Flysystem，Url生成，已分享前缀公共 Url生成器
  */
 
 namespace League\Flysystem\UrlGeneration;

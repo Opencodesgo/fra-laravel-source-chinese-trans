@@ -20,7 +20,7 @@ use Psr\Log\LogLevel;
 
 /**
  * Injects Git branch and Git commit SHA in all records
- * 在所有记录中注入Git分支和Git提交SHA
+ * 在所有记录中注入Git分支和Git提交SHA。
  *
  * @author Nick Otter
  * @author Jordi Boggiano <j.boggiano@seld.be>
@@ -51,6 +51,7 @@ class GitProcessor implements ProcessorInterface
     public function __invoke(array $record): array
     {
         // return if the level is not high enough
+		// 如果级别不够高，返回。
         if ($record['level'] < $this->level) {
             return $record;
         }

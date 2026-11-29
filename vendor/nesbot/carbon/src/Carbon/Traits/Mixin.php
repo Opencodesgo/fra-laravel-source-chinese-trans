@@ -26,9 +26,10 @@ use Throwable;
 
 /**
  * Trait Mixin.
- * 混入特征
+ * 混入特征。
  *
  * Allows mixing in entire classes with multiple macros.
+ * 允许在多个宏中混合整个类。
  */
 trait Mixin
 {
@@ -125,6 +126,7 @@ trait Mixin
                 }
 
                 // in case of errors not converted into exceptions
+				// 如果错误没有转换成异常
                 $closure = $closure ?: $closureBase;
 
                 $result = $closure(...$parameters);
@@ -213,6 +215,7 @@ trait Mixin
 
     /**
      * Return the current context from inside a macro callee or a null if static.
+	 * 从宏调用内部返回当前上下文，如果是静态，则返回null。
      *
      * @return static|null
      */

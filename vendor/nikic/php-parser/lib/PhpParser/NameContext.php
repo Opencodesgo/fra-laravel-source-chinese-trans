@@ -120,6 +120,7 @@ class NameContext {
         }
 
         // fully qualified names are already resolved
+		// 已经解析了完全限定的名称
         if ($name->isFullyQualified()) {
             return $name;
         }

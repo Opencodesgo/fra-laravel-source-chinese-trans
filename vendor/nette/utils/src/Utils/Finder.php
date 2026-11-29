@@ -99,6 +99,7 @@ class Finder implements \IteratorAggregate
 
 	/**
 	 * Finds directories matching the specified masks.
+	 * 查找与指定掩码匹配的目录
 	 */
 	public function directories(string|array $masks = ['*']): static
 	{
@@ -127,6 +128,7 @@ class Finder implements \IteratorAggregate
 
 	/**
 	 * Searches in the given directories. Wildcards are allowed.
+	 * 在给定的目录中搜索。允许使用通配符。
 	 */
 	public function in(string|array $paths): static
 	{
@@ -138,6 +140,7 @@ class Finder implements \IteratorAggregate
 
 	/**
 	 * Searches recursively from the given directories. Wildcards are allowed.
+	 * 从给定目录递归搜索。允许使用通配符。
 	 */
 	public function from(string|array $paths): static
 	{
@@ -183,6 +186,7 @@ class Finder implements \IteratorAggregate
 
 	/**
 	 * Set a compare function for sorting directory entries. The function will be called to sort entries from the same directory.
+	 * 设置目录项排序比较功能。将调用该函数对同一目录中的条目进行排序。
 	 * @param  callable(FileInfo, FileInfo): int  $callback
 	 */
 	public function sortBy(callable $callback): static
@@ -194,7 +198,7 @@ class Finder implements \IteratorAggregate
 
 	/**
 	 * Sorts files in each directory naturally by name.
-	 * 自然地按名称对每个目录中的文件进行排序。
+	 * 自然地按名称对每个目录中的文件进行排序
 	 */
 	public function sortByName(): static
 	{
@@ -223,6 +227,7 @@ class Finder implements \IteratorAggregate
 
 	/**
 	 * Skips entries that matches the given masks relative to the ones defined with the in() or from() methods.
+	 * 跳过相对于用in（）或from（）方法定义的掩码匹配的条目
 	 */
 	public function exclude(string|array $masks): static
 	{
@@ -261,6 +266,7 @@ class Finder implements \IteratorAggregate
 
 	/**
 	 * It descends only to directories that match the specified filter.
+	 * 它只下降到与指定筛选器匹配的目录
 	 * @param  callable(FileInfo): bool  $callback
 	 */
 	public function descentFilter(callable $callback): static
@@ -325,6 +331,7 @@ class Finder implements \IteratorAggregate
 
 	/**
 	 * Returns an array with all found files and directories.
+	 * 返回一个包含所有找到的文件和目录的数组
 	 * @return list<FileInfo>
 	 */
 	public function collect(): array
@@ -484,6 +491,7 @@ class Finder implements \IteratorAggregate
 
 	/**
 	 * Since glob() does not know ** wildcard, we divide the path into a part for glob and a part for manual traversal.
+	 * 由于glob（）不知道**通配符，我们将路径分为glob的一部分和手动遍历的一部分。
 	 */
 	private static function splitRecursivePart(string $path): array
 	{

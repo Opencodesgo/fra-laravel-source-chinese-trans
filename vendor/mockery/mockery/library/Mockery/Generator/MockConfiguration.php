@@ -54,9 +54,10 @@ class MockConfiguration
 
     /**
      * Methods that should specifically not be mocked
-	 * 不应该被模拟的方法
+	 * 不应该被模拟的方法。
      *
      * This is currently populated with stuff we don't know how to deal with, should really be somewhere else
+		 这是目前填充的,我们不知道如何处理的东西,应该在其他地方。
      */
     protected $blackListedMethods = [];
 
@@ -96,6 +97,7 @@ class MockConfiguration
 
     /**
      * A class that we'd like to mock
+	 * 我们想要模拟的类
      * @var TargetClassInterface|null
      */
     protected $targetClass;
@@ -268,6 +270,7 @@ class MockConfiguration
 
         /**
          * Whitelist trumps everything else
+		 * 白表胜过一切
          */
         $whiteListedMethods = $this->getWhiteListedMethods();
         if ($whiteListedMethods !== []) {
@@ -299,6 +302,8 @@ class MockConfiguration
          * they implement Serializable, unserialize will have to be called. As
          * such, we can't mock it and will need a pass to add a dummy
          * implementation
+		 * 内部对象不能被实例化为newInstanceArgs,如果它们实现了序列化,则不序列化将必须被调用。
+		 * 因此,我们不能嘲笑它,而且需要一个通过来添加虚拟实现。
          */
         $targetClass = $this->getTargetClass();
 
@@ -457,6 +462,7 @@ class MockConfiguration
 
             /**
              * We never straight up implement Traversable
+			 * 我们从来没有直接实现可穿越
              */
             $isTraversable = preg_match('/^\\\\?Traversable$/i', $targetInterface);
             if ($isTraversable === 0 || $isTraversable === false) {

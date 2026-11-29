@@ -31,7 +31,7 @@ use ReturnTypeWillChange;
 
 /**
  * Trait Creator.
- * 特征的创造者
+ * 特征的创造者。
  *
  * Static creators.
  *
@@ -75,6 +75,7 @@ trait Creator
 
         // If the class has a test now set and we are trying to create a now()
         // instance then override as required
+		// 如果类现在有测试，并且我们正尝试创建一个 now() 实例，则根据需要进行重写。
         $isNow = empty($time) || $time === 'now';
 
         if (method_exists(static::class, 'hasTestNow') &&
@@ -174,7 +175,7 @@ trait Creator
 
     /**
      * Create a carbon instance from a string.
-	 * 从字符串创建一个carbon实例
+	 * 从字符串创建一个carbon实例。
      *
      * This is an alias for the constructor that allows better fluent syntax
      * as it allows you to do Carbon::parse('Monday next week')->fn() rather
@@ -673,6 +674,7 @@ trait Creator
         }
 
         // First attempt to create an instance, so that error messages are based on the unmodified format.
+		// 第一次尝试创建实例，以便错误消息基于未修改的格式。
         $date = self::createFromFormatAndTimezone($format, $time, $tz);
         $lastErrors = parent::getLastErrors();
         /** @var \Carbon\CarbonImmutable|\Carbon\Carbon|null $mock */
@@ -681,6 +683,7 @@ trait Creator
         if ($mock && $date instanceof DateTimeInterface) {
             // Set timezone from mock if custom timezone was neither given directly nor as a part of format.
             // First let's skip the part that will be ignored by the parser.
+			// 如果未直接指定自定义时区，也未将其作为格式的一部分提供，则从模拟时区设置时区。首先，我们先跳过解析器将忽略的部分。
             $nonEscaped = '(?<!\\\\)(\\\\{2})*';
 
             $nonIgnored = preg_replace("/^.*{$nonEscaped}!/s", '', $format);
@@ -692,6 +695,7 @@ trait Creator
             $mock = $mock->copy();
 
             // Prepend mock datetime only if the format does not contain non escaped unix epoch reset flag.
+			// 只有当格式不包含非转义的unix epoch重置标志时，才添加mock datetime。
             if (!preg_match("/{$nonEscaped}[!|]/", $format)) {
                 if (preg_match('/[HhGgisvuB]/', $format)) {
                     $mock = $mock->setTime(0, 0);
@@ -702,6 +706,7 @@ trait Creator
             }
 
             // Regenerate date from the modified format to base result on the mocked instance instead of now.
+			// 根据模拟实例从修改后的格式重新生成日期到基本结果，而不是现在。
             $date = self::createFromFormatAndTimezone($format, $time, $tz);
         }
 
@@ -749,6 +754,7 @@ trait Creator
 
     /**
      * Create a Carbon instance from a specific ISO format (same replacements as ->isoFormat()).
+	 * 从特定的ISO格式创建一个Carbon实例（与->isoFormat（）替换相同）
      *
      * @param string                                             $format     Datetime format
      * @param string                                             $time
@@ -946,6 +952,7 @@ trait Creator
      *
      * Always return a new instance. Parse only strings and only these likely to be dates (skip intervals
      * and recurrences). Throw an exception for invalid format, but otherwise return null.
+	 * 始终返回一个新的实例。仅解析字符串，且仅解析可能为日期的字符串（跳过区间和重复项）。对于格式无效的情况抛出异常，否则返回 null。
      *
      * @param mixed $var
      *

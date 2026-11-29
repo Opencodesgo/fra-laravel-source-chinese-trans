@@ -644,6 +644,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
      * This is an alias for the constructor that allows better fluent
      * syntax as it allows you to do CarbonInterval::create(1)->fn() rather than
      * (new CarbonInterval(1))->fn().
+	 * 根据特定的值创建一个新的CarbonInterval实例。
      *
      * @param int $years
      * @param int $months
@@ -825,6 +826,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
 
     /**
      * Creates a CarbonInterval from string.
+	 * 从字符串创建一个CarbonInterval。
      *
      * Format:
      *
@@ -873,6 +875,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
             $fraction = (float) $value - $intValue;
 
             // Fix calculation precision
+			// 固定计算精度
             switch (round($fraction, 6)) {
                 case 1:
                     $fraction = 0;
@@ -1083,6 +1086,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
      * Create a CarbonInterval instance from a DateInterval one.  Can not instance
      * DateInterval objects created from DateTime::diff() as you can't externally
      * set the $days field.
+	 * 从 DateInterval 实例创建 CarbonInterval 实例。无法实例化通过 DateTime::diff() 创建的 DateInterval 对象，因为无法外部设置 $days 字段。
      *
      * @param DateInterval $interval
      * @param bool         $skipCopy set to true to return the passed object
@@ -1725,6 +1729,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
     /**
      * Returns interval values as an array where key are the unit names and values the counts
      * from the biggest non-zero one the the smallest non-zero one.
+	 * 返回一个数组，其中键为单位名称，值为从最大非零值到最小非零值的计数。
      *
      * @return int[]
      */
@@ -1761,7 +1766,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
 
     /**
      * Get the current interval in a human readable format in the current locale.
-	 * 在当前语言环境中以人类可读的格式获取当前间隔。
+	 * 在当前语言环境中以人类可读的格式获取当前间隔
      *
      * @example
      * ```
@@ -1830,6 +1835,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
 
                 if ($this->needsDeclension($declensionMode, $index, $parts)) {
                     // Some languages have special pluralization for past and future tense.
+					// 有些语言对过去时和将来时有特殊的复数形式
                     $key = $unit.'_'.$transId;
                     $result = $this->translate($key, $interpolations, $count, $translator, $altNumbers);
 
@@ -1936,11 +1942,13 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
             }
 
             // break the loop after we get the required number of parts in array
+			// 在得到数组中所需的部分数后，中断循环。
             if (\count($interval) >= $parts) {
                 break;
             }
 
             // break the loop after we have reached the minimum unit
+			// 在我们达到最小单位后打破循环
             if (\in_array($minimumUnit, [$diffIntervalData['unit'], $diffIntervalData['unitShort']], true)) {
                 $fallbackUnit = [$diffIntervalData['unit'], $diffIntervalData['unitShort']];
 
@@ -2247,6 +2255,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
      * Multiply current instance given number of times. times() is naive, it multiplies each unit
      * (so day can be greater than 31, hour can be greater than 23, etc.) and the result is rounded
      * separately for each unit.
+	 * 将当前实例乘以指定的次数。times() 方法较为简单，它会分别对每个单位进行相乘（例如天数可以大于31，小时数可以大于23等），然后对每个单位的结果单独四舍五入。
      *
      * Use times() when you want a fast and approximated calculation that does not cascade units.
      *
@@ -2280,6 +2289,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
      * Divide current instance by a given divider. shares() is naive, it divides each unit separately
      * and the result is rounded for each unit. So 5 hours and 20 minutes shared by 3 becomes 2 hours
      * and 7 minutes.
+	 * 将当前实例除以指定的除数。shares() 方法较为简单，它会分别对每个单位进行除法运算，并对每个单位的结果进行四舍五入。因此，5小时20分钟被3人分享后，结果为2小时7分钟。
      *
      * Use shares() when you want a fast and approximated calculation that does not cascade units.
      *
@@ -2421,6 +2431,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
 
     /**
      * Comparing 2 date intervals.
+	 * 比较两个日期间隔
      *
      * @param DateInterval $first
      * @param DateInterval $second
@@ -2658,6 +2669,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
         }
 
         // Cast as int numbers with no decimal part
+		// 转换为不带小数部分的整型数字
         return fmod($result, 1) === 0.0 ? (int) $result : $result;
     }
 

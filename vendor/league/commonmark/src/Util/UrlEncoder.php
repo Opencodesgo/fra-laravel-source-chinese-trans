@@ -36,6 +36,7 @@ final class UrlEncoder
     public static function unescapeAndEncode(string $uri): string
     {
         // Optimization: if the URL only includes characters we know will be kept as-is, then just return the URL as-is.
+		// 优化:如果URL只包含我们知道的字符,那么就返回URL - is。
         if (\preg_match('/^[A-Za-z0-9~!@#$&*()\-_=+;:,.\/?]+$/', $uri)) {
             return $uri;
         }

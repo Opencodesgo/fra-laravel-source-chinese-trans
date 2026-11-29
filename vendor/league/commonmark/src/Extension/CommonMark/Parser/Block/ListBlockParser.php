@@ -54,6 +54,7 @@ final class ListBlockParser extends AbstractBlockContinueParser
     {
         // List blocks themselves don't have any markers, only list items. So try to stay in the list.
         // If there is a block start other than list item, canContain makes sure that this list is closed.
+		// 列表块本身没有标记，只有列表项。因此尽量保持在列表内。如果存在非列表项的块开始，canContain 会确保该列表被正确关闭。
         return BlockContinue::at($cursor);
     }
 
@@ -62,6 +63,7 @@ final class ListBlockParser extends AbstractBlockContinueParser
         $item = $this->block->firstChild();
         while ($item instanceof AbstractBlock) {
             // check for non-final list item ending with blank line:
+			// 查看非最终列表项,以空白行结束:
             if ($item->next() !== null && self::endsWithBlankLine($item)) {
                 $this->block->setTight(false);
                 break;

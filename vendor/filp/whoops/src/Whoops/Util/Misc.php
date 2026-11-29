@@ -39,6 +39,8 @@ class Misc
 
     /**
      * Check, if possible, that this execution was triggered by a command line.
+	 * 如果可能的话,检查这个执行是由命令行触发的
+	 * 
      * @return bool
      */
     public static function isCommandLine()

@@ -14,11 +14,12 @@ use Psr\Http\Message\RequestInterface;
 
 /**
  * Returns an asynchronous response using curl_multi_* functions.
- * 使用curl_multi_*函数返回异步响应
+ * 使用curl_multi_*函数返回异步响应。
  *
  * When using the CurlMultiHandler, custom curl options can be specified as an
  * associative array of curl option constants mapping to values in the
  * **curl** key of the provided request options.
+ * 在使用CurlMultiHandler时,可以将自定义旋度选项指定为一个curl选项常量的关联数组,用于在提供的请求选项的*curl*键中映射到值。
  *
  * @final
  */
@@ -63,6 +64,7 @@ class CurlMultiHandler
 
     /**
      * This handler accepts the following options:
+	 * 这个处理程序接受以下选项:
      *
      * - handle_factory: An optional factory  used to create curl handles
      * - select_timeout: Optional timeout (in seconds) to block before timing
@@ -87,6 +89,7 @@ class CurlMultiHandler
 
         // unsetting the property forces the first access to go through
         // __get().
+		// 重置该属性会强制首次访问通过 __get() 进行
         unset($this->_mh);
     }
 
@@ -114,6 +117,7 @@ class CurlMultiHandler
 
         foreach ($this->options as $option => $value) {
             // A warning is raised in case of a wrong option.
+			// 如果有错误的选择,就会提出警告。
             curl_multi_setopt($this->_mh, $option, $value);
         }
 
@@ -147,10 +151,12 @@ class CurlMultiHandler
 
     /**
      * Ticks the curl event loop.
+	 * 运转事件循环
      */
     public function tick(): void
     {
         // Add any delayed handles if needed.
+		// 如果需要，添加任何延迟句柄。
         if ($this->delays) {
             $currentTime = Utils::currentTime();
             foreach ($this->delays as $id => $delay) {
@@ -165,9 +171,11 @@ class CurlMultiHandler
         }
 
         // Run curl_multi_exec in the queue to enable other async tasks to run
+		// 在队列中运行curl_multi_exec，使其他异步任务能够运行。
         P\Utils::queue()->add(Closure::fromCallable([$this, 'tickInQueue']));
 
         // Step through the task queue which may add additional requests.
+		// 通过任务队列,可以添加额外的请求。
         P\Utils::queue()->run();
 
         if ($this->active && \curl_multi_select($this->_mh, $this->selectTimeout) === -1) {
@@ -205,6 +213,7 @@ class CurlMultiHandler
 
         while ($this->handles || !$queue->isEmpty()) {
             // If there are no transfers, then sleep for the next delay
+			// 如果没有转移,那就睡下一个延迟。
             if (!$this->active && $this->delays) {
                 \usleep($this->timeToNext());
             }
@@ -239,6 +248,7 @@ class CurlMultiHandler
         }
 
         // Cannot cancel if it has been processed.
+		// 不能取消,如果已经处理。
         if (!isset($this->handles[$id])) {
             return false;
         }
@@ -256,6 +266,7 @@ class CurlMultiHandler
         while ($done = \curl_multi_info_read($this->_mh)) {
             if ($done['msg'] !== \CURLMSG_DONE) {
                 // if it's not done, then it would be premature to remove the handle. ref https://github.com/guzzle/guzzle/pull/2892#issuecomment-945150216
+				// 如果没有完成,那么删除手柄还为时过早。
                 continue;
             }
             $id = (int) $done['handle'];
@@ -263,6 +274,7 @@ class CurlMultiHandler
 
             if (!isset($this->handles[$id])) {
                 // Probably was cancelled.
+				// 可能被取消了
                 continue;
             }
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Carbon，PHPStan
+ * Carbon，PHPStan，Macro周末类型
  */
 
 declare(strict_types=1);

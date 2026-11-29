@@ -55,6 +55,7 @@ final class Callback
 	/**
 	 * Checks that $callable is valid PHP callback. Otherwise throws exception. If the $syntax is set to true, only verifies
 	 * that $callable has a valid structure to be used as a callback, but does not verify if the class or method actually exists.
+	 * 检查 $callable 是否为有效的 PHP 回调函数。否则会抛出异常。如果 $syntax 被设置为 true，仅验证 $callable 是否具有作为回调使用的有效结构，但不会验证该类或方法是否实际存在。
 	 * @return callable
 	 * @throws Nette\InvalidArgumentException
 	 */
@@ -90,6 +91,7 @@ final class Callback
 
 	/**
 	 * Returns reflection for method or function used in PHP callback.
+	 * 返回PHP回调中使用的方法或函数的反射
 	 * @param  callable  $callable  type check is escalated to ReflectionException
 	 * @throws \ReflectionException  if callback is not valid
 	 */

@@ -11,6 +11,7 @@ namespace Hamcrest;
 
 /**
  * Null implementation of {@link Hamcrest\Description}.
+ * { @link Hamcrest \ Description }的Null实现。
  */
 class NullDescription implements Description
 {

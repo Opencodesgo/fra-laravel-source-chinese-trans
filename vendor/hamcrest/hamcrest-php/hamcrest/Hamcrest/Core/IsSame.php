@@ -46,6 +46,7 @@ class IsSame extends BaseMatcher
      * @param mixed $object
      *   The predicate evaluates to true only when the argument is
      *   this object.
+	 * 只有当参数是这个对象时,谓词才会正确计算。
      *
      * @return \Hamcrest\Core\IsSame
      * @factory

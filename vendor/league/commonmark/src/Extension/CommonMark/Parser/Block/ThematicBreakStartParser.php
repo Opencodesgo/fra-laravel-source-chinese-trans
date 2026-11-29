@@ -36,6 +36,7 @@ final class ThematicBreakStartParser implements BlockStartParserInterface
         }
 
         // Advance to the end of the string, consuming the entire line (of the thematic break)
+		// 提前到字符串的末尾,消耗整个主线(主题中断)。
         $cursor->advanceToEnd();
 
         return BlockStart::of(new ThematicBreakParser())->at($cursor);

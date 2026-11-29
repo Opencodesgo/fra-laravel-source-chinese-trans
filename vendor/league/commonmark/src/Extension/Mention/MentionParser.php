@@ -58,9 +58,11 @@ final class MentionParser implements InlineParserInterface
         $cursor = $inlineContext->getCursor();
 
         // The prefix must not have any other characters immediately prior
+		// 前缀必须在前面没有任何其他字符
         $previousChar = $cursor->peek(-1);
         if ($previousChar !== null && \preg_match('/\w/', $previousChar)) {
             // peek() doesn't modify the cursor, so no need to restore state first
+			// Peek（）不修改游标，因此不需要先恢复状态。
             return false;
         }
 

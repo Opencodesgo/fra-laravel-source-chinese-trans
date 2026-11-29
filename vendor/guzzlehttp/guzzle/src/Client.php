@@ -41,6 +41,7 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
      *     ]);
      *
      * Client configuration settings include the following options:
+	 * 客户端配置设置包括以下选项:
      *
      * - handler: (callable) Function that transfers HTTP requests over the
      *   wire. The function is called with a Psr7\Http\Message\RequestInterface
@@ -67,6 +68,7 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
         }
 
         // Convert the base_uri to a UriInterface
+		// 将base_uri转换为UriInterface
         if (isset($config['base_uri'])) {
             $config['base_uri'] = Psr7\Utils::uriFor($config['base_uri']);
         }
@@ -98,7 +100,7 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
 
     /**
      * Asynchronously send an HTTP request.
-	 * 异步发送HTTP请求。
+	 * 异步发送HTTP请求
      *
      * @param array $options Request options to apply to the given
      *                       request and to the transfer. See \GuzzleHttp\RequestOptions.
@@ -116,7 +118,7 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
 
     /**
      * Send an HTTP request.
-	 * 发送HTTP请求。
+	 * 发送HTTP请求
      *
      * @param array $options Request options to apply to the given
      *                       request and to the transfer. See \GuzzleHttp\RequestOptions.
@@ -153,6 +155,7 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
      * relative path to append to the base path of the client. The URL can
      * contain the query string as well. Use an array to provide a URL
      * template and additional variables to use in the URL template expansion.
+	 * 使用绝对路径来覆盖客户机的基本路径,或在客户机的基本路径中附加一条相对路径。
      *
      * @param string              $method  HTTP method
      * @param string|UriInterface $uri     URI object or string.
@@ -162,16 +165,19 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
     {
         $options = $this->prepareDefaults($options);
         // Remove request modifying parameter because it can be done up-front.
+		// 删除请求修改参数，因为它可以预先完成。
         $headers = $options['headers'] ?? [];
         $body = $options['body'] ?? null;
         $version = $options['version'] ?? '1.1';
         // Merge the URI into the base URI.
+		// 将URI合并到基本URI中
         $uri = $this->buildUri(Psr7\Utils::uriFor($uri), $options);
         if (\is_array($body)) {
             throw $this->invalidBody();
         }
         $request = new Psr7\Request($method, $uri, $headers, $body, $version);
         // Remove the option so that they are not doubly-applied.
+		// 删除该选项，这样它们就不会被重复应用。
         unset($options['headers'], $options['body'], $options['version']);
 
         return $this->transfer($request, $options);
@@ -184,6 +190,7 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
      * Use an absolute path to override the base path of the client, or a
      * relative path to append to the base path of the client. The URL can
      * contain the query string as well.
+	 * 使用绝对路径来覆盖客户端的基准路径，或使用相对路径将内容附加到客户端的基准路径后。URL 可以包含查询字符串。
      *
      * @param string              $method  HTTP method.
      * @param string|UriInterface $uri     URI object or string.
@@ -200,10 +207,12 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
 
     /**
      * Get a client configuration option.
+	 * 获取客户端配置选项。
      *
      * These options include default request options of the client, a "handler"
      * (if utilized by the concrete client), and a "base_uri" if utilized by
      * the concrete client.
+	 * 这些选项包括客户机的默认请求选项、一个“处理程序”(如果由具体客户机使用),以及由具体客户端使用的“base_uri”。
      *
      * @param string|null $option The config option to retrieve.
      *
@@ -248,10 +257,12 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
         ];
 
         // Use the standard Linux HTTP_PROXY and HTTPS_PROXY if set.
+		// 使用标准的Linux HTTP_PROXY和HTTPS_PROXY。
 
         // We can only trust the HTTP_PROXY environment variable in a CLI
         // process due to the fact that PHP has no reliable mechanism to
         // get environment variables that start with "HTTP_".
+		// 我们只能信任CLI过程中的HTTP_PROXY环境变量,因为PHP没有可靠的机制来获取从“HTTP_”开始的环境变量。
         if (\PHP_SAPI === 'cli' && ($proxy = Utils::getenv('HTTP_PROXY'))) {
             $defaults['proxy']['http'] = $proxy;
         }
@@ -272,10 +283,12 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
         }
 
         // Add the default user-agent header.
+		// 添加默认的用户代理头
         if (!isset($this->config['headers'])) {
             $this->config['headers'] = ['User-Agent' => Utils::defaultUserAgent()];
         } else {
             // Add the User-Agent header if one was not already set.
+			// 如果还没有设置,添加用户代理头。
             foreach (\array_keys($this->config['headers']) as $name) {
                 if (\strtolower($name) === 'user-agent') {
                     return;
@@ -297,14 +310,17 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
 
         if (!empty($defaults['headers'])) {
             // Default headers are only added if they are not present.
+			// 默认的标题只有在不存在的情况下才会添加
             $defaults['_conditional'] = $defaults['headers'];
             unset($defaults['headers']);
         }
 
         // Special handling for headers is required as they are added as
         // conditional headers and as headers passed to a request ctor.
+		// 作为附带条件头和传递给请求ctor的头,需要对标题进行特殊处理。
         if (\array_key_exists('headers', $options)) {
             // Allows default headers to be unset.
+			// 允许默认的标题未设置
             if ($options['headers'] === null) {
                 $defaults['_conditional'] = [];
                 unset($options['headers']);
@@ -314,9 +330,11 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
         }
 
         // Shallow merge defaults underneath options.
+		// 浅合并默认下的选项
         $result = $options + $defaults;
 
         // Remove null values.
+		// 删除null值
         foreach ($result as $k => $v) {
             if ($v === null) {
                 unset($result[$k]);
@@ -332,6 +350,7 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
      *
      * The URI of the request is not modified and the request options are used
      * as-is without merging in default options.
+	 * 请求的URI不被修改,请求选项被使用,没有在默认选项中合并。
      *
      * @param array $options See \GuzzleHttp\RequestOptions.
      */
@@ -377,6 +396,7 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
             $options['body'] = \http_build_query($options['form_params'], '', '&');
             unset($options['form_params']);
             // Ensure that we don't have the header in different case and set the new value.
+			// 确保我们没有不同情况下的头,并设置新的值。
             $options['_conditional'] = Psr7\Utils::caselessRemove(['Content-Type'], $options['_conditional']);
             $options['_conditional']['Content-Type'] = 'application/x-www-form-urlencoded';
         }
@@ -390,6 +410,7 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
             $options['body'] = Utils::jsonEncode($options['json']);
             unset($options['json']);
             // Ensure that we don't have the header in different case and set the new value.
+			// 确保我们没有不同情况下的头,并设置新的值。
             $options['_conditional'] = Psr7\Utils::caselessRemove(['Content-Type'], $options['_conditional']);
             $options['_conditional']['Content-Type'] = 'application/json';
         }
@@ -398,6 +419,7 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
             && $options['decode_content'] !== true
         ) {
             // Ensure that we don't have the header in different case and set the new value.
+			// 确保我们没有不同情况下的头,并设置新的值。
             $options['_conditional'] = Psr7\Utils::caselessRemove(['Accept-Encoding'], $options['_conditional']);
             $modify['set_headers']['Accept-Encoding'] = $options['decode_content'];
         }
@@ -445,6 +467,7 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
         }
 
         // Ensure that sink is not an invalid value.
+		// 确保这个接收器不是一个无效的值
         if (isset($options['sink'])) {
             // TODO: Add more sink validation?
             if (\is_bool($options['sink'])) {
@@ -460,14 +483,17 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
         if ($request->getBody() instanceof Psr7\MultipartStream) {
             // Use a multipart/form-data POST if a Content-Type is not set.
             // Ensure that we don't have the header in different case and set the new value.
+			// 如果不设置内容类型,则使用多部分/表单数据POST。确保我们没有不同情况下的头,并设置新的值。
             $options['_conditional'] = Psr7\Utils::caselessRemove(['Content-Type'], $options['_conditional']);
             $options['_conditional']['Content-Type'] = 'multipart/form-data; boundary='
                 .$request->getBody()->getBoundary();
         }
 
         // Merge in conditional headers if they are not present.
+		// 如果不存在,合并到条件头。
         if (isset($options['_conditional'])) {
             // Build up the changes so it's in a single clone of the message.
+			// 建立这些变化,所以它在信息的单一克隆中。
             $modify = [];
             foreach ($options['_conditional'] as $k => $v) {
                 if (!$request->hasHeader($k)) {
@@ -476,6 +502,7 @@ class Client implements ClientInterface, \Psr\Http\Client\ClientInterface
             }
             $request = Psr7\Utils::modifyRequest($request, $modify);
             // Don't pass this internal value along to middleware/handlers.
+			// 不要将此内部值传递给中间件/处理程序
             unset($options['_conditional']);
         }
 

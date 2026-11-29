@@ -1,11 +1,16 @@
 <?php declare(strict_types=1);
 
+/**
+ * PhpParser，节点，表达式，错误
+ */
+
 namespace PhpParser\Node\Expr;
 
 use PhpParser\Node\Expr;
 
 /**
  * Error node used during parsing with error recovery.
+ * 在解析和错误恢复期间使用的错误节点。
  *
  * An error node may be placed at a position where an expression is required, but an error occurred.
  * Error nodes will not be present if the parser is run in throwOnError mode (the default).
@@ -13,6 +18,7 @@ use PhpParser\Node\Expr;
 class Error extends Expr {
     /**
      * Constructs an error node.
+	 * 构造错误节点
      *
      * @param array<string, mixed> $attributes Additional attributes
      */

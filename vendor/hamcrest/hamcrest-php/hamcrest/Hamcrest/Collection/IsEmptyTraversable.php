@@ -63,6 +63,7 @@ class IsEmptyTraversable extends BaseMatcher
 
     /**
      * Returns true if traversable is not empty.
+	 * 如果traversable不为空则返回true
      *
      * @factory
      */

@@ -45,6 +45,7 @@ function getOpenCollectiveSponsors(): string
         // to provide an image having a width/height ratio between 1/1 and 2/1.
         // By default, we'll show the member picture from OpenCollective, and will resize it if bigger
         // int(OpenCollective.MemberId) => ImageURL
+		// 为确保赞助商之间的统一性和公平性，目前我们恳请赞助商提供宽高比在1:1至2:1之间的图片。
     ];
 
     $members = json_decode(file_get_contents('https://opencollective.com/carbon/members/all.json'), true);

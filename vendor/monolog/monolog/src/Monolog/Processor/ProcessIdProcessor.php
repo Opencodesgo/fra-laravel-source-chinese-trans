@@ -17,7 +17,7 @@ namespace Monolog\Processor;
 
 /**
  * Adds value of getmypid into records
- * 在记录中添加getmypid的值
+ * 在记录中添加getmypid的值。
  *
  * @author Andreas Hörnicke
  */

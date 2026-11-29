@@ -20,9 +20,10 @@ use Monolog\Utils;
 
 /**
  * Stores to any stream resource
- * 存储到任何流资源
+ * 存储到任何流资源。
  *
  * Can be used to store into php://stderr, remote and local files, etc.
+ * 可以用来存储到php://stderr，远程和本地文件等。
  *
  * @author Jordi Boggiano <j.boggiano@seld.be>
  *
@@ -68,13 +69,16 @@ class StreamHandler extends AbstractProcessingHandler
         if (($phpMemoryLimit = Utils::expandIniShorthandBytes(ini_get('memory_limit'))) !== false) {
             if ($phpMemoryLimit > 0) {
                 // use max 10% of allowed memory for the chunk size, and at least 100KB
+				// 块大小最多使用允许的10%的内存，并且至少使用100KB。
                 $this->streamChunkSize = min(static::MAX_CHUNK_SIZE, max((int) ($phpMemoryLimit / 10), 100 * 1024));
             } else {
                 // memory is unlimited, set to the default 10MB
+				// 内存是无限的，设置为默认的10MB。
                 $this->streamChunkSize = static::DEFAULT_CHUNK_SIZE;
             }
         } else {
             // no memory limit information, set to the default 10MB
+			// 没有内存限制信息，设置为默认的10MB。
             $this->streamChunkSize = static::DEFAULT_CHUNK_SIZE;
         }
 
@@ -174,6 +178,7 @@ class StreamHandler extends AbstractProcessingHandler
 
         if ($this->useLocking) {
             // ignoring errors here, there's not much we can do about them
+			// 忽略这里的错误，我们对此无能为力。
             flock($stream, LOCK_EX);
         }
 
@@ -189,6 +194,7 @@ class StreamHandler extends AbstractProcessingHandler
         if ($this->errorMessage !== null) {
             $error = $this->errorMessage;
             // close the resource if possible to reopen it, and retry the failed write
+			// 如果可能的话，丢失资源并重新打开它，然后重试失败的写入操作。
             if (!$this->retrying && $this->url !== null && $this->url !== 'php://memory') {
                 $this->retrying = true;
                 $this->close();

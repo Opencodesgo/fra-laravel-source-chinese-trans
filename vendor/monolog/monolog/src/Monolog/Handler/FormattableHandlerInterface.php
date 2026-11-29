@@ -19,7 +19,7 @@ use Monolog\Formatter\FormatterInterface;
 
 /**
  * Interface to describe loggers that have a formatter
- * 接口，用于描述具有格式化程序的日志记录器
+ * 接口，用于描述具有格式化程序的日志记录器。
  *
  * @author Jordi Boggiano <j.boggiano@seld.be>
  */

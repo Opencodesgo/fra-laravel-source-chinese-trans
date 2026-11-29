@@ -19,6 +19,7 @@ use Monolog\Formatter\FormatterInterface;
 
 /**
  * Sampling handler
+ * 采样处理程序。
  *
  * A sampled event stream can be useful for logging high frequency events in
  * a production environment where you only need an idea of what is happening
@@ -87,9 +88,10 @@ class SamplingHandler extends AbstractHandler implements ProcessableHandlerInter
 
     /**
      * Return the nested handler
-	 * 返回嵌套处理程序
+	 * 返回嵌套处理程序。
      *
      * If the handler was provided as a factory callable, this will trigger the handler's instantiation.
+	 * 如果处理程序是作为工厂可调用对象提供的，这将触发处理程序的实例化。
      *
      * @phpstan-param Record|array{level: Level}|null $record
      *

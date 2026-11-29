@@ -15,6 +15,7 @@ use Psr\Http\Message\ResponseInterface;
  * 使用变量替换格式化请求、响应及其他事务数据的日志消息。
  *
  * The following variable substitutions are supported:
+ * 支持以下变量替换:
  *
  * - {request}:        Full HTTP request message
  * - {response}:       Full HTTP response message
@@ -43,7 +44,7 @@ class MessageFormatter implements MessageFormatterInterface
 {
     /**
      * Apache Common Log Format.
-	 * Apache通用日志格式。
+	 * Apache通用日志格式
      *
      * @see https://httpd.apache.org/docs/2.4/logs.html#common
      *
@@ -173,6 +174,7 @@ class MessageFormatter implements MessageFormatterInterface
                         break;
                     default:
                         // handle prefixed dynamic headers
+						// 处理预固定动态头
                         if (\strpos($matches[1], 'req_header_') === 0) {
                             $result = $request->getHeaderLine(\substr($matches[1], 11));
                         } elseif (\strpos($matches[1], 'res_header_') === 0) {

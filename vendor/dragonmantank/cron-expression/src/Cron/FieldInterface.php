@@ -11,6 +11,7 @@ use DateTimeInterface;
 
 /**
  * CRON field interface.
+ * 字段接口。
  */
 interface FieldInterface
 {

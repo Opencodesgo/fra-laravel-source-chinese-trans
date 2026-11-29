@@ -65,6 +65,7 @@ class RedirectMiddleware
             throw new \InvalidArgumentException('allow_redirects must be true, false, or array');
         } else {
             // Merge the default settings with the provided settings
+			// 将默认设置与提供的设置合并
             $options['allow_redirects'] += self::$defaultSettings;
         }
 
@@ -135,6 +136,7 @@ class RedirectMiddleware
                 // Note that we are pushing to the front of the list as this
                 // would be an earlier response than what is currently present
                 // in the history header.
+				// 请注意，我们正在将此内容推至列表最前面，因为这将比当前历史记录头中的内容更早响应。
                 $historyHeader = $response->getHeader(self::HISTORY_HEADER);
                 $statusHeader = $response->getHeader(self::STATUS_HISTORY_HEADER);
                 \array_unshift($historyHeader, $uri);
@@ -167,12 +169,14 @@ class RedirectMiddleware
     public function modifyRequest(RequestInterface $request, array $options, ResponseInterface $response): RequestInterface
     {
         // Request modifications to apply.
+		// 请求修改以适用
         $modify = [];
         $protocols = $options['allow_redirects']['protocols'];
 
         // Use a GET request if this is an entity enclosing request and we are
         // not forcing RFC compliance, but rather emulating what all browsers
         // would do.
+		// 如果这是一个包含实体的请求，且我们没有强制遵循 RFC 规范，而是模拟所有浏览器的行为，则使用 GET 请求。
         $statusCode = $response->getStatusCode();
         if ($statusCode == 303
             || ($statusCode <= 302 && !$options['allow_redirects']['strict'])
@@ -195,6 +199,7 @@ class RedirectMiddleware
 
         // Add the Referer header if it is told to do so and only
         // add the header if we are not redirecting from https to http.
+		// 如果被告知要这样做,请添加引用头,如果我们不是从https转向http,则只添加header。
         if ($options['allow_redirects']['referer']
             && $modify['uri']->getScheme() === $request->getUri()->getScheme()
         ) {
@@ -205,6 +210,7 @@ class RedirectMiddleware
         }
 
         // Remove Authorization and Cookie headers if URI is cross-origin.
+		// 如果URI是跨源的，删除授权和Cookie头。
         if (Psr7\UriComparator::isCrossOrigin($request->getUri(), $modify['uri'])) {
             $modify['remove_headers'][] = 'Authorization';
             $modify['remove_headers'][] = 'Cookie';
@@ -228,6 +234,7 @@ class RedirectMiddleware
         );
 
         // Ensure that the redirect URI is allowed based on the protocols.
+		// 确保基于协议的重定向URI被允许
         if (!\in_array($location->getScheme(), $protocols)) {
             throw new BadResponseException(\sprintf('Redirect URI, %s, does not use one of the allowed redirect protocols: %s', $location, \implode(', ', $protocols)), $request, $response);
         }

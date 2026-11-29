@@ -25,6 +25,7 @@ use Monolog\Formatter\FormatterInterface;
  *
  * This is useful for a MailHandler to send only one mail per request instead of
  * sending one per log message.
+ * 这有助于邮件处理程序在每次请求时只发送一封邮件，而不是每条日志消息都发送一封。
  *
  * @author Christophe Coevoet <stof@notk.org>
  *
@@ -71,6 +72,7 @@ class BufferHandler extends AbstractHandler implements ProcessableHandlerInterfa
 
         if (!$this->initialized) {
             // __destructor() doesn't get called on Fatal errors
+			// __destructor（）不会在致命错误时被调用
             register_shutdown_function([$this, 'close']);
             $this->initialized = true;
         }
@@ -110,6 +112,7 @@ class BufferHandler extends AbstractHandler implements ProcessableHandlerInterfa
         // suppress the parent behavior since we already have register_shutdown_function()
         // to call close(), and the reference contained there will prevent this from being
         // GC'd until the end of the request
+		// 由于我们已经拥有 register_shutdown_function() 来调用 close()，因此会抑制父级行为，而其中的引用将防止其在请求结束前被垃圾回收。
     }
 
     /**

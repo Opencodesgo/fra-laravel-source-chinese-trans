@@ -18,6 +18,7 @@ class Isbn
 
     /**
      * ISBN-10 check digit
+	 * ISBN-10校验号
      *
      * @see http://en.wikipedia.org/wiki/International_Standard_Book_Number#ISBN-10_check_digits
      *
@@ -29,6 +30,7 @@ class Isbn
     {
         // We're calculating check digit for ISBN-10
         // so, the length of the input should be 9
+		// 我们正在计算 ISBN-10 的校验位，因此输入的长度应为 9。
         $length = 9;
 
         if (strlen($input) !== $length) {

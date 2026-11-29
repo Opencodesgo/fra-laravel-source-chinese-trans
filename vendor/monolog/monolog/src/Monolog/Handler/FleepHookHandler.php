@@ -21,7 +21,7 @@ use Monolog\Logger;
 
 /**
  * Sends logs to Fleep.io using Webhook integrations
- * 向Fleep发送日志。使用Webhook集成
+ * 向Fleep发送日志。使用Webhook集成。
  *
  * You'll need a Fleep.io account to use this handler.
  *
@@ -82,9 +82,10 @@ class FleepHookHandler extends SocketHandler
 
     /**
      * Returns the default formatter to use with this handler
-	 * 返回与此处理程序一起使用的默认格式化程序
+	 * 返回与此处理程序一起使用的默认格式化程序。
      *
      * Overloaded to remove empty context and extra arrays from the end of the log message.
+	 * 重载以从日志消息的末尾删除空上下文和额外数组。
      *
      * @return LineFormatter
      */

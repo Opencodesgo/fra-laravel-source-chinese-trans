@@ -18,7 +18,7 @@ namespace Dflydev\DotAccessData\Exception;
 
 /**
  * Thrown when trying to access an invalid path in the data array
- * 试图访问数据数组中的无效路径时抛出
+ * 试图访问数据数组中的无效路径时抛出。
  */
 class InvalidPathException extends DataException
 {

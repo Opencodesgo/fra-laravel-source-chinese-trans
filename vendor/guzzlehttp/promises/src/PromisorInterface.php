@@ -9,12 +9,13 @@ namespace GuzzleHttp\Promise;
 
 /**
  * Interface used with classes that return a promise.
- * 与返回承诺的类一起使用的接口
+ * 与返回承诺的类一起使用的接口。
  */
 interface PromisorInterface
 {
     /**
      * Returns a promise.
+	 * 返回一个承诺
      */
     public function promise(): PromiseInterface;
 }

@@ -74,6 +74,7 @@ class HasXPath extends DiagnosingMatcher
     /**
      * Creates and returns a <code>DOMDocument</code> from the given
      * XML or HTML string.
+	 * 从给定的XML或HTML字符串创建并返回一个< code > DOMDocument < / code >
      *
      * @param string $text
      * @return \DOMDocument built from <code>$text</code>
@@ -151,6 +152,7 @@ class HasXPath extends DiagnosingMatcher
     /**
      * Matches if the result of the XPath expression matches the configured
      * matcher or evaluates to <code>true</code> if there is none.
+	 * 如果XPath表达式的结果与配置的matcher匹配,或者评估为< code > true < / code >,如果没有。
      *
      * @param mixed $result result of the XPath expression
      * @param Description $mismatchDescription

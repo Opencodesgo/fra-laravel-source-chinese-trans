@@ -1,6 +1,6 @@
 <?php
 /**
- * League，CommonMark，扩展，表格，表格
+ * League，CommonMark，扩展，表格，Table
  */
 
 declare(strict_types=1);

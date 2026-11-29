@@ -1088,6 +1088,7 @@ class Standard extends PrettyPrinterAbstract {
     protected function escapeString(string $string, ?string $quote): string {
         if (null === $quote) {
             // For doc strings, don't escape newlines
+			// 对于文档字符串，不要转义换行符。
             $escaped = addcslashes($string, "\t\f\v$\\");
             // But do escape isolated \r. Combined with the terminating newline, it might get
             // interpreted as \r\n and dropped from the string contents.

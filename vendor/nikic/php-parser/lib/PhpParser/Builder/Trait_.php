@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 
 /**
- * PhpParser，构建者，Trait
+ * PhpParser，构建者，Trait_
  */
 
 namespace PhpParser\Builder;

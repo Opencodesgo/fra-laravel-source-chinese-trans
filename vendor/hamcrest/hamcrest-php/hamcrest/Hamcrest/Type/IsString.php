@@ -28,6 +28,7 @@ class IsString extends IsTypeOf
 
     /**
      * Is the value a string?
+	 * 值是字符串吗？
      *
      * @factory
      */

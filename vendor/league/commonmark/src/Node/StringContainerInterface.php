@@ -21,7 +21,7 @@ namespace League\CommonMark\Node;
 
 /**
  * Interface for a node which directly contains line(s) of text
- * 用于直接包含行文本的节点的接口
+ * 用于直接包含行文本的节点的接口。
  */
 interface StringContainerInterface
 {

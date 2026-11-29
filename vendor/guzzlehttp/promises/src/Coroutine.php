@@ -159,6 +159,7 @@ final class Coroutine implements PromiseInterface
         try {
             $nextYield = $this->generator->throw(Create::exceptionFor($reason));
             // The throw was caught, so keep iterating on the coroutine
+			// throw被捕获，所以继续在协程上迭代。
             $this->nextCoroutine($nextYield);
         } catch (Throwable $throwable) {
             $this->result->reject($throwable);

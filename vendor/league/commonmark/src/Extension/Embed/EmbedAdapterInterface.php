@@ -18,7 +18,7 @@ namespace League\CommonMark\Extension\Embed;
 
 /**
  * Interface for a service which updates the embed code(s) for the given array of embeds
- * 用于更新给定嵌入数组的嵌入代码的服务的接口
+ * 用于更新给定嵌入数组的嵌入代码的服务的接口。
  */
 interface EmbedAdapterInterface
 {

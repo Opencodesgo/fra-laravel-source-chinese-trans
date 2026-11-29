@@ -24,10 +24,11 @@ use League\CommonMark\Extension\CommonMark\Node\Block\HtmlBlock;
 
 /**
  * Provides regular expressions and utilities for parsing Markdown
- * 提供用于解析Markdown的正则表达式和实用程序
+ * 提供用于解析Markdown的正则表达式和实用程序。
  *
  * All of the PARTIAL_ regex constants assume that they'll be used in case-insensitive searches
  * All other complete regexes provided by this class (either via constants or methods) will have case-insensitivity enabled.
+ * 所有 PARTIAL_ 正则表达式常量均假设将用于不区分大小写的搜索。本类提供的其他完整正则表达式（无论是通过常量还是方法）都将启用不区分大小写功能。
  *
  * @phpcs:disable Generic.Strings.UnnecessaryStringConcat.Found
  *

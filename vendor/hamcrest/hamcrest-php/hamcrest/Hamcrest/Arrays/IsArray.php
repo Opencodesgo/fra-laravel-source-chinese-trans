@@ -94,6 +94,7 @@ class IsArray extends TypeSafeMatcher
 
     /**
      * Evaluates to true only if each $matcher[$i] is satisfied by $array[$i].
+	 * 只有在每一个$ my[$ i]满足于美元数组($ i)时,才会正确计算。
      *
      * @factory ...
      */

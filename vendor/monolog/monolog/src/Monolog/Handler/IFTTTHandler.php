@@ -20,7 +20,7 @@ use Monolog\Utils;
 
 /**
  * IFTTTHandler uses cURL to trigger IFTTT Maker actions
- * IFTTTHandler 使用cURL来触发IFTTT Maker动作
+ * IFTTTHandler 使用cURL来触发IFTTT Maker动作。
  *
  * Register a secret key and trigger/event name at https://ifttt.com/maker
  *

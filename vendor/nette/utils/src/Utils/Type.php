@@ -94,6 +94,7 @@ final class Type
 
 	/**
 	 * Resolves 'self', 'static' and 'parent' to the actual class name.
+	 * 将‘self’， ‘static’和‘parent’解析为实际的类名。
 	 */
 	public static function resolve(
 		string $type,
@@ -200,6 +201,7 @@ final class Type
 
 	/**
 	 * Returns true whether it is a simple type. Single nullable types are also considered to be simple types.
+	 * 无论是否是简单类型，都返回true。单个可空类型也被认为是简单类型。
 	 */
 	public function isSimple(): bool
 	{
@@ -246,6 +248,7 @@ final class Type
 
 	/**
 	 * Verifies type compatibility. For example, it checks if a value of a certain type could be passed as a parameter.
+	 * 验证类型兼容性。例如，它检查某个类型的值是否可以作为参数传递。
 	 */
 	public function allows(string $subtype): bool
 	{

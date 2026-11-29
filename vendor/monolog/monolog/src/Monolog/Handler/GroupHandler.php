@@ -20,7 +20,7 @@ use Monolog\ResettableInterface;
 
 /**
  * Forwards records to multiple handlers
- * 将记录转发给多个处理程序
+ * 将记录转发给多个处理程序。
  *
  * @author Lenar Lõhmus <lenar@city.ee>
  *

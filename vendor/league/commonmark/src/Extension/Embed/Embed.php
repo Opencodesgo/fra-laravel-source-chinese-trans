@@ -1,6 +1,6 @@
 <?php
 /**
- * League，CommonMark，扩展，嵌入，嵌入
+ * League，CommonMark，扩展，嵌入，Embed
  */
 
 declare(strict_types=1);

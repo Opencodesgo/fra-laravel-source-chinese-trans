@@ -43,22 +43,26 @@ class FirePHPHandler extends AbstractProcessingHandler
 
     /**
      * Must reference a "known" plugin, otherwise headers won't display in FirePHP
+	 * 必须引用一个“已知”插件，否则头不会显示在FirePHP。
      */
     protected const PLUGIN_URI = 'http://meta.firephp.org/Wildfire/Plugin/FirePHP/Library-FirePHPCore/0.3';
 
     /**
      * Header prefix for Wildfire to recognize & parse headers
+	 * 野火头前缀，以识别和解析头。
      */
     protected const HEADER_PREFIX = 'X-Wf';
 
     /**
      * Whether or not Wildfire vendor-specific headers have been generated & sent yet
+	 * Wildfire供应商特定的报头是否已经生成和发送
      * @var bool
      */
     protected static $initialized = false;
 
     /**
      * Shared static message index between potentially multiple handlers
+	 * 在可能的多个处理程序之间共享静态消息索引
      * @var int
      */
     protected static $messageIndex = 1;
@@ -100,6 +104,7 @@ class FirePHPHandler extends AbstractProcessingHandler
     {
         // Wildfire is extensible to support multiple protocols & plugins in a single request,
         // but we're not taking advantage of that (yet), so we're using "1" for simplicity's sake.
+		// Wildfire 可扩展以支持在单个请求中使用多种协议和插件，但我们目前尚未利用这一功能，因此为了简化起见，我们使用“1”来表示。
         return $this->createHeader(
             [1, 1, 1, self::$messageIndex++],
             $record['formatted']
@@ -158,6 +163,7 @@ class FirePHPHandler extends AbstractProcessingHandler
         }
 
         // WildFire-specific headers must be sent prior to any messages
+		// 必须在任何消息之前发送特定于wildfire的报头
         if (!self::$initialized) {
             self::$initialized = true;
 

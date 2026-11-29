@@ -194,6 +194,7 @@ final class UriTemplate
                         // explode modifier is not set, then the result must be
                         // a comma separated list of keys followed by their
                         // respective values.
+						// 当遇到关联数组且未设置 explode 修饰符时，结果必须是一个以逗号分隔的键值列表，后面跟着各自的值。
                         foreach ($kvp as $k => &$v) {
                             $v = \sprintf('%s,%s', $k, $v);
                         }
@@ -226,6 +227,7 @@ final class UriTemplate
 
         if ('' === $ret) {
             // Spec section 3.2.4 and 3.2.5
+			// 规范第3.2.4条和3.2.5
             if (false === $allUndefined && ('#' === $prefix || '.' === $prefix)) {
                 return $prefix;
             }
@@ -281,12 +283,13 @@ final class UriTemplate
 
     /**
      * Determines if an array is associative.
-	 * 确定数组是否是关联的
+	 * 确定数组是否是关联的。
      *
      * This makes the assumption that input arrays are sequences or hashes.
      * This assumption is a tradeoff for accuracy in favor of speed, but it
      * should work in almost every case where input is supplied for a URI
      * template.
+	 * 这假设输入数组是序列或哈希。这种假设在速度与准确性之间做出了权衡，但在几乎所有提供URI模板输入的情况下都应有效。
      */
     private static function isAssoc(array $array): bool
     {
@@ -296,6 +299,7 @@ final class UriTemplate
     /**
      * Removes percent encoding on reserved characters (used with + and #
      * modifiers).
+	 * 删除保留字符的百分比编码(使用+和# modifier)
      */
     private static function decodeReserved(string $string): string
     {

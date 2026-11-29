@@ -27,6 +27,7 @@ final class BigDecimal extends BigNumber
      * This is a string of digits with an optional leading minus sign.
      * No leading zero must be present.
      * No leading minus sign must be present if the value is 0.
+	 * 这是一串数字,有一个可选的领先负号。没有领先的零必须存在。如果值为0,没有领先的负号。
      */
     private string $value;
 
@@ -462,6 +463,7 @@ final class BigDecimal extends BigNumber
             // trim digits
             if (-$addDigits >= \strlen($this->value)) {
                 // requesting a scale too low, will always yield a zero result
+				// 要求规模太低,总是会产生零结果
                 return new BigDecimal('0', $scale);
             }
 
@@ -551,7 +553,7 @@ final class BigDecimal extends BigNumber
 
     /**
      * Returns the absolute value of this number.
-	 * 返回此数字的绝对值。
+	 * 返回此数字的绝对值
      */
     public function abs() : BigDecimal
     {
@@ -560,7 +562,7 @@ final class BigDecimal extends BigNumber
 
     /**
      * Returns the negated value of this number.
-	 * 返回该数字的负值。
+	 * 返回该数字的负值
      */
     public function negated() : BigDecimal
     {

@@ -65,7 +65,7 @@ class Populator
 
     /**
      * Populate the database using all the Entity classes previously added.
-	 * 使用前面添加的所有Entity类填充数据库。
+	 * 使用前面添加的所有Entity类填充数据库
      *
      * @param Locator $locator A Spot locator
      *

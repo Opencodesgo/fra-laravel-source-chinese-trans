@@ -32,6 +32,7 @@ interface Description
     /**
      * Appends the description of a {@link Hamcrest\SelfDescribing} value to
      * this description.
+	 * 将{ @link Hamcrest \描述}的描述附加到这个描述
      *
      * @param \Hamcrest\SelfDescribing $value
      *
@@ -41,6 +42,7 @@ interface Description
 
     /**
      * Appends an arbitrary value to the description.
+	 * 将任意值附加到描述中
      *
      * @param mixed $value
      *
@@ -50,6 +52,7 @@ interface Description
 
     /**
      * Appends a list of values to the description.
+	 * 将值列表附加到描述
      *
      * @param string $start
      * @param string $separator
@@ -63,6 +66,7 @@ interface Description
     /**
      * Appends a list of {@link Hamcrest\SelfDescribing} objects to the
      * description.
+	 * 将{ @link Hamcrest的列表添加到描述中
      *
      * @param string $start
      * @param string $separator

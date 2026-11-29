@@ -20,6 +20,7 @@ use Brick\Math\Internal\Calculator;
  *
  * All methods accepting a number as a parameter accept either a BigInteger instance,
  * an integer, or a string representing an arbitrary size integer.
+ * 所有接受数字作为参数的方法都接受一个BigInteger实例、一个整数或一个代表任意大小整数的字符串。
  *
  * @psalm-immutable
  */
@@ -216,6 +217,7 @@ final class BigInteger extends BigNumber
 	 * 生成一个范围为0到2^numBits - 1的伪随机数。
      *
      * Using the default random bytes generator, this method is suitable for cryptographic use.
+	 * 使用默认的随机字节生成器,该方法适用于加密使用。
      *
      * @psalm-param (callable(int): string)|null $randomBytesGenerator
      *
@@ -586,6 +588,7 @@ final class BigInteger extends BigNumber
      * and may differ when signs are different.
      *
      * The result of the modulo operation, when non-zero, has the same sign as the divisor.
+	 * 模运算的结果，当非零时，与除数有相同的符号。
      *
      * @param BigNumber|int|float|string $that The divisor. Must be convertible to a BigInteger.
      *
@@ -734,6 +737,7 @@ final class BigInteger extends BigNumber
 	 * 按位返回整数，并与另一个整数组合。
      *
      * This method returns a negative BigInteger if and only if both operands are negative.
+	 * 当且仅当两个操作数都为负时，此方法返回一个负的BigInteger。
      *
      * @param BigNumber|int|float|string $that The operand. Must be convertible to an integer number.
      */
@@ -959,6 +963,7 @@ final class BigInteger extends BigNumber
 	 * 返回给定基数中此数字的字符串表示形式。
      *
      * The output will always be lowercase for bases greater than 10.
+	 * 输出将永远是大于10的碱基。
      *
      * @throws \InvalidArgumentException If the base is out of range.
      */

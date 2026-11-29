@@ -17,6 +17,7 @@ use Whoops\Exception\Formatter;
  * Catches an exception and converts it to an XML
  * response. Additionally can also return exception
  * frames for consumption by an API.
+ * 捕获异常并将其转换为XML响应。此外,还可以通过API返回异常帧。
  */
 class XmlResponseHandler extends Handler
 {
@@ -77,10 +78,12 @@ class XmlResponseHandler extends Handler
         foreach ($data as $key => $value) {
             if (is_numeric($key)) {
                 // Convert the key to a valid string
+				// 将键转换为有效字符串
                 $key = "unknownNode_". (string) $key;
             }
 
             // Delete any char not allowed in XML element names
+			// 删除不允许在XML元素名中允许的字符
             $key = preg_replace('/[^a-z0-9\-\_\.\:]/i', '', $key);
 
             if (is_array($value)) {

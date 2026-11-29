@@ -233,6 +233,7 @@ class Miscellaneous extends Base
 
     /**
      * Return a boolean, true or false.
+	 * 返回一个布尔值，true或false。
      *
      * @param int $chanceOfGettingTrue Between 0 (always get false) and 100 (always get true)
      *

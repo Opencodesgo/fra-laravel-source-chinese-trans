@@ -90,6 +90,7 @@ final class AdjacentTextMerger
     {
         if ($first === null || $last === null || $first === $last) {
             // No merging needed
+			// 不需要合并
             return;
         }
 

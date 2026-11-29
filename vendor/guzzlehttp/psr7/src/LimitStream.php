@@ -46,11 +46,13 @@ final class LimitStream implements StreamInterface
     public function eof(): bool
     {
         // Always return true if the underlying stream is EOF
+		// 如果底层流是EOF,总是返回true。
         if ($this->stream->eof()) {
             return true;
         }
 
         // No limit and the underlying stream is not at EOF
+		// 没有限制,而底层的流不在EOF。
         if ($this->limit === -1) {
             return false;
         }
@@ -100,6 +102,7 @@ final class LimitStream implements StreamInterface
 
     /**
      * Give a relative tell()
+	 * 给出一个相对的tell()
      */
     public function tell(): int
     {
@@ -120,6 +123,7 @@ final class LimitStream implements StreamInterface
 
         if ($current !== $offset) {
             // If the stream cannot seek to the offset position, then read to it
+			// 如果流不能寻求偏移位置,则读取它。
             if ($this->stream->isSeekable()) {
                 $this->stream->seek($offset);
             } elseif ($current > $offset) {
@@ -153,10 +157,12 @@ final class LimitStream implements StreamInterface
 
         // Check if the current position is less than the total allowed
         // bytes + original offset
+		// 检查当前位置是否小于全部允许
         $remaining = ($this->offset + $this->limit) - $this->stream->tell();
         if ($remaining > 0) {
             // Only return the amount of requested data, ensuring that the byte
             // limit is not exceeded
+			// 只返回所请求数据的数量,确保不超过字节码。
             return $this->stream->read(min($remaining, $length));
         }
 

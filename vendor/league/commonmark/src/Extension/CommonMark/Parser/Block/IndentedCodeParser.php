@@ -69,6 +69,7 @@ final class IndentedCodeParser extends AbstractBlockContinueParser
         $lines = $this->strings->toArray();
 
         // Note that indented code block cannot be empty, so $lines will always have at least one non-empty element
+		// 注意，缩进的代码块不能为空，因此$lines将始终至少有一个非空元素。
         while (\preg_match('/^[ \t]*$/', \end($lines))) { // @phpstan-ignore-line
             \array_pop($lines);
         }

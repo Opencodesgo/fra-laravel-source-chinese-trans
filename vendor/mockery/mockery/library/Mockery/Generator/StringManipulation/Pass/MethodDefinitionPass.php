@@ -156,6 +156,7 @@ BODY;
         // Fix up known parameters by reference - used func_get_args() above
         // in case more parameters are passed in than the function definition
         // says - eg varargs.
+		// 在上面,通过引用使用的函数_args()来解决已知的参数,以比函数定义传递的参数更多。
         $class = $method->getDeclaringClass();
         $class_name = strtolower($class->getName());
         $overrides = $config->getParameterOverrides();

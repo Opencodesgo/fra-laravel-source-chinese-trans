@@ -17,7 +17,7 @@ namespace Monolog\Processor;
 
 /**
  * Injects memory_get_usage in all records
- * 在所有记录中注入memory_get_usage
+ * 在所有记录中注入memory_get_usage。
  *
  * @see Monolog\Processor\MemoryProcessor::__construct() for options
  * @author Rob Jensen

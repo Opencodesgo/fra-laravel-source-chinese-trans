@@ -299,6 +299,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * The filters stack.
+	 * 过滤器堆叠
      *
      * @var array
      */
@@ -514,6 +515,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
         }
 
         // Match slash but not within a timezone name.
+		// 匹配斜杠，但不包含在时区名称中。
         $part = '[a-z]+(?:[_-][a-z]+)*';
 
         preg_match("#\b$part/$part\b|(/)#i", $var, $match);
@@ -601,6 +603,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Register macros from a mixin object.
+	 * 从mixin对象中注册宏
      *
      * @example
      * ```
@@ -689,6 +692,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
         // Parse and assign arguments one by one. First argument may be an ISO 8601 spec,
         // which will be first parsed into parts and then processed the same way.
+		// 逐个解析并赋值参数。第一个参数可能是 ISO 8601 格式，将首先被解析为各个部分，然后以相同方式处理。
 
         $argumentsCount = \count($arguments);
 
@@ -779,6 +783,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Prepare the instance to be set (self if mutable to be mutated,
      * copy if immutable to generate a new instance).
+	 * 准备要设置的实例（如果可变则使用自身进行修改，如果不可变则复制以生成新实例）。
      *
      * @return static
      */
@@ -905,6 +910,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Returns iteration item date class.
+	 * 返回迭代项目日期类
      *
      * @return string
      */
@@ -915,6 +921,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Change the period date interval.
+	 * 更改周期日期间隔
      *
      * @param DateInterval|string $interval
      *
@@ -944,6 +951,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Invert the period date interval.
+	 * 反转周期日期间隔
      *
      * @return static
      */
@@ -954,6 +962,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Set start and end date.
+	 * 设置开始和结束日期
      *
      * @param DateTime|DateTimeInterface|string      $start
      * @param DateTime|DateTimeInterface|string|null $end
@@ -967,6 +976,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Change the period options.
+	 * 更改周期选项
      *
      * @param int|null $options
      *
@@ -990,6 +1000,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Get the period options.
+	 * 获取期间选项
      *
      * @return int
      */
@@ -1000,6 +1011,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Toggle given options on or off.
+	 * 打开或关闭给定选项
      *
      * @param int       $options
      * @param bool|null $state
@@ -1023,6 +1035,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Toggle EXCLUDE_START_DATE option.
+	 * 切换EXCLUDE_START_DATE选项
      *
      * @param bool $state
      *
@@ -1166,6 +1179,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Return the end if it's included by option, else return the end - 1 period interval.
      * Warning: if the period has no fixed end, this method will iterate the period to calculate it.
+	 * 如果选项中包含结束，则返回结束，否则返回结束- 1的周期间隔。
      *
      * @return CarbonInterface
      */
@@ -1186,6 +1200,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Add a filter to the stack.
+	 * 向堆栈添加一个过滤器
      *
      * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      *
@@ -1208,6 +1223,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Prepend a filter to the stack.
+	 * 在堆栈前添加一个过滤器
      *
      * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      *
@@ -1442,6 +1458,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Return the current key.
+	 * 返回当前键
      *
      * @return int|null
      */
@@ -1455,6 +1472,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Return the current date.
+	 * 返回当前日期
      *
      * @return CarbonInterface|null
      */
@@ -1468,6 +1486,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Move forward to the next date.
+	 * 继续下一个约会
      *
      * @throws RuntimeException
      *
@@ -1545,6 +1564,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Format the date period as ISO 8601.
+	 * 将日期周期格式化为ISO 8601
      *
      * @return string
      */
@@ -1665,6 +1685,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Return `true` if the period has no custom filter and is guaranteed to be endless.
+	 * 如果周期没有自定义过滤器并且保证是无穷无尽的，则返回‘ true ’。
      *
      * Note that we can't check if a period is endless as soon as it has custom filters
      * because filters can emit `CarbonPeriod::END_ITERATION` to stop the iteration in
@@ -1735,6 +1756,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Return the first date in the date period.
+	 * 返回日期周期中的第一个日期
      *
      * @return CarbonInterface|null
      */
@@ -1755,6 +1777,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Return the last date in the date period.
+	 * 返回日期周期中的最后一个日期
      *
      * @return CarbonInterface|null
      */
@@ -1767,6 +1790,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Convert the date period into a string.
+	 * 将日期周期转换为字符串
      *
      * @return string
      */
@@ -1944,6 +1968,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Set the instance's timezone from a string or object and add/subtract the offset difference to start/end.
+	 * 从字符串或对象设置实例的时区，并添加/减去偏移量差异到start/end。
      *
      * @param \DateTimeZone|string $timezone
      *
@@ -2046,6 +2071,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Returns true if the current period overlaps the given one (if 1 parameter passed)
      * or the period between 2 dates (if 2 parameters passed).
+	 * 如果当前时间段与给定的时间段重叠（传递一个参数时），或两个日期之间的时段重叠（传递两个参数时），则返回 true。
      *
      * @param CarbonPeriod|\DateTimeInterface|Carbon|CarbonImmutable|string $rangeOrRangeStart
      * @param \DateTimeInterface|Carbon|CarbonImmutable|string|null         $rangeEnd
@@ -2128,6 +2154,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Determines if the instance is equal to another.
      * Warning: if options differ, instances will never be equal.
+	 * 确定实例是否等于另一个实例。
      *
      * @param mixed $period
      *
@@ -2151,6 +2178,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Determines if the instance is not equal to another.
      * Warning: if options differ, instances will never be equal.
+	 * 确定实例是否不等于另一个实例。
      *
      * @param mixed $period
      *
@@ -2166,6 +2194,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Determines if the instance is not equal to another.
      * Warning: if options differ, instances will never be equal.
+	 * 确定实例是否不等于另一个实例。
      *
      * @param mixed $period
      *
@@ -2179,6 +2208,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Determines if the start date is before an other given date.
      * (Rather start/end are included by options is ignored.)
+	 * 确定开始日期是否在其他给定日期之前。
      *
      * @param mixed $date
      *
@@ -2206,6 +2236,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Determines if the start date is after an other given date.
      * (Rather start/end are included by options is ignored.)
+	 * 确定开始日期是否在其他给定日期之后。
      *
      * @param mixed $date
      *
@@ -2219,6 +2250,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Determines if the start date is after or the same as a given date.
      * (Rather start/end are included by options is ignored.)
+	 * 确定开始日期是在给定日期之后还是相同。
      *
      * @param mixed $date
      *
@@ -2232,6 +2264,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Determines if the start date is the same as a given date.
      * (Rather start/end are included by options is ignored.)
+	 * 确定开始日期是否与给定日期相同。
      *
      * @param mixed $date
      *
@@ -2245,6 +2278,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Determines if the end date is before an other given date.
      * (Rather start/end are included by options is ignored.)
+	 * 确定结束日期是否在另一个给定日期之前。
      *
      * @param mixed $date
      *
@@ -2258,6 +2292,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Determines if the end date is before or the same as a given date.
      * (Rather start/end are included by options is ignored.)
+	 * 确定结束日期是在给定日期之前还是相同。
      *
      * @param mixed $date
      *
@@ -2271,6 +2306,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Determines if the end date is after an other given date.
      * (Rather start/end are included by options is ignored.)
+	 * 确定结束日期是否在其他给定日期之后。
      *
      * @param mixed $date
      *
@@ -2284,6 +2320,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Determines if the end date is after or the same as a given date.
      * (Rather start/end are included by options is ignored.)
+	 * 判断结束日期是否在给定日期之后或与之相同。（选项中是否包含起始/结束日期被忽略。）
      *
      * @param mixed $date
      *
@@ -2297,6 +2334,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Determines if the end date is the same as a given date.
      * (Rather start/end are included by options is ignored.)
+	 * 确定结束日期是否与给定日期相同。
      *
      * @param mixed $date
      *
@@ -2310,6 +2348,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Return true if start date is now or later.
      * (Rather start/end are included by options is ignored.)
+	 * 如果开始日期是现在或以后，则返回true。
      *
      * @return bool
      */
@@ -2321,6 +2360,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Return true if end date is now or later.
      * (Rather start/end are included by options is ignored.)
+	 * 如果结束日期是现在或以后，则返回true。
      *
      * @return bool
      */
@@ -2332,6 +2372,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Return true if now is between start date (included) and end date (excluded).
      * (Rather start/end are included by options is ignored.)
+	 * 如果现在介于开始日期（包括）和结束日期（不包括）之间，则返回true。
      *
      * @return bool
      */
@@ -2409,6 +2450,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Round the current instance second with given precision if specified (else period interval is used).
+	 * 如果指定，以给定的精度舍入当前实例秒（使用else period interval）。
      *
      * @param float|int|string|\DateInterval|null $precision
      *
@@ -2421,6 +2463,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
 
     /**
      * Ceil the current instance second with given precision if specified (else period interval is used).
+	 * 如果指定了当前实例，则以给定的精度将其指定为秒（否则使用周期间隔）。
      *
      * @param float|int|string|\DateInterval|null $precision
      *
@@ -2465,6 +2508,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
      * Return true if the current period follows a given other period (with no overlap).
      * For instance, [2019-08-01 -> 2019-08-12] follows [2019-07-29 -> 2019-07-31]
      * Note than in this example, follows() would be false if 2019-08-01 or 2019-07-31 was excluded by options.
+	 * 如果当前周期紧跟给定的其他周期（没有重叠），则返回true。
      *
      * @param \Carbon\CarbonPeriod|\DatePeriod|string $period
      *
@@ -2481,6 +2525,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
      * Return true if the given other period follows the current one (with no overlap).
      * For instance, [2019-07-29 -> 2019-07-31] is followed by [2019-08-01 -> 2019-08-12]
      * Note than in this example, isFollowedBy() would be false if 2019-08-01 or 2019-07-31 was excluded by options.
+	 * 如果给定的其他周期紧跟当前周期（没有重叠），则返回true。
      *
      * @param \Carbon\CarbonPeriod|\DatePeriod|string $period
      *
@@ -2552,6 +2597,7 @@ class CarbonPeriod implements Iterator, Countable, JsonSerializable
     /**
      * Return whether given callable is a string pointing to one of Carbon's is* methods
      * and should be automatically converted to a filter callback.
+	 * 返回指定可调用对象是否为指向 Carbon 的 is* 方法的字符串，并应自动转换为过滤回调函数。
      *
      * @param callable $callable
      *

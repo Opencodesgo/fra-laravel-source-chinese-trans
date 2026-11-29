@@ -18,7 +18,7 @@ namespace League\Config;
 
 /**
  * An interface that provides the ability to set both the schema and configuration values
- * 提供设置模式值和配置值的功能的接口
+ * 提供设置模式值和配置值的功能的接口。
  */
 interface ConfigurationBuilderInterface extends MutableConfigurationInterface, SchemaBuilderInterface
 {

@@ -72,6 +72,7 @@ final class QuoteParser implements InlineParserInterface
         $inlineContext->getContainer()->appendChild($node);
 
         // Add entry to stack to this opener
+		// 在这个开瓶器的堆栈中添加入口
         $inlineContext->getDelimiterStack()->push(new Delimiter($char, 1, $node, $canOpen, $canClose, $index));
 
         return true;

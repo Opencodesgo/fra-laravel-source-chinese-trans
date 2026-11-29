@@ -11,7 +11,7 @@ use Psr\Http\Message\StreamInterface;
 
 /**
  * Stream decorator trait
- * 流装饰特性
+ * 流装饰特性。
  *
  * @property StreamInterface $stream
  */
@@ -28,6 +28,7 @@ trait StreamDecoratorTrait
     /**
      * Magic method used to create a new stream if streams are not added in
      * the constructor of a decorator (e.g., LazyOpenStream).
+	 * 如果在修饰器的构造函数中没有添加流,则用来创建新流的魔法方法。,LazyOpenStream)。
      *
      * @return StreamInterface
      */
@@ -78,6 +79,7 @@ trait StreamDecoratorTrait
         $result = ($callable)(...$args);
 
         // Always return the wrapped object if the result is a return $this
+		// 如果结果是回报$,总是返回包对象。
         return $result === $this->stream ? $this : $result;
     }
 

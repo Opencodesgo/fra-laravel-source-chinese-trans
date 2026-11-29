@@ -34,6 +34,7 @@ final class LooseDescriptionHandler
             }
 
             // Does this description need to be added to a list?
+			// 这个描述是否需要添加到列表中?
             if (! $description->parent() instanceof DescriptionList) {
                 $list = new DescriptionList();
                 // Taking any preceding paragraphs with it
@@ -52,6 +53,7 @@ final class LooseDescriptionHandler
             }
 
             // Convert the paragraph into one or more terms
+			// 将段落转换成一个或多个术语
             $term = new DescriptionTerm();
             $paragraph->replaceWith($term);
 

@@ -42,6 +42,7 @@ class Proxy
      * This, for example, could be useful for taking advantage of the
      * performance benefits of curl while still supporting true streaming
      * through the StreamHandler.
+	 * 例如，这有助于在利用 curl 的性能优势的同时，仍通过 StreamHandler 支持真正的流式传输。
      *
      * @param callable(RequestInterface, array): PromiseInterface $default   Handler used for non-streaming responses
      * @param callable(RequestInterface, array): PromiseInterface $streaming Handler used for streaming responses

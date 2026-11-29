@@ -22,7 +22,7 @@ use Monolog\Formatter\FormatterInterface;
 
 /**
  * Sends notifications through the Flowdock push API
- * 通过Flowdock推送API发送通知
+ * 通过Flowdock推送API发送通知。
  *
  * This must be configured with a FlowdockFormatter instance via setFormatter()
  *

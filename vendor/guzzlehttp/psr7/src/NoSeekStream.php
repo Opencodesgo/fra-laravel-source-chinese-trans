@@ -11,7 +11,7 @@ use Psr\Http\Message\StreamInterface;
 
 /**
  * Stream decorator that prevents a stream from being seeked.
- * 防止查找流的流装饰器
+ * 防止查找流的流装饰器。
  */
 final class NoSeekStream implements StreamInterface
 {

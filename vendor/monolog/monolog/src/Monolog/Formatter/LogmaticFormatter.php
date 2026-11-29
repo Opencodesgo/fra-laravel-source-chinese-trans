@@ -17,7 +17,7 @@ namespace Monolog\Formatter;
 
 /**
  * Encodes message information into JSON in a format compatible with Logmatic.
- * 以与Logmatic兼容的格式将消息信息编码为JSON
+ * 以与Logmatic兼容的格式将消息信息编码为JSON。
  *
  * @author Julien Breux <julien.breux@gmail.com>
  */

@@ -1,6 +1,6 @@
 <?php
 /**
- * Carbon，消息格式化程序
+ * Carbon，消息格式化程序，Message Formatter Mapper Strong Type
  */
 
 /**

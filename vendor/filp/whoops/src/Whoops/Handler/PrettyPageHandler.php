@@ -36,9 +36,10 @@ class PrettyPageHandler extends Handler
 
     /**
      * Search paths to be scanned for resources.
-	 * 搜索需要扫描的资源路径
+	 * 搜索需要扫描的资源路径。
      *
      * Stored in the reverse order they're declared.
+	 * 将键转换为有效字符串。
      *
      * @var array
      */
@@ -103,11 +104,13 @@ class PrettyPageHandler extends Handler
 
     /**
      * An identifier for a known IDE/text editor.
-	 * 已知IDE/文本编辑器的标识符
+	 * 已知IDE/文本编辑器的标识符。
      *
      * Either a string, or a calalble that resolves a string, that can be used
      * to open a given file in an editor. If the string contains the special
      * substrings %file or %line, they will be replaced with the correct data.
+	 * 可以是字符串，或是一个能解析字符串并用于在编辑器中打开指定文件的函数。
+	 * 如果字符串包含特殊子串 %file 或 %line，则会将其替换为正确的数据。
      *
      * @example
      *   "txmt://open?url=%file&line=%line"
@@ -142,6 +145,7 @@ class PrettyPageHandler extends Handler
 
     /**
      * Constructor.
+	 * 构造函数
      *
      * @return void
      */
@@ -149,18 +153,22 @@ class PrettyPageHandler extends Handler
     {
         if (ini_get('xdebug.file_link_format') || get_cfg_var('xdebug.file_link_format')) {
             // Register editor using xdebug's file_link_format option.
+			// 使用xdebug的file_link_format选项注册编辑器
             $this->editors['xdebug'] = function ($file, $line) {
                 return str_replace(['%f', '%l'], [$file, $line], ini_get('xdebug.file_link_format') ?: get_cfg_var('xdebug.file_link_format'));
             };
 
             // If xdebug is available, use it as default editor.
+			// 如果xdebug可用，则使用它作为默认编辑器。
             $this->setEditor('xdebug');
         }
 
         // Add the default, local resource search path:
+		// 添加默认的本地资源搜索路径：
         $this->searchPaths[] = __DIR__ . "/../Resources";
 
         // blacklist php provided auth based values
+		// 黑名单PHP提供了基于认证的值
         $this->blacklist('_SERVER', 'PHP_AUTH_PW');
 
         $this->templateHelper = new TemplateHelper();
@@ -168,6 +176,7 @@ class PrettyPageHandler extends Handler
         if (class_exists('Symfony\Component\VarDumper\Cloner\VarCloner')) {
             $cloner = new VarCloner();
             // Only dump object internals if a custom caster exists for performance reasons
+			// 如果由于性能原因而存在自定义施法者，则仅转储对象内部。
             // https://github.com/filp/whoops/pull/404
             $cloner->addCasters(['*' => function ($obj, $a, $stub, $isNested, $filter = 0) {
                 $class = $stub->class;
@@ -180,6 +189,7 @@ class PrettyPageHandler extends Handler
                 }
 
                 // Remove all internals
+				// 移除所有内部部件
                 return [];
             }]);
             $this->templateHelper->setCloner($cloner);
@@ -195,10 +205,12 @@ class PrettyPageHandler extends Handler
     {
         if (!$this->handleUnconditionally()) {
             // Check conditions for outputting HTML:
+			// 检查output HTML的条件:
             // @todo: Make this more robust
             if (PHP_SAPI === 'cli') {
                 // Help users who have been relying on an internal test value
                 // fix their code to the proper method
+				// 帮助那些依赖于内部测试值的用户将其代码修复为适当的方法
                 if (isset($_ENV['whoops-test'])) {
                     throw new \Exception(
                         'Use handleUnconditionally instead of whoops-test'
@@ -231,6 +243,7 @@ class PrettyPageHandler extends Handler
         $code = $this->getExceptionCode();
 
         // List of variables that will be passed to the layout template.
+		// 将传递给布局模板的变量列表
         $vars = [
             "page_title" => $this->getPageTitle(),
 
@@ -291,6 +304,7 @@ class PrettyPageHandler extends Handler
         }
 
         // Add extra entries list of data tables:
+		// 添加数据表的额外条目列表:
         // @todo: Consolidate addDataTable and addDataTableCallback
         $extraTables = array_map(function ($table) use ($inspector) {
             return $table instanceof \Closure ? $table($inspector) : $table;
@@ -346,6 +360,7 @@ class PrettyPageHandler extends Handler
         $code = $exception->getCode();
         if ($exception instanceof \ErrorException) {
             // ErrorExceptions wrap the php-error types within the 'severity' property
+			// errorexception在“严重”属性中包装php错误类型
             $code = Misc::translateErrorCode($exception->getSeverity());
         }
 
@@ -362,10 +377,11 @@ class PrettyPageHandler extends Handler
 
     /**
      * Adds an entry to the list of tables displayed in the template.
-	 * 向模板中显示的表列表中添加一个条目
+	 * 向模板中显示的表列表中添加一个条目。
      *
      * The expected data is a simple associative array. Any nested arrays
      * will be flattened with `print_r`.
+	 * 预期数据是一个简单的关联数组。任何嵌套的数组都将被“print_r”打倒。
      *
      * @param string $label
      *
@@ -379,7 +395,7 @@ class PrettyPageHandler extends Handler
 
     /**
      * Lazily adds an entry to the list of tables displayed in the table.
-	 * lazy将一个条目添加到表中显示的表列表中
+	 * lazy将一个条目添加到表中显示的表列表中。
      *
      * The supplied callback argument will be called when the error is
      * rendered, it should produce a simple associative array. Any nested
@@ -415,6 +431,7 @@ class PrettyPageHandler extends Handler
 
     /**
      * Returns all the extra data tables registered with this handler.
+	 * 返回使用此处理程序注册的所有额外的数据表。
      *
      * Optionally accepts a 'label' parameter, to only return the data table
      * under that label.
@@ -435,10 +452,12 @@ class PrettyPageHandler extends Handler
 
     /**
      * Set whether to handle unconditionally.
+	 * 决定是否无条件处理。
      *
      * Allows to disable all attempts to dynamically decide whether to handle
      * or return prematurely. Set this to ensure that the handler will perform,
      * no matter what.
+	 * 允许禁用所有动态决定是否处理或提前返回的尝试。设置这一点,以确保处理程序将执行,无论如何。
      *
      * @param bool|null $value
      *
@@ -456,6 +475,7 @@ class PrettyPageHandler extends Handler
 
     /**
      * Adds an editor resolver.
+	 * 添加编辑器解析器。
      *
      * Either a string, or a closure that resolves a string, that can be used
      * to open a given file in an editor. If the string contains the special
@@ -482,9 +502,11 @@ class PrettyPageHandler extends Handler
 
     /**
      * Set the editor to use to open referenced files.
+	 * 设置编辑器用于打开引用文件。
      *
      * Pass either the name of a configured editor, or a closure that directly
      * resolves an editor string.
+	 * 传递配置编辑器的名称,或直接解析编辑器字符串的闭包。
      *
      * @example
      *   $run->setEditor(function($file, $line) { return "file:///{$file}"; });
@@ -512,6 +534,7 @@ class PrettyPageHandler extends Handler
 
     /**
      * Get the editor href for a given file and line, if available.
+	 * 如果可用,请为给定的文件和行获取编辑器href。
      *
      * @param string $filePath
      * @param int    $line
@@ -544,6 +567,7 @@ class PrettyPageHandler extends Handler
 
     /**
      * Determine if the editor link should act as an Ajax request.
+	 * 确定编辑器链接是否应该作为Ajax请求
      *
      * @param string $filePath
      * @param int    $line
@@ -557,6 +581,7 @@ class PrettyPageHandler extends Handler
         $editor = $this->getEditor($filePath, $line);
 
         // Check that the ajax is a bool
+		// 检查ajax是bool
         if (!isset($editor['ajax']) || !is_bool($editor['ajax'])) {
             throw new UnexpectedValueException(
                 __METHOD__ . " should always resolve to a bool; got something else instead."
@@ -567,6 +592,7 @@ class PrettyPageHandler extends Handler
 
     /**
      * Determines both the editor and if ajax should be used.
+	 * 确定编辑器和ajax是否应该使用
      *
      * @param string $filePath
      * @param int    $line
@@ -615,6 +641,7 @@ class PrettyPageHandler extends Handler
 
     /**
      * Set the page title.
+	 * 设置页面标题
      *
      * @param string $title
      *
@@ -628,6 +655,7 @@ class PrettyPageHandler extends Handler
 
     /**
      * Get the page title.
+	 * 获取页面标题
      *
      * @return string
      */
@@ -638,6 +666,7 @@ class PrettyPageHandler extends Handler
 
     /**
      * Adds a path to the list of paths to be searched for resources.
+	 * 在搜索资源的路径列表中添加一条路径
      *
      * @param string $path
      *
@@ -659,6 +688,7 @@ class PrettyPageHandler extends Handler
 
     /**
      * Adds a custom css file to be loaded.
+	 * 添加一个定制的css文件来加载
      *
      * @param string|null $name
      *
@@ -672,6 +702,7 @@ class PrettyPageHandler extends Handler
 
     /**
      * Adds a custom js file to be loaded.
+	 * 添加一个定制js文件来加载
      *
      * @param string|null $name
      *
@@ -693,10 +724,12 @@ class PrettyPageHandler extends Handler
 
     /**
      * Finds a resource, by its relative path, in all available search paths.
+	 * 在所有可用的搜索路径中,通过它的相对路径找到资源。
      *
      * The search is performed starting at the last search path, and all the
      * way back to the first, enabling a cascading-type system of overrides for
      * all resources.
+	 * 搜索从最后的搜索路径开始,一直到第一个搜索路径,使一个cascadtype系统能够满足所有资源。
      *
      * @param string $resource
      *
@@ -708,23 +741,27 @@ class PrettyPageHandler extends Handler
     {
         // If the resource was found before, we can speed things up
         // by caching its absolute, resolved path:
+		// 如果之前发现了资源,我们可以通过缓存它的绝对的、解决的路径来加快速度:
         if (isset($this->resourceCache[$resource])) {
             return $this->resourceCache[$resource];
         }
 
         // Search through available search paths, until we find the
         // resource we're after:
+		// 通过可用的搜索路径搜索,直到我们找到/ /资源我们是:
         foreach ($this->searchPaths as $path) {
             $fullPath = $path . "/$resource";
 
             if (is_file($fullPath)) {
                 // Cache the result:
+				// 缓存结果:
                 $this->resourceCache[$resource] = $fullPath;
                 return $fullPath;
             }
         }
 
         // If we got this far, nothing was found.
+		// 如果我们走了这么远,就没有发现什么。
         throw new RuntimeException(
             "Could not find resource '$resource' in any resource paths."
             . "(searched: " . join(", ", $this->searchPaths). ")"
@@ -741,6 +778,7 @@ class PrettyPageHandler extends Handler
         $allPaths = $this->getResourcePaths();
 
         // Compat: return only the first path added
+		// Compat:只返回第一条路径
         return end($allPaths) ?: null;
     }
 
@@ -759,6 +797,7 @@ class PrettyPageHandler extends Handler
 
     /**
      * Return the application paths.
+	 * 返回应用程序路径
      *
      * @return array
      */
@@ -769,6 +808,7 @@ class PrettyPageHandler extends Handler
 
     /**
      * Set the application paths.
+	 * 设置应用程序路径
      *
      * @return void
      */
@@ -793,6 +833,7 @@ class PrettyPageHandler extends Handler
     /**
      * blacklist a sensitive value within one of the superglobal arrays.
      * Alias for the hideSuperglobalKey method.
+	 * 在超级全局数组中的一个敏感值。hideshyperglobalkey方法的别名。
      *
      * @param string $superGlobalName The name of the superglobal array, e.g. '_GET'
      * @param string $key             The key within the superglobal
@@ -821,12 +862,13 @@ class PrettyPageHandler extends Handler
 
     /**
      * Checks all values within the given superGlobal array.
-	 * 检查给定superGlobal数组中的所有值
+	 * 检查给定superGlobal数组中的所有值。
      *
      * Blacklisted values will be replaced by a equal length string containing
      * only '*' characters for string values.
      * Non-string values will be replaced with a fixed asterisk count.
      * We intentionally dont rely on $GLOBALS as it depends on the 'auto_globals_jit' php.ini setting.
+	 * 被黑名单的值将被一个相等的字符串替换,只包含字符串值的字符。
      *
      * @param array|\ArrayAccess  $superGlobal     One of the superglobal arrays
      * @param string $superGlobalName The name of the superglobal array, e.g. '_GET'

@@ -190,6 +190,7 @@ class NormalizerFormatter implements FormatterInterface
                 $value = $data->__toString();
             } else {
                 // the rest is normalized by json encoding and decoding it
+				// 其余部分通过json编码和解码进行规范化
                 /** @var null|scalar|array<array|scalar|null> $value */
                 $value = json_decode($this->toJson($data, true), true);
             }
@@ -276,6 +277,7 @@ class NormalizerFormatter implements FormatterInterface
     {
         // in case the date format isn't custom then we defer to the custom DateTimeImmutable
         // formatting logic, which will pick the right format based on whether useMicroseconds is on
+		// 如果日期格式不是自定义的，我们将采用自定义的 DateTimeImmutable 格式化逻辑，该逻辑会根据 useMicroseconds 参数的设置选择正确的格式。
         if ($this->dateFormat === self::SIMPLE_DATE && $date instanceof DateTimeImmutable) {
             return (string) $date;
         }

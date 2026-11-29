@@ -22,9 +22,10 @@ use Psr\Log\LogLevel;
 
 /**
  * Simple handler wrapper that filters records based on a list of levels
- * 基于级别列表筛选记录的简单处理程序包装器
+ * 基于级别列表筛选记录的简单处理程序包装器。
  *
  * It can be configured with an exact list of levels to allow, or a min/max level.
+ * 它可以配置为允许的级别的精确列表，或最小/最大级别。
  *
  * @author Hennadiy Verkh
  * @author Jordi Boggiano <j.boggiano@seld.be>
@@ -162,9 +163,10 @@ class FilterHandler extends Handler implements ProcessableHandlerInterface, Rese
 
     /**
      * Return the nested handler
-	 * 返回嵌套处理程序
+	 * 返回嵌套处理程序。
      *
      * If the handler was provided as a factory callable, this will trigger the handler's instantiation.
+	 * 如果处理程序是作为工厂可调用对象提供的，这将触发处理程序的。
      *
      * @return HandlerInterface
      *

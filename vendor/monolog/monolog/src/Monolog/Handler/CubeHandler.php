@@ -20,7 +20,7 @@ use Monolog\Utils;
 
 /**
  * Logs to Cube.
- * 写入Cube
+ * 写入Cube。
  *
  * @link https://github.com/square/cube/wiki
  * @author Wan Chen <kami@kamisama.me>

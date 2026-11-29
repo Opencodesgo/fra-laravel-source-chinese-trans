@@ -1,6 +1,6 @@
 <?php
 /**
- * Carbon，异常，异常 
+ * Carbon，异常，Exception 
  */
 
 /**

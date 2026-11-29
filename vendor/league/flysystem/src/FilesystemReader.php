@@ -12,6 +12,7 @@ use DateTimeInterface;
 /**
  * This interface contains everything to read from and inspect
  * a filesystem. All methods containing are non-destructive.
+ * 这个接口包含了从文件系统中读取和检查的所有内容。所有的方法都是无破坏性的。
  *
  * @method string publicUrl(string $path, array $config = []) Will be added in 4.0
  * @method string temporaryUrl(string $path, DateTimeInterface $expiresAt, array $config = []) Will be added in 4.0

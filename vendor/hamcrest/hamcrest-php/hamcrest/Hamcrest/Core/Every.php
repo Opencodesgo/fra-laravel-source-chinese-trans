@@ -47,9 +47,11 @@ class Every extends TypeSafeDiagnosingMatcher
     /**
      * @param Matcher $itemMatcher
      *   A matcher to apply to every element in an array.
+	 * 一种适用于数组中的每一个元素的matcher
      *
      * @return \Hamcrest\Core\Every
      *   Evaluates to TRUE for a collection in which every item matches $itemMatcher
+	 * 对一个集合进行评估,每个项目都与$ itemMatcher相匹配。
      *
      * @factory
      */

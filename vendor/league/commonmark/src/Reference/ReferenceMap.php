@@ -45,8 +45,10 @@ final class ReferenceMap implements ReferenceMapInterface
     public function add(ReferenceInterface $reference): void
     {
         // Normalize the key
+		// 使键规范化
         $key = $this->normalizer->normalize($reference->getLabel());
         // Store the reference
+		// 存储引用
         $this->references[$key] = $reference;
     }
 

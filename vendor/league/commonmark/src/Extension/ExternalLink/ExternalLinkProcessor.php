@@ -49,6 +49,7 @@ final class ExternalLinkProcessor
             $host = \parse_url($link->getUrl(), PHP_URL_HOST);
             if (! \is_string($host)) {
                 // Something is terribly wrong with this URL
+				// 这个URL有严重的问题
                 continue;
             }
 
@@ -59,6 +60,7 @@ final class ExternalLinkProcessor
             }
 
             // Host does not match our list
+			// 主机不符合我们的列表
             $this->markLinkAsExternal($link, $openInNewWindow, $classes);
         }
     }
@@ -95,6 +97,7 @@ final class ExternalLinkProcessor
         }
 
         // No rel attributes? Mark the attribute as 'false' so LinkRenderer doesn't add defaults
+		// 没有rel属性？将属性标记为“false”，这样LinkRenderer就不会添加默认值。
         if (! $link->data->has('attributes/rel')) {
             $link->data->set('attributes/rel', false);
         }

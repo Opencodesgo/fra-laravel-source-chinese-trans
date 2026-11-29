@@ -1,13 +1,13 @@
 <?php
 /**
- * DeepCopy，过滤器，过滤器
+ * DeepCopy，过滤器，Filter
  */
 
 namespace DeepCopy\Filter;
 
 /**
  * Filter to apply to a property while copying an object
- * 筛选器在复制对象时应用于属性
+ * 筛选器在复制对象时应用于属性。
  */
 interface Filter
 {

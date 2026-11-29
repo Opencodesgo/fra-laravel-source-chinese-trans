@@ -20,9 +20,10 @@ use Monolog\Utils;
 
 /**
  * Formats incoming records into an HTML table
- * 将传入的记录格式化为HTML表
+ * 将传入的记录格式化为HTML表。
  *
  * This is especially useful for html email logging
+ * 这对于html电子邮件日志记录特别有用。
  *
  * @author Tiago Brito <tlfbrito@gmail.com>
  */
@@ -30,6 +31,7 @@ class HtmlFormatter extends NormalizerFormatter
 {
     /**
      * Translates Monolog log levels to html color priorities.
+	 * 翻译独白日志级别的html颜色优先级
      *
      * @var array<int, string>
      */

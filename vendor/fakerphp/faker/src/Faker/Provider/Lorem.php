@@ -131,6 +131,7 @@ class Lorem extends Base
 
     /**
      * Generate a single paragraph
+	 * 生成一个段落
      *
      * @example 'Sapiente sunt omnis. Ut pariatur ad autem ducimus et. Voluptas rem voluptas sint modi dolorem amet.'
      *
@@ -155,6 +156,7 @@ class Lorem extends Base
 
     /**
      * Generate an array of paragraphs
+	 * 生成段落数组
      *
      * @example array($paragraph1, $paragraph2, $paragraph3)
      *
@@ -177,6 +179,7 @@ class Lorem extends Base
     /**
      * Generate a text string.
      * Depending on the $maxNbChars, returns a string made of words, sentences, or paragraphs.
+	 * 生成一个文本字符串。根据 $maxNbChars 的值，返回由单词、句子或段落组成的字符串。
      *
      * @example 'Sapiente sunt omnis. Ut pariatur ad autem ducimus et. Voluptas rem voluptas sint modi dolorem amet.'
      *

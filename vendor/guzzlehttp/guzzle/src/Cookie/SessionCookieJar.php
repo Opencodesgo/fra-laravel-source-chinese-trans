@@ -7,7 +7,7 @@ namespace GuzzleHttp\Cookie;
 
 /**
  * Persists cookies in the client session
- * 在客户端会话中持久化cookie
+ * 在客户端会话中持久化cookie。
  */
 class SessionCookieJar extends CookieJar
 {

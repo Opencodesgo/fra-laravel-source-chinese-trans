@@ -149,6 +149,7 @@ class Image
 
 	/**
 	 * Returns RGB color (0..255) and transparency (0..127).
+	 * 返回RGB颜色（0..255）和透明度（0..127）
 	 * @deprecated use ImageColor::rgb()
 	 */
 	public static function rgb(int $red, int $green, int $blue, int $transparency = 0): array
@@ -164,7 +165,7 @@ class Image
 
 	/**
 	 * Reads an image from a file and returns its type in $type.
-	 * 从文件中读取图像并在$type中返回其类型。
+	 * 从文件中读取图像并在$type中返回其类型
 	 * @throws Nette\NotSupportedException if gd extension is not loaded
 	 * @throws UnknownImageFileException if file not found or file type is not known
 	 */
@@ -182,6 +183,7 @@ class Image
 
 	/**
 	 * Reads an image from a string and returns its type in $type.
+	 * 从字符串中读取图像并在$type中返回其类型
 	 * @throws Nette\NotSupportedException if gd extension is not loaded
 	 * @throws ImageException
 	 */
@@ -216,6 +218,7 @@ class Image
 
 	/**
 	 * Creates a new true color image of the given dimensions. The default color is black.
+	 * 创建给定尺寸的新真彩色图像。默认颜色为黑色。
 	 * @param  positive-int  $width
 	 * @param  positive-int  $height
 	 * @throws Nette\NotSupportedException if gd extension is not loaded
@@ -240,6 +243,7 @@ class Image
 
 	/**
 	 * Returns the type of image from file.
+	 * 从文件返回图像的类型
 	 * @return ImageType::*|null
 	 */
 	public static function detectTypeFromFile(string $file, &$width = null, &$height = null): ?int
@@ -251,6 +255,7 @@ class Image
 
 	/**
 	 * Returns the type of image from string.
+	 * 从字符串返回图像的类型
 	 * @return ImageType::*|null
 	 */
 	public static function detectTypeFromString(string $s, &$width = null, &$height = null): ?int
@@ -262,6 +267,7 @@ class Image
 
 	/**
 	 * Returns the file extension for the given image type.
+	 * 返回给定图像类型的文件扩展名
 	 * @param  ImageType::*  $type
 	 * @return value-of<self::Formats>
 	 */
@@ -277,6 +283,7 @@ class Image
 
 	/**
 	 * Returns the image type for given file extension.
+	 * 返回给定文件扩展名的图像类型
 	 * @return ImageType::*
 	 */
 	public static function extensionToType(string $extension): int
@@ -293,6 +300,7 @@ class Image
 
 	/**
 	 * Returns the mime type for the given image type.
+	 * 返回给定图像类型的mime类型
 	 * @param  ImageType::*  $type
 	 */
 	public static function typeToMimeType(int $type): string
@@ -337,6 +345,7 @@ class Image
 
 	/**
 	 * Wraps GD image.
+	 * 包装GD图像
 	 */
 	public function __construct(\GdImage $image)
 	{
@@ -347,6 +356,7 @@ class Image
 
 	/**
 	 * Returns image width.
+	 * 返回图像宽度
 	 * @return positive-int
 	 */
 	public function getWidth(): int
@@ -357,6 +367,7 @@ class Image
 
 	/**
 	 * Returns image height.
+	 * 返回图像高度
 	 * @return positive-int
 	 */
 	public function getHeight(): int
@@ -367,6 +378,7 @@ class Image
 
 	/**
 	 * Sets image resource.
+	 * 设置图像资源
 	 */
 	protected function setImageResource(\GdImage $image): static
 	{
@@ -377,6 +389,7 @@ class Image
 
 	/**
 	 * Returns image GD resource.
+	 * 返回图像GD资源
 	 */
 	public function getImageResource(): \GdImage
 	{
@@ -386,6 +399,7 @@ class Image
 
 	/**
 	 * Scales an image. Width and height accept pixels or percent.
+	 * 缩放图像。宽度和高度接受像素或百分比。
 	 * @param  int-mask-of<self::OrSmaller|self::OrBigger|self::Stretch|self::Cover|self::ShrinkOnly>  $mode
 	 */
 	public function resize(int|string|null $width, int|string|null $height, int $mode = self::OrSmaller): static
@@ -423,6 +437,7 @@ class Image
 
 	/**
 	 * Calculates dimensions of resized image. Width and height accept pixels or percent.
+	 * 计算调整大小的图像的尺寸。宽度和高度接受像素或百分比。
 	 * @param  int-mask-of<self::OrSmaller|self::OrBigger|self::Stretch|self::Cover|self::ShrinkOnly>  $mode
 	 */
 	public static function calculateSize(
@@ -491,6 +506,7 @@ class Image
 
 	/**
 	 * Crops image. Arguments accepts pixels or percent.
+	 * 作物的形象。参数接受像素或百分比。
 	 */
 	public function crop(int|string $left, int|string $top, int|string $width, int|string $height): static
 	{
@@ -511,6 +527,7 @@ class Image
 
 	/**
 	 * Calculates dimensions of cutout in image. Arguments accepts pixels or percent.
+	 * 计算图像中切口的尺寸。参数接受像素或百分比。
 	 */
 	public static function calculateCutout(
 		int $srcWidth,
@@ -555,6 +572,7 @@ class Image
 
 	/**
 	 * Sharpens image a little bit.
+	 * 稍微锐化图像
 	 */
 	public function sharpen(): static
 	{
@@ -569,6 +587,7 @@ class Image
 
 	/**
 	 * Puts another image into this image. Left and top accepts pixels or percent.
+	 * 把另一个图像放到这个图像中。Left and top接受像素或百分比。
 	 * @param  int<0, 100>  $opacity 0..100
 	 */
 	public function place(self $image, int|string $left = 0, int|string $top = 0, int $opacity = 100): static
@@ -631,6 +650,7 @@ class Image
 
 	/**
 	 * Calculates the bounding box for a TrueType text. Returns keys left, top, width and height.
+	 * 计算一个TrueType文本的边界框。返回键left， top， width和height。
 	 */
 	public static function calculateTextBox(
 		string $text,
@@ -653,6 +673,7 @@ class Image
 
 	/**
 	 * Draw a rectangle.
+	 * 画个矩形
 	 */
 	public function rectangleWH(int $x, int $y, int $width, int $height, ImageColor $color): void
 	{
@@ -664,6 +685,7 @@ class Image
 
 	/**
 	 * Draw a filled rectangle.
+	 * 画一个填充的矩形
 	 */
 	public function filledRectangleWH(int $x, int $y, int $width, int $height, ImageColor $color): void
 	{
@@ -699,6 +721,7 @@ class Image
 
 	/**
 	 * Outputs image to string.
+	 * 将图像输出到字符串
 	 */
 	public function __toString(): string
 	{
@@ -720,6 +743,7 @@ class Image
 
 	/**
 	 * Outputs image to browser or file.
+	 * 输出图像到浏览器或文件
 	 * @param  ImageType::*  $type
 	 * @throws ImageException
 	 */
@@ -751,6 +775,7 @@ class Image
 
 	/**
 	 * Call to undefined method.
+	 * 调用未定义的方法
 	 * @throws Nette\MemberAccessException
 	 */
 	public function __call(string $name, array $args): mixed

@@ -19,10 +19,11 @@ use InvalidArgumentException;
 
 /**
  * Monolog log registry
- * Monolog 日志注册表
+ * Monolog 日志注册表。
  *
  * Allows to get `Logger` instances in the global scope
  * via static method calls on this class.
+ * 通过调用此类的静态方法，可在全局作用域中获取 `Logger` 实例。
  *
  * <code>
  * $application = new Monolog\Logger('application');

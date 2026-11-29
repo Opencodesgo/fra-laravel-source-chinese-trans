@@ -19,6 +19,7 @@ if (!class_exists(LazyTranslator::class, false)) {
     {
         /**
          * Returns the translation.
+		 * 返回翻译
          *
          * @param string|null $id
          * @param array       $parameters

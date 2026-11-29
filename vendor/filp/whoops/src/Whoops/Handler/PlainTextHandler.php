@@ -20,6 +20,7 @@ use Whoops\Exception\Frame;
 * Handler outputing plaintext error messages. Can be used
 * directly, or will be instantiated automagically by Whoops\Run
 * if passed to Run::pushHandler
+* 处理程序输出明文错误消息。可以直接使用,或者将自动实例化,如果传递运行:pushHandler。
 */
 class PlainTextHandler extends Handler
 {
@@ -62,6 +63,7 @@ class PlainTextHandler extends Handler
 
     /**
      * Constructor.
+	 * 构造函数
      * @throws InvalidArgumentException     If argument is not null or a LoggerInterface
      * @param  \Psr\Log\LoggerInterface|null $logger
      */
@@ -72,6 +74,7 @@ class PlainTextHandler extends Handler
 
     /**
      * Set the output logger interface.
+	 * 设置输出记录器接口
      * @throws InvalidArgumentException     If argument is not null or a LoggerInterface
      * @param  \Psr\Log\LoggerInterface|null $logger
      */
@@ -112,6 +115,7 @@ class PlainTextHandler extends Handler
 
     /**
      * Add error trace to output.
+	 * 将错误跟踪添加到输出
      * @param  bool|null  $addTraceToOutput
      * @return bool|static
      */
@@ -127,6 +131,7 @@ class PlainTextHandler extends Handler
 
     /**
      * Add previous exceptions to output.
+	 * 将以前的异常添加到输出中
      * @param  bool|null $addPreviousToOutput
      * @return bool|static
      */
@@ -143,6 +148,7 @@ class PlainTextHandler extends Handler
     /**
      * Add error trace function arguments to output.
      * Set to True for all frame args, or integer for the n first frame args.
+	 * 安全+可缓存，允许一切。对所有帧参数设置为True，或对第n个帧参数设置为整数。
      * @param  bool|integer|null $addTraceFunctionArgsToOutput
      * @return static|bool|integer
      */
@@ -164,6 +170,7 @@ class PlainTextHandler extends Handler
      * Set the size limit in bytes of frame arguments var_dump output.
      * If the limit is reached, the var_dump output is discarded.
      * Prevent memory limit errors.
+	 * 设置 var_dump 输出中帧参数的字节大小限制。如果达到限制，var_dump 输出将被丢弃，以防止内存限制错误。
      * @param int $traceFunctionArgsOutputLimit
      * @return static
      */
@@ -175,6 +182,7 @@ class PlainTextHandler extends Handler
 
     /**
      * Create plain text response and return it as a string
+	 * 创建纯文本响应并将其作为字符串返回
      * @return string
      */
     public function generateResponse()
@@ -198,6 +206,7 @@ class PlainTextHandler extends Handler
      * Get the size limit in bytes of frame arguments var_dump output.
      * If the limit is reached, the var_dump output is discarded.
      * Prevent memory limit errors.
+	 * 获取 var_dump 输出中帧参数的字节大小限制。如果达到限制，var_dump 输出将被丢弃，以防止内存限制错误。
      * @return integer
      */
     public function getTraceFunctionArgsOutputLimit()
@@ -207,6 +216,7 @@ class PlainTextHandler extends Handler
 
     /**
      * Only output to logger.
+	 * 只输出到记录器
      * @param  bool|null $loggerOnly
      * @return static|bool
      */
@@ -222,6 +232,7 @@ class PlainTextHandler extends Handler
 
     /**
      * Test if handler can output to stdout.
+	 * 测试如果处理程序可以输出到stdout
      * @return bool
      */
     private function canOutput()
@@ -264,6 +275,7 @@ class PlainTextHandler extends Handler
 
     /**
      * Dump variable.
+	 * 转储变量
      *
      * @param mixed $var
      * @return void
@@ -279,6 +291,7 @@ class PlainTextHandler extends Handler
 
     /**
      * Get the exception trace as plain text.
+	 * 将异常跟踪作为纯文本
      * @return string
      */
     private function getTraceOutput()
@@ -320,6 +333,7 @@ class PlainTextHandler extends Handler
 
     /**
      * Get the exception as plain text.
+	 * 以纯文本为例
      * @param \Throwable $exception
      * @return string
      */

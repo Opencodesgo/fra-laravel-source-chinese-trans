@@ -51,16 +51,19 @@ final class TableOfContentsBuilder implements ConfigurationAwareInterface
         $toc = $generator->generate($document);
         if ($toc === null) {
             // No linkable headers exist, so no TOC could be generated
+			// 没有可链接的标题,所以不能生成TOC。
             return;
         }
 
         // Add custom CSS class(es), if defined
+		// 添加自定义CSS类(es),如定义。
         $class = $this->config->get('table_of_contents/html_class');
         if ($class !== null) {
             $toc->data->append('attributes/class', $class);
         }
 
         // Add the TOC to the Document
+		// 将TOC添加到文档中
         $position = $this->config->get('table_of_contents/position');
         if ($position === self::POSITION_TOP) {
             $document->prependChild($toc);

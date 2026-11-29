@@ -1,6 +1,6 @@
 <?php
 /**
- * DeepCopy，匹配程序，匹配程序
+ * DeepCopy，匹配程序，Matcher
  */
 
 namespace DeepCopy\Matcher;

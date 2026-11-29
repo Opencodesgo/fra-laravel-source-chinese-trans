@@ -23,6 +23,7 @@ use Psr\Log\LogLevel;
  * based on level per channel. e.g. trigger activation on level 'ERROR' by default, except
  * for records of the 'sql' channel; those should trigger activation on level 'WARN'.
  * 基于通道和错误水平的独白激活策略。
+ * 允许根据每个通道的级别触发激活。例如，默认情况下在“ERROR”级别时触发激活，但“sql”通道的记录应以“WARN”级别触发激活。
  *
  * Example:
  *

@@ -20,7 +20,7 @@ use Monolog\Formatter\LineFormatter;
 
 /**
  * NativeMailerHandler uses the mail() function to send the emails
- * nativeemailerhandler使用mail（）函数发送电子邮件
+ * nativeemailerhandler使用mail()函数发送电子邮件。
  *
  * @author Christophe Coevoet <stof@notk.org>
  * @author Mark Garrett <mark@moderndeveloperllc.com>

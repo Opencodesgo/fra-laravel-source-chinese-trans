@@ -20,10 +20,11 @@ use Psr\Log\LogLevel;
 
 /**
  * Blackhole
- * 黑洞
+ * 黑洞。
  *
  * Any record it can handle will be thrown away. This can be used
  * to put on top of an existing stack to override it temporarily.
+ * 任何它能处理的记录都将被丢弃。这可用于覆盖在现有堆栈之上，以临时覆盖它。
  *
  * @author Jordi Boggiano <j.boggiano@seld.be>
  *

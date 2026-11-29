@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 
 /**
- * Monolog，处理器，抽象处理处理器
+ * Monolog，处理器，抽象进程处理器
  */
 
 /*

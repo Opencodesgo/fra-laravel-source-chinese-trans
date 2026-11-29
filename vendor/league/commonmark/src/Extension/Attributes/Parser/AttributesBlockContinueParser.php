@@ -56,21 +56,25 @@ final class AttributesBlockContinueParser extends AbstractBlockContinueParser
         $cursor->advanceToNextNonSpaceOrTab();
 
         // Does this next line also have attributes?
+		// 下一行也有属性吗?
         $attributes = AttributesHelper::parseAttributes($cursor);
         $cursor->advanceToNextNonSpaceOrTab();
         if ($cursor->isAtEnd() && $attributes !== []) {
             // It does! Merge them into what we parsed previously
+			// 确实如此!把它们合并到我们之前讲的内容中。
             $this->block->setAttributes(AttributesHelper::mergeAttributes(
                 $this->block->getAttributes(),
                 $attributes
             ));
 
             // Tell the core parser we've consumed everything
+			// 告诉核心解析器我们已经消耗了所有的东西
             return BlockContinue::at($cursor);
         }
 
         // Okay, so there are no attributes on the next line
         // If this next line is blank we know we can't target the next node, it must be a previous one
+		// 好的,如果下一行没有属性,如果下一行是空的,我们知道我们不能攻击下一个节点,它必须是前面的一个。
         if ($cursor->isBlank()) {
             $this->block->setTarget(Attributes::TARGET_PREVIOUS);
         }
@@ -82,6 +86,7 @@ final class AttributesBlockContinueParser extends AbstractBlockContinueParser
     {
         // Attributes appearing at the very end of the document won't have any last lines to check
         // so we can make that determination here
+		// 在文档的最后出现的属性不会有最后一行来检查,这样我们就可以在这里做出决定。
         if (! $this->hasSubsequentLine) {
             $this->block->setTarget(Attributes::TARGET_PREVIOUS);
         }

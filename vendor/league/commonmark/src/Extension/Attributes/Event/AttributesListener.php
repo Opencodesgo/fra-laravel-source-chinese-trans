@@ -120,6 +120,7 @@ final class AttributesListener
 
     /**
      * Get any previous block (sibling or parent) this might apply to
+	 * 获取任何可能应用于之前的块(兄弟姐妹或父块)
      */
     private static function getPrevious(?Node $node = null): ?Node
     {
@@ -138,6 +139,7 @@ final class AttributesListener
 
     /**
      * Get any previous block (sibling or parent) this might apply to
+	 * 获取任何可能应用于之前的块(兄弟姐妹或父块)
      */
     private static function getNext(?Node $node = null): ?Node
     {

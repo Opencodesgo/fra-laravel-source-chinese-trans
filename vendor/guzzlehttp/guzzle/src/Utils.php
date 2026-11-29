@@ -16,7 +16,7 @@ final class Utils
 {
     /**
      * Debug function used to describe the provided value type and class.
-	 * 用于描述所提供的值类型和类的调试函数。
+	 * 用于描述所提供的值类型和类的调试函数
      *
      * @param mixed $input
      *
@@ -134,6 +134,8 @@ final class Utils
      * bundles found on Red Hat, CentOS, Fedora, Ubuntu, Debian, FreeBSD, OS X
      * and Windows are checked. If any of these file locations are found on
      * disk, they will be utilized.
+	 * 首先检查 php.ini 中的 openssl.cafile 和 curl.cainfo 设置。
+	 * 如果这些设置未配置，则会检查 Red Hat、CentOS、Fedora、Ubuntu、Debian、FreeBSD、OS X 和 Windows 等系统中常见的证书包存放位置。如果在磁盘上找到任何这些文件位置，就会使用它们。
      *
      * Note: the result of this function is cached for subsequent calls.
      *
@@ -200,6 +202,7 @@ EOT
     /**
      * Creates an associative array of lowercase header names to the actual
      * header casing.
+	 * 在实际的头框中创建一个小写头名的关联数组
      */
     public static function normalizeHeaderKeys(array $headers): array
     {
@@ -213,6 +216,7 @@ EOT
 
     /**
      * Returns true if the provided host matches any of the no proxy areas.
+	 * 如果提供的主机与任何没有代理区域匹配,返回true。
      *
      * This method will strip a port from the host if it is present. Each pattern
      * can be matched with an exact match (e.g., "foo.com" == "foo.com") or a
@@ -241,12 +245,14 @@ EOT
 
         foreach ($noProxyArray as $area) {
             // Always match on wildcards.
+			// 总是在通配符上匹配
             if ($area === '*') {
                 return true;
             }
 
             if (empty($area)) {
                 // Don't match on empty values.
+				// 不要在空值上匹配
                 continue;
             }
 
@@ -317,6 +323,7 @@ EOT
     /**
      * Wrapper for the hrtime() or microtime() functions
      * (depending on the PHP version, one of the two is used)
+	 * 对hrtime()或微时间()函数的包装(取决于PHP版本,其中一个是使用的)
      *
      * @return float UNIX timestamp
      *
@@ -359,6 +366,7 @@ EOT
             }
             if ($uri->getHost() !== $asciiHost) {
                 // Replace URI only if the ASCII version is different
+				// 只有当ASCII版本不同时才替换URI
                 $uri = $uri->withHost($asciiHost);
             }
         }

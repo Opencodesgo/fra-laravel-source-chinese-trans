@@ -17,7 +17,7 @@ namespace Monolog\Handler;
 
 /**
  * Interface that all Monolog Handlers must implement
- * 所有Monolog处理程序必须实现的接口
+ * 所有Monolog处理程序必须实现的接口。
  *
  * @author Jordi Boggiano <j.boggiano@seld.be>
  *
@@ -31,6 +31,7 @@ interface HandlerInterface
 	 * 检查给定的记录是否将由此处理程序处理。
      *
      * This is mostly done for performance reasons, to avoid calling processors for nothing.
+	 * 这样做主要是出于性能原因，以避免无缘无故地调用处理器。
      *
      * Handlers should still check the record levels within handle(), returning false in isHandling()
      * is no guarantee that handle() will not be called, and isHandling() might not be called
@@ -50,6 +51,7 @@ interface HandlerInterface
      *
      * All records may be passed to this method, and the handler should discard
      * those that it does not want to handle.
+	 * 所有记录都可以传递给此方法，处理程序应丢弃自己不需要处理的记录。
      *
      * The return value of this function controls the bubbling process of the handler stack.
      * Unless the bubbling is interrupted (by returning true), the Logger class will keep on
@@ -65,7 +67,7 @@ interface HandlerInterface
 
     /**
      * Handles a set of records at once.
-	 * 一次处理一组记录。
+	 * 一次处理一组记录
      *
      * @param array $records The records to handle (an array of record arrays)
      *
@@ -78,6 +80,7 @@ interface HandlerInterface
 	 * 关闭处理程序。
      *
      * Ends a log cycle and frees all resources used by the handler.
+	 * 结束日志周期并释放处理程序使用的所有资源。
      *
      * Closing a Handler means flushing all buffers and freeing any open resources/handles.
      *

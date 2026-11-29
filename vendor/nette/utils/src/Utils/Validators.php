@@ -18,7 +18,7 @@ use function array_key_exists, class_exists, explode, gettype, interface_exists,
 
 /**
  * Validation utilities.
- * 验证工具
+ * 验证工具。
  */
 class Validators
 {
@@ -33,6 +33,7 @@ class Validators
 	/** @var array<string,?callable> */
 	protected static $validators = [
 		// PHP types
+		// PHP类型
 		'array' => 'is_array',
 		'bool' => 'is_bool',
 		'boolean' => 'is_bool',
@@ -46,6 +47,7 @@ class Validators
 		'string' => 'is_string',
 
 		// pseudo-types
+		// 伪类型
 		'callable' => [self::class, 'isCallable'],
 		'iterable' => 'is_iterable',
 		'list' => [Arrays::class, 'isList'],
@@ -56,6 +58,7 @@ class Validators
 		'numericint' => [self::class, 'isNumericInt'],
 
 		// string patterns
+		// 字符串匹配模式
 		'alnum' => 'ctype_alnum',
 		'alpha' => 'ctype_alpha',
 		'digit' => 'ctype_digit',
@@ -67,12 +70,14 @@ class Validators
 		'xdigit' => 'ctype_xdigit',
 
 		// syntax validation
+		// 语法检查
 		'email' => [self::class, 'isEmail'],
 		'identifier' => [self::class, 'isPhpIdentifier'],
 		'uri' => [self::class, 'isUri'],
 		'url' => [self::class, 'isUrl'],
 
 		// environment validation
+		// 环境验证
 		'class' => 'class_exists',
 		'interface' => 'interface_exists',
 		'directory' => 'is_dir',
@@ -98,7 +103,7 @@ class Validators
 
 	/**
 	 * Verifies that the value is of expected types separated by pipe.
-	 * 验证该值是否为按管道分隔的预期类型。
+	 * 验证该值是否为按管道分隔的预期类型
 	 * @throws AssertionException
 	 */
 	public static function assert(mixed $value, string $expected, string $label = 'variable'): void
@@ -221,6 +226,7 @@ class Validators
 
 	/**
 	 * Checks if the value is an integer or a float.
+	 * 检查值是整数还是浮点数
 	 * @return ($value is int|float ? true : false)
 	 */
 	public static function isNumber(mixed $value): bool
@@ -231,6 +237,7 @@ class Validators
 
 	/**
 	 * Checks if the value is an integer or a integer written in a string.
+	 * 检查值是整数还是写入字符串的整数
 	 * @return ($value is non-empty-string ? bool : ($value is int ? true : false))
 	 */
 	public static function isNumericInt(mixed $value): bool
@@ -241,6 +248,7 @@ class Validators
 
 	/**
 	 * Checks if the value is a number or a number written in a string.
+	 * 检查值是数字还是写入字符串的数字
 	 * @return ($value is non-empty-string ? bool : ($value is int|float ? true : false))
 	 */
 	public static function isNumeric(mixed $value): bool
@@ -271,6 +279,7 @@ class Validators
 
 	/**
 	 * Checks if the value is 0, '', false or null.
+	 * 检查值是否为0，"，false或null。
 	 * @return ($value is 0|''|false|null ? true : false)
 	 */
 	public static function isNone(mixed $value): bool
@@ -301,6 +310,7 @@ class Validators
 	/**
 	 * Checks if the value is in the given range [min, max], where the upper or lower limit can be omitted (null).
 	 * Numbers, strings and DateTime objects can be compared.
+	 * 检查值是否在指定范围 [min, max] 内，其中上限或下限可省略（null）。数字、字符串和 DateTime 对象均可进行比较。
 	 */
 	public static function isInRange(mixed $value, array $range): bool
 	{
@@ -370,6 +380,7 @@ class Validators
 
 	/**
 	 * Checks if the value is a valid URI address, that is, actually a string beginning with a syntactically valid schema.
+	 * 检查该值是否是一个有效的URI地址，也就是说，实际上是一个以语法上有效的模式开头的字符串。
 	 */
 	public static function isUri(string $value): bool
 	{
@@ -379,6 +390,7 @@ class Validators
 
 	/**
 	 * Checks whether the input is a class, interface or trait.
+	 * 检查输入是否是类、接口或trait。
 	 * @deprecated
 	 */
 	public static function isType(string $type): bool
@@ -389,6 +401,7 @@ class Validators
 
 	/**
 	 * Checks whether the input is a valid PHP identifier.
+	 * 检查输入是否是有效的PHP标识
 	 */
 	public static function isPhpIdentifier(string $value): bool
 	{
@@ -398,6 +411,7 @@ class Validators
 
 	/**
 	 * Determines if type is PHP built-in type. Otherwise, it is the class name.
+	 * 确定type是否为PHP内置类型。否则，它就是类名。
 	 */
 	public static function isBuiltinType(string $type): bool
 	{
@@ -407,7 +421,7 @@ class Validators
 
 	/**
 	 * Determines if type is special class name self/parent/static.
-	 * 确定类型是否为特殊类名self/parent/static。
+	 * 确定类型是否为特殊类名self/parent/static
 	 */
 	public static function isClassKeyword(string $name): bool
 	{
@@ -417,7 +431,7 @@ class Validators
 
 	/**
 	 * Checks whether the given type declaration is syntactically valid.
-	 * 检查给定的类型声明在语法上是否有效。
+	 * 检查给定的类型声明在语法上是否有效
 	 */
 	public static function isTypeDeclaration(string $type): bool
 	{

@@ -20,7 +20,7 @@ use League\CommonMark\Exception\IOException;
 
 /**
  * Reads in a CommonMark spec document and extracts the input/output examples for testing against them
- * 读取CommonMark规范文档并提取输入/输出示例以进行测试
+ * 读取CommonMark规范文档并提取输入/输出示例以进行测试。
  */
 final class SpecReader
 {
@@ -34,6 +34,7 @@ final class SpecReader
     public static function read(string $data): iterable
     {
         // Normalize newlines for platform independence
+		// 标准化换行以实现平台独立性
         $data = \preg_replace('/\r\n?/', "\n", $data);
         \assert($data !== null);
         $data = \preg_replace('/<!-- END TESTS -->.*$/', '', $data);

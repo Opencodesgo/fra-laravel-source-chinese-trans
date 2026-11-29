@@ -42,6 +42,7 @@ final class DescriptionStartParser implements BlockStartParserInterface
 
         if ($terms !== null && $terms !== '') {
             // New description; tight; term(s) sitting in pending block that we will replace
+			// 新描述;紧密;术语(s)坐在等待的街区,我们将取代。
             return BlockStart::of(...[new DescriptionListContinueParser()], ...self::splitTerms($terms), ...[new DescriptionContinueParser(true, $cursor->getPosition())])
                 ->at($cursor)
                 ->replaceActiveBlockParser();
@@ -49,15 +50,18 @@ final class DescriptionStartParser implements BlockStartParserInterface
 
         if ($activeBlock instanceof Paragraph && $activeBlock->parent() instanceof Description) {
             // Additional description in the same list as the parent description
+			// 与父描述相同列表中的附加描述
             return BlockStart::of(new DescriptionContinueParser(true, $cursor->getPosition()))->at($cursor);
         }
 
         if ($activeBlock->lastChild() instanceof Paragraph) {
             // New description; loose; term(s) sitting in previous closed paragraph block
+			// 新的描述;宽松的;位于前一个封闭段落块中的术语。
             return BlockStart::of(new DescriptionContinueParser(false, $cursor->getPosition()))->at($cursor);
         }
 
         // No preceding terms
+		// 无前项
         return BlockStart::none();
     }
 

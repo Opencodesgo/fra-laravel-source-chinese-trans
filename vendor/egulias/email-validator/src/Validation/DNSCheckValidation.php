@@ -25,6 +25,7 @@ class DNSCheckValidation implements EmailValidation
      */
     public const RESERVED_DNS_TOP_LEVEL_NAMES = [
         // Reserved Top Level DNS Names
+		// 保留顶级DNS名称
         'test',
         'example',
         'invalid',
@@ -82,6 +83,7 @@ class DNSCheckValidation implements EmailValidation
         $host = $email;
 
         // Arguable pattern to extract the domain. Not aiming to validate the domain nor the email
+		// 有争议的模式来提取域。不瞄准域名和电子邮件。
         if (false !== $lastAtPos = strrpos($email, '@')) {
             $host = substr($email, $lastAtPos + 1);
         }
@@ -168,6 +170,7 @@ class DNSCheckValidation implements EmailValidation
         }
 
         // No MX, A or AAAA DNS records
+		// 无MX, A or AAAA DNS记录。
         if ($dnsRecords === []) {
             $this->error = new InvalidEmail(new ReasonNoDNSRecord(), '');
             return false;

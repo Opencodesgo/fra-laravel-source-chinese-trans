@@ -19,9 +19,11 @@ class Uuid extends Base
     {
         // fix for compatibility with 32bit architecture; each mt_rand call is restricted to 32bit
         // two such calls will cause 64bits of randomness regardless of architecture
+		// 修复与32位架构的兼容性问题；每次mt_rand调用都被限制在32位范围内，因此无论架构如何，两次此类调用都会产生64位的随机数。
         $seed = self::numberBetween(0, 2147483647) . '#' . self::numberBetween(0, 2147483647);
 
         // Hash the seed and convert to a byte array
+		// 散列种子并转换为字节数组
         $val = md5($seed, true);
         $byte = array_values(unpack('C16', $val));
 
@@ -45,6 +47,7 @@ class Uuid extends Base
         $tHi |= (3 << 12);
 
         // cast to string
+		// 强制转换成字符串
         return sprintf(
             '%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x',
             $tLo,

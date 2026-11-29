@@ -23,7 +23,7 @@ use CurlHandle;
 
 /**
  * Sends errors to Loggly.
- * 将错误发送给Loggly
+ * 将错误发送给Loggly。
  *
  * @author Przemek Sobstel <przemek@sobstel.org>
  * @author Adam Pancutt <adam@pancutt.com>
@@ -37,7 +37,7 @@ class LogglyHandler extends AbstractProcessingHandler
 
     /**
      * Caches the curl handlers for every given endpoint.
-	 * 缓存每个给定端点的curl处理程序。
+	 * 缓存每个给定端点的curl处理程序
      *
      * @var resource[]|CurlHandle[]
      */

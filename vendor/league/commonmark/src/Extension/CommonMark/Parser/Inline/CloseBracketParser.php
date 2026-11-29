@@ -1,6 +1,6 @@
 <?php
 /**
- * League，CommonMark，扩展，共同标记，Parser，行内，右括号解析器
+ * League，CommonMark，扩展，共同标记，Parser，行内，右方括号解析器
  */
 
 declare(strict_types=1);
@@ -50,6 +50,7 @@ final class CloseBracketParser implements InlineParserInterface, EnvironmentAwar
     public function parse(InlineParserContext $inlineContext): bool
     {
         // Look through stack of delimiters for a [ or !
+		// 看一堆分隔符(或!
         $opener = $inlineContext->getDelimiterStack()->getLastBracket();
         if ($opener === null) {
             return false;
@@ -57,6 +58,7 @@ final class CloseBracketParser implements InlineParserInterface, EnvironmentAwar
 
         if (! $opener->isImage() && ! $opener->isActive()) {
             // no matched opener; remove from stack
+			// 没有匹配的开瓶器；从堆栈中移除。
             $inlineContext->getDelimiterStack()->removeBracket();
 
             return false;
@@ -70,6 +72,7 @@ final class CloseBracketParser implements InlineParserInterface, EnvironmentAwar
         $cursor->advanceBy(1);
 
         // Check to see if we have a link/image
+		// 检查我们是否有链接/图像
 
         // Inline link?
         if ($result = $this->tryParseInlineLinkAndTitle($cursor)) {
@@ -79,6 +82,7 @@ final class CloseBracketParser implements InlineParserInterface, EnvironmentAwar
             $link      = ['url' => $link->getDestination(), 'title' => $link->getTitle()];
         } else {
             // No match; remove this opener from stack
+			// 不匹配;从堆栈中删除这个开瓶器。
             $inlineContext->getDelimiterStack()->removeBracket();
             $cursor->restoreState($previousState);
 
@@ -90,6 +94,7 @@ final class CloseBracketParser implements InlineParserInterface, EnvironmentAwar
         while (($label = $inline->next()) !== null) {
             // Is there a Mention or Link contained within this link?
             // CommonMark does not allow nested links, so we'll restore the original text.
+			// 此链接中是否包含提及或链接？CommonMark 不支持嵌套链接，因此我们将恢复原始文本。
             if ($label instanceof Mention) {
                 $label->replaceWith($replacement = new Text($label->getPrefix() . $label->getIdentifier()));
                 $inline->appendChild($replacement);
@@ -105,6 +110,7 @@ final class CloseBracketParser implements InlineParserInterface, EnvironmentAwar
         }
 
         // Process delimiters such as emphasis inside link/image
+		// 处理分隔符，如链接/图像中的强调符。
         $delimiterStack = $inlineContext->getDelimiterStack();
         $stackBottom    = $opener->getPosition();
         $delimiterStack->processDelimiters($stackBottom, $this->environment->getDelimiterProcessors());
@@ -112,10 +118,12 @@ final class CloseBracketParser implements InlineParserInterface, EnvironmentAwar
         $delimiterStack->removeAll($stackBottom);
 
         // Merge any adjacent Text nodes together
+		// 将任何相邻的文本节点合并在一起
         AdjacentTextMerger::mergeChildNodes($inline);
 
         // processEmphasis will remove this and later delimiters.
         // Now, for a link, we also remove earlier link openers (no links in links)
+		// processEmphasis 将移除此内容以及后续的分隔符。现在，对于链接，我们也会移除之前的链接开启符（即在链接中没有链接的情况）。
         if (! $opener->isImage()) {
             $inlineContext->getDelimiterStack()->deactivateLinkOpeners();
         }
@@ -150,6 +158,7 @@ final class CloseBracketParser implements InlineParserInterface, EnvironmentAwar
         $cursor->advanceToNextNonSpaceOrNewline();
         $previousCharacter = $cursor->peek(-1);
         // We know from previous lines that we've advanced at least one space so far, so this next call should never be null
+		// 从前面的行中我们知道，到目前为止，我们已经前进了至少一个空格，所以下一个调用不应该为空。
         \assert(\is_string($previousCharacter));
 
         $title = '';
@@ -182,6 +191,8 @@ final class CloseBracketParser implements InlineParserInterface, EnvironmentAwar
         } elseif (! $opener->hasNext()) {
             // Empty or missing second label means to use the first label as the reference.
             // The reference must not contain a bracket. If we know there's a bracket, we don't even bother checking it.
+			// 第二个标签为空或缺失意味着使用第一个标签作为引用。
+			// 引用不能包含括号。如果我们知道有一个括号，我们甚至不用检查它。
             $start  = $opener->getPosition();
             $length = $startPos - $start;
         } else {
@@ -194,6 +205,7 @@ final class CloseBracketParser implements InlineParserInterface, EnvironmentAwar
 
         if ($n === 0) {
             // If shortcut reference link, rewind before spaces we skipped
+			// 如果是快捷引用链接，请在跳过的空格前倒带。
             $cursor->restoreState($savePos);
         }
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * League，CommonMark，扩展，共同标记，节点，行内，抽象 Web资源
+ * League，CommonMark，扩展，共同标记，节点，行内，Link
  */
 
 declare(strict_types=1);

@@ -29,16 +29,19 @@ interface NumberExtension extends Extension
 
     /**
      * Generates a random digit, which cannot be $except
+	 * 生成一个随机数字，该数字不能是$except。
      */
     public function randomDigitNot(int $except): int;
 
     /**
      * Returns a random number between 1 and 9
+	 * 返回1到9之间的随机数
      */
     public function randomDigitNotZero(): int;
 
     /**
      * Return a random float number
+	 * 返回一个随机浮点数
      *
      * @example 48.8932
      */

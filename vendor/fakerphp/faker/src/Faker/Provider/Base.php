@@ -1,6 +1,6 @@
 <?php
 /**
- * Faker，提供者，底座
+ * Faker，提供者，基础
  */
 
 namespace Faker\Provider;
@@ -51,6 +51,7 @@ class Base
 
     /**
      * Generates a random digit, which cannot be $except
+	 * 生成一个随机数字，该数字不能是$except。
      *
      * @param int $except
      *
@@ -69,6 +70,7 @@ class Base
 
     /**
      * Returns a random integer with 0 to $nbDigits digits.
+	 * 返回一个从0到$nbDigits的随机整数。
      *
      * The maximum value returned is mt_getrandmax()
      *
@@ -103,6 +105,7 @@ class Base
 
     /**
      * Return a random float number
+	 * 返回一个随机浮点数
      *
      * @param int       $nbMaxDecimals
      * @param float|int $min
@@ -137,6 +140,7 @@ class Base
 
     /**
      * Returns a random number between $int1 and $int2 (any order)
+	 * 返回$int1和$int2之间的随机数（任意顺序）
      *
      * @param int $int1 default to 0
      * @param int $int2 defaults to 32 bit max integer, ie 2147483647
@@ -155,6 +159,7 @@ class Base
 
     /**
      * Returns the passed value
+	 * 返回传递的值
      */
     public static function passthrough($value)
     {
@@ -163,6 +168,7 @@ class Base
 
     /**
      * Returns a random letter from a to z
+	 * 从a到z返回一个随机的字母
      *
      * @return string
      */
@@ -173,6 +179,7 @@ class Base
 
     /**
      * Returns a random ASCII character (excluding accents and special chars)
+	 * 返回一个随机的ASCII字符（不包括重音和特殊字符）
      *
      * @return string
      */
@@ -183,6 +190,7 @@ class Base
 
     /**
      * Returns randomly ordered subsequence of $count elements from a provided array
+	 * 从提供的数组中返回$count元素的随机有序子序列
      *
      * @todo update default $count to `null` (BC) for next major version
      *
@@ -260,6 +268,7 @@ class Base
 
     /**
      * Returns a random element from a passed array
+	 * 从传递的数组中返回一个随机元素
      *
      * @param array|class-string|\Traversable $array
      *
@@ -297,6 +306,7 @@ class Base
 
     /**
      * Returns a random key from a passed associative array
+	 * 从传递的关联数组返回一个随机键
      *
      * @param array $array
      *
@@ -314,8 +324,10 @@ class Base
 
     /**
      * Returns a shuffled version of the argument.
+	 * 返回参数的打乱版本。
      *
      * This function accepts either an array, or a string.
+	 * 这个函数接受数组或字符串。
      *
      * @example $faker->shuffle([1, 2, 3]); // [2, 1, 3]
      * @example $faker->shuffle('hello, world'); // 'rlo,h eold!lw'
@@ -342,6 +354,7 @@ class Base
 
     /**
      * Returns a shuffled version of the array.
+	 * 返回数组的洗牌版本。
      *
      * This function does not mutate the original array. It uses the
      * Fisher–Yates algorithm, which is unbiased, together with a Mersenne
@@ -383,6 +396,7 @@ class Base
 
     /**
      * Returns a shuffled version of the string.
+	 * 返回字符串的打乱后的版本。
      *
      * This function does not mutate the original string. It uses the
      * Fisher–Yates algorithm, which is unbiased, together with a Mersenne
@@ -443,6 +457,7 @@ class Base
     {
         // instead of using randomDigit() several times, which is slow,
         // count the number of hashes and generate once a large number
+		// 不要多次使用 randomDigit()，因为这样效率低，而是统计哈希次数，然后一次性生成大量数据。
         $toReplace = [];
 
         if (($pos = strpos($string, '#')) !== false) {
@@ -504,6 +519,7 @@ class Base
 
     /**
      * Replaces * signs with random numbers and letters and special characters
+	 * 不要多次使用 randomDigit()，因为这样效率低，而是统计哈希次数，然后一次性生成大量数据。
      *
      * @example $faker->asciify(''********'); // "s5'G!uC3"
      *
@@ -518,6 +534,7 @@ class Base
 
     /**
      * Transforms a basic regular expression into a random string satisfying the expression.
+	 * 将基本正则表达式转换为满足表达式的随机字符串。
      *
      * @example $faker->regexify('[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}'); // sm0@y8k96a.ej
      *
@@ -610,6 +627,7 @@ class Base
     /**
      * Converts string to lowercase.
      * Uses mb_string extension if available.
+	 * 将字符串转换为小写。如果可用，使用 mb_string 扩展功能。
      *
      * @param string $string String that should be converted to lowercase
      *
@@ -623,6 +641,7 @@ class Base
     /**
      * Converts string to uppercase.
      * Uses mb_string extension if available.
+	 * 将字符串转换为大写。如果可用，使用 mb_string 扩展功能。
      *
      * @param string $string String that should be converted to uppercase
      *
@@ -635,6 +654,7 @@ class Base
 
     /**
      * Chainable method for making any formatter optional.
+	 * 将字符串转换为大写。如果可用，使用 mb_string 扩展功能。
      *
      * @param float|int $weight Set the probability of receiving a null value.
      *                          "0" will always return null, "1" will always return the generator.
@@ -661,6 +681,7 @@ class Base
 
     /**
      * Chainable method for making any formatter unique.
+	 * 可链方法,使任何格式化程序都是唯一的。
      *
      * <code>
      * // will never return twice the same value
@@ -686,8 +707,10 @@ class Base
 
     /**
      * Chainable method for forcing any formatter to return only valid values.
+	 * 可链方法,用于强制任何格式化程序返回仅有效的值。
      *
      * The value validity is determined by a function passed as first argument.
+	 * 值有效性是由一个函数通过的第一个参数决定的。
      *
      * <code>
      * $values = array();

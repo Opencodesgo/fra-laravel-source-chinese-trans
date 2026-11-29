@@ -20,6 +20,7 @@ final class UriComparator
     /**
      * Determines if a modified URL should be considered cross-origin with
      * respect to an original URL.
+	 * 确定是否应该将修改后的URL视为与原始URL的跨源
      */
     public static function isCrossOrigin(UriInterface $original, UriInterface $modified): bool
     {
@@ -52,5 +53,6 @@ final class UriComparator
     private function __construct()
     {
         // cannot be instantiated
+		// 不能实例化
     }
 }

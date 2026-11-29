@@ -58,19 +58,21 @@ final class RoundingMode
 
     /**
      * Rounds towards positive infinity.
-	 * 趋于正无穷
+	 * 趋于正无穷。
      *
      * If the result is positive, behaves as for UP; if negative, behaves as for DOWN.
      * Note that this rounding mode never decreases the calculated value.
+	 * 如果结果是正的,表现为向上;如果是负的,则表现为向下。请注意,此舍入模式从不降低计算值。
      */
     public const CEILING = 3;
 
     /**
      * Rounds towards negative infinity.
-	 * 趋于负无穷
+	 * 趋于负无穷。
      *
      * If the result is positive, behave as for DOWN; if negative, behave as for UP.
      * Note that this rounding mode never increases the calculated value.
+	 * 如果结果是积极的,那就表现为向下;如果是消极的,表现为好。请注意,此舍入模式从未增加计算值。
      */
     public const FLOOR = 4;
 
@@ -113,6 +115,7 @@ final class RoundingMode
      *
      * Behaves as for HALF_UP if the digit to the left of the discarded fraction is odd;
      * behaves as for HALF_DOWN if it's even.
+	 * 如果在丢弃的分数左边的数字是奇数的,那么在中场休息时,如果是偶数,就像在中场休息时一样。
      *
      * Note that this is the rounding mode that statistically minimizes
      * cumulative error when applied repeatedly over a sequence of calculations.

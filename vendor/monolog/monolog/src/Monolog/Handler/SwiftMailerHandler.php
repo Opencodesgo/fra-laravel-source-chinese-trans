@@ -24,7 +24,7 @@ use Swift;
 
 /**
  * SwiftMailerHandler uses Swift_Mailer to send the emails
- * SwiftMailerHandler使用Swift_Mailer发送邮件
+ * SwiftMailerHandler使用Swift_Mailer发送邮件。
  *
  * @author Gyula Sallai
  *

@@ -17,7 +17,7 @@ namespace Monolog\Processor;
 
 /**
  * Injects url/method and remote IP of the current web request in all records
- * 在所有记录中注入当前web请求的url/方法和远程IP
+ * 在所有记录中注入当前web请求的url/方法和远程IP。
  *
  * @author Jordi Boggiano <j.boggiano@seld.be>
  */
@@ -30,9 +30,10 @@ class WebProcessor implements ProcessorInterface
 
     /**
      * Default fields
-	 * 默认字段
+	 * 默认字段。
      *
      * Array is structured as [key in record.extra => key in $serverData]
+	 * 数组的结构为[key in record]。extra => key in $serverData]。
      *
      * @var array<string, string>
      */
@@ -86,6 +87,7 @@ class WebProcessor implements ProcessorInterface
     {
         // skip processing if for some reason request data
         // is not present (CLI or wonky SAPIs)
+		// 如果由于某些原因请求数据不存在（CLI 或异常的 SAPI），则跳过处理。
         if (!isset($this->serverData['REQUEST_URI'])) {
             return $record;
         }

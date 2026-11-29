@@ -10,7 +10,7 @@ use Mandango\Mandango;
 
 /**
  * Service class for populating a table through a Mandango ActiveRecord class.
- * 用于通过Mandango ActiveRecord类填充表的服务类
+ * 用于通过Mandango ActiveRecord类填充表的服务类。
  */
 class EntityPopulator
 {

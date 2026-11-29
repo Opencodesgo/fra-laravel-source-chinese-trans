@@ -27,7 +27,7 @@ use ReturnTypeWillChange;
 
 /**
  * Trait Difference.
- * 形态差异
+ * 形态差异。
  *
  * Depends on the following methods:
  *
@@ -118,7 +118,7 @@ trait Difference
      * Get the difference as a DateInterval instance.
      * Return relative interval (negative if $absolute flag is not set to true and the given date is before
      * current one).
-	 * 将差值作为DateInterval实例获取。
+	 * 将差值作为DateInterval实例获取。返回相对间隔（如果未设置绝对标志且给定日期早于当前日期，则为负值）。
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -516,6 +516,7 @@ trait Difference
 
     /**
      * Get the difference in minutes as float (microsecond-precision).
+	 * 以浮点数（微秒精度）获取分钟差
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -529,6 +530,7 @@ trait Difference
 
     /**
      * Get the difference in hours as float (microsecond-precision).
+	 * 以浮点数（微秒精度）获取小时差
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -542,6 +544,7 @@ trait Difference
 
     /**
      * Get the difference in days as float (microsecond-precision).
+	 * 以浮点数（微秒精度）获取天数的差值
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -564,6 +567,7 @@ trait Difference
 
     /**
      * Get the difference in weeks as float (microsecond-precision).
+	 * 以浮点数（微秒精度）的形式获取周差
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -577,6 +581,7 @@ trait Difference
 
     /**
      * Get the difference in months as float (microsecond-precision).
+	 * 以浮点数（微秒精度）的形式获取月份的差值
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -612,6 +617,7 @@ trait Difference
 
     /**
      * Get the difference in year as float (microsecond-precision).
+	 * 以浮点数（微秒精度）的形式获取年份的差值
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -707,6 +713,7 @@ trait Difference
 
     /**
      * Get the difference in weeks as float (microsecond-precision).
+	 * 以浮点数（微秒精度）的形式获取周差
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -720,6 +727,7 @@ trait Difference
 
     /**
      * Get the difference in months as float (microsecond-precision) using timestamps.
+	 * 使用时间戳以浮点数（微秒精度）的形式获取月份的差值。
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -755,6 +763,7 @@ trait Difference
 
     /**
      * Get the difference in year as float (microsecond-precision) using timestamps.
+	 * 使用时间戳以浮点数（微秒精度）形式获取年份的差值
      *
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
@@ -801,6 +810,7 @@ trait Difference
 
     /**
      * The number of seconds until 23:59:59.
+	 * 距离23:59:59还有几秒
      *
      * @return int
      */
@@ -812,6 +822,7 @@ trait Difference
     /**
      * Get the difference in a human readable format in the current locale from current instance to an other
      * instance given (or now if null given).
+	 * 以当前区域设置的可读格式，获取从当前实例到另一个实例（如果未指定则为现在）之间的差异。
      *
      * @example
      * ```
@@ -934,6 +945,7 @@ trait Difference
     /**
      * Get the difference in a human readable format in the current locale from an other
      * instance given (or now if null given) to current instance.
+	 * 以当前区域设置的可读格式，获取当前实例与另一个实例（如果未指定则为当前实例）之间的差异。
      *
      * When comparing a value in the past to default now:
      * 1 hour from now
@@ -1030,6 +1042,7 @@ trait Difference
     /**
      * Get the difference in a human readable format in the current locale from current
      * instance to now.
+	 * 以当前区域设置的可读格式，显示从当前实例到现在的差异。
      *
      * @param int|array $syntax  if array passed, parameters will be extracted from it, the array may contains:
      *                           - 'syntax' entry (see below)
@@ -1069,6 +1082,7 @@ trait Difference
     /**
      * Get the difference in a human readable format in the current locale from an other
      * instance given to now
+	 * 以当前区域设置的可读格式，获取另一个实例与现在之间的差异。
      *
      * @param int|array $syntax  if array passed, parameters will be extracted from it, the array may contains:
      *                           - 'syntax' entry (see below)
@@ -1102,6 +1116,7 @@ trait Difference
     /**
      * Get the difference in a human readable format in the current locale from an other
      * instance given to now
+	 * 以当前区域设置的可读格式，获取另一个实例与现在之间的差异。
      *
      * @param int|array $syntax  if array passed, parameters will be extracted from it, the array may contains:
      *                           - 'syntax' entry (see below)
@@ -1141,6 +1156,7 @@ trait Difference
     /**
      * Get the difference in a human readable format in the current locale from current instance to an other
      * instance given (or now if null given).
+	 * 以当前区域设置的可读格式，获取从当前实例到另一个实例（如果未指定则为现在）之间的差异。
      *
      * @return string
      */

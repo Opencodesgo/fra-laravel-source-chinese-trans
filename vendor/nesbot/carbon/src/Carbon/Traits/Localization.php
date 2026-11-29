@@ -39,9 +39,10 @@ if (interface_exists('Symfony\\Contracts\\Translation\\TranslatorInterface') &&
 
 /**
  * Trait Localization.
- * 本地化特征
+ * 本地化特征。
  *
  * Embed default and locale translators and translation base methods.
+ * 嵌入默认和区域翻译和翻译基方法。
  */
 trait Localization
 {
@@ -55,6 +56,7 @@ trait Localization
 
     /**
      * Specific translator of the current instance.
+	 * 当前实例的特定转换器
      *
      * @var \Symfony\Component\Translation\TranslatorInterface
      */
@@ -105,6 +107,7 @@ trait Localization
 
     /**
      * Return default humanDiff() options (merged flags as integer).
+	 * 返回默认的humanDiff（）选项（合并标志为整数）
      *
      * @return int
      */
@@ -176,6 +179,7 @@ trait Localization
 
     /**
      * Returns raw translation message for a given key.
+	 * 返回给定键的原始翻译消息
      *
      * @param \Symfony\Component\Translation\TranslatorInterface $translator the translator to use
      * @param string                                             $key        key to find
@@ -204,6 +208,7 @@ trait Localization
 
     /**
      * Returns raw translation message for a given key.
+	 * 返回给定键的原始翻译消息
      *
      * @param string                                             $key        key to find
      * @param string|null                                        $locale     current locale used if null
@@ -219,6 +224,7 @@ trait Localization
 
     /**
      * Translate using translation string or callback available.
+	 * 使用翻译字符串或可用的回调进行翻译
      *
      * @param \Symfony\Component\Translation\TranslatorInterface $translator
      * @param string                                             $key
@@ -344,6 +350,7 @@ trait Localization
     public static function translateTimeString($timeString, $from = null, $to = null, $mode = CarbonInterface::TRANSLATE_ALL)
     {
         // Fallback source and destination locales
+		// 后备源和目标区域设置
         $from = $from ?: static::getLocale();
         $to = $to ?: 'en';
 
@@ -352,6 +359,7 @@ trait Localization
         }
 
         // Standardize apostrophe
+		// 标准化撇号
         $timeString = strtr($timeString, ['’' => "'"]);
 
         $fromTranslations = [];
@@ -438,6 +446,7 @@ trait Localization
 
     /**
      * Translate a time string from the current locale (`$date->locale()`) to an other.
+	 * 将时间字符串从当前语言环境（' $date->locale() '）转换为另一个。
      *
      * @param string      $timeString time string to translate
      * @param string|null $to         output locale of the result returned ("en" by default)
@@ -558,6 +567,7 @@ trait Localization
     /**
      * Set the current locale to the given, execute the passed function, reset the locale to previous one,
      * then return the result of the closure (or null if the closure was void).
+	 * 将当前区域设置为指定的值，执行传入的函数，将区域重置为之前的值，然后返回闭包的结果（如果闭包是空则返回 null）。
      *
      * @param string   $locale locale ex. en
      * @param callable $func
@@ -598,6 +608,7 @@ trait Localization
     /**
      * Returns true if the given locale is internally supported and has diff syntax support (ago, from now, before, after).
      * Support is considered enabled if the 4 sentences are translated in the given locale.
+	 * 如果给定的区域设置在内部被支持，并且具有 diff 语法支持（ago, from now, before, after），则返回 true。如果在给定区域中翻译了这四个句子，则认为支持已启用。
      *
      * @param string $locale locale ex. en
      *
@@ -629,6 +640,7 @@ trait Localization
     /**
      * Returns true if the given locale is internally supported and has words for 1-day diff (just now, yesterday, tomorrow).
      * Support is considered enabled if the 3 words are translated in the given locale.
+	 * 如果给定的区域设置在内部支持，并且具有表示1天差别的词语（即“刚刚”、“昨天”、“明天”），则返回 true。如果在给定的区域设置中，这3个词均被翻译，则认为支持已启用。
      *
      * @param string $locale locale ex. en
      *
@@ -647,6 +659,7 @@ trait Localization
     /**
      * Returns true if the given locale is internally supported and has words for 2-days diff (before yesterday, after tomorrow).
      * Support is considered enabled if the 2 words are translated in the given locale.
+	 * 如果给定的区域设置在内部支持，并且具有表示两天差值的词汇（如“昨天之前”、“明天之后”），则返回 true。如果在给定区域设置中，这两个词都被正确翻译，则认为支持已启用。
      *
      * @param string $locale locale ex. en
      *
@@ -664,6 +677,7 @@ trait Localization
     /**
      * Returns true if the given locale is internally supported and has period syntax support (X times, every X, from X, to X).
      * Support is considered enabled if the 4 sentences are translated in the given locale.
+	 * 如果给定的区域设置在内部被支持，并且具有周期语法支持（X次，每X次，从X到X），则返回 true。如果在给定区域设置中翻译了这4个句子，则认为支持已启用。
      *
      * @param string $locale locale ex. en
      *
@@ -683,7 +697,7 @@ trait Localization
     /**
      * Returns the list of internally available locales and already loaded custom locales.
      * (It will ignore custom translator dynamic loading.)
-	 * 返回内部可用区域设置和已加载的自定义区域设置的列表。
+	 * 返回内部可用区域设置和已加载的自定义区域设置的列表
      *
      * @return array
      */
@@ -699,6 +713,7 @@ trait Localization
     /**
      * Returns list of Language object for each available locale. This object allow you to get the ISO name, native
      * name, region and variant of the locale.
+	 * 返回每个可用区域的语言对象列表。该对象可让您获取区域的ISO名称、本地名称、地区和变体信息。
      *
      * @return Language[]
      */

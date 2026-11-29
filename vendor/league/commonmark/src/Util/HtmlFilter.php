@@ -24,6 +24,7 @@ use League\CommonMark\Exception\InvalidArgumentException;
 final class HtmlFilter
 {
     // Return the entire string as-is
+	// 按原样返回整个字符串
     public const ALLOW = 'allow';
     // Escape the entire string so any HTML/JS won't be interpreted as such
     public const ESCAPE = 'escape';

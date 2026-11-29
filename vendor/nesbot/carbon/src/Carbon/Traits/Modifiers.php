@@ -19,9 +19,10 @@ use ReturnTypeWillChange;
 
 /**
  * Trait Modifiers.
- * 特征修饰符
+ * 特征修饰符。
  *
  * Returns dates relative to current date using modifier short-hand.
+ * 使用简写修饰符返回相对于当前日期的日期。
  */
 trait Modifiers
 {
@@ -35,6 +36,7 @@ trait Modifiers
 
     /**
      * get midday/noon hour
+	 * 得到正午/中午时间
      *
      * @return int
      */
@@ -64,6 +66,7 @@ trait Modifiers
 
     /**
      * Modify to midday, default to self::$midDayAt
+	 * 修改为正午，默认为self::$midDayAt。
      *
      * @return static
      */
@@ -77,6 +80,7 @@ trait Modifiers
      * the week. If no modifier is provided, modify to the next occurrence
      * of the current day of the week. Use the supplied constants
      * to indicate the desired dayOfWeek, ex. static::MONDAY.
+	 * 将修改为指定修饰词的下一个出现位置，例如星期几。如果未提供任何修饰词，则将修改为当前星期几的下一个出现位置。
      *
      * @param string|int|null $modifier
      *
@@ -139,6 +143,7 @@ trait Modifiers
 
     /**
      * Go forward to the next weekend day.
+	 * 提前到下一个周末
      *
      * @return static
      */
@@ -149,6 +154,7 @@ trait Modifiers
 
     /**
      * Go backward to the previous weekend day.
+	 * 回到上一个周末
      *
      * @return static
      */
@@ -162,6 +168,8 @@ trait Modifiers
      * the week. If no dayOfWeek is provided, modify to the previous occurrence
      * of the current day of the week. Use the supplied constants
      * to indicate the desired dayOfWeek, ex. static::MONDAY.
+	 * 将时间调整为指定修饰符（如星期几）的上一个出现位置。
+	 * 如果未提供 dayOfWeek，则调整为当前星期几的前一个出现位置。使用提供的常量来指定所需的 dayOfWeek，例如。
      *
      * @param string|int|null $modifier
      *
@@ -183,6 +191,7 @@ trait Modifiers
      * in the current month. If no dayOfWeek is provided, modify to the
      * first day of the current month.  Use the supplied constants
      * to indicate the desired dayOfWeek, ex. static::MONDAY.
+	 * 将日期修改为当前月份中指定星期的第一次出现。如果未提供 dayOfWeek，则将日期修改为当前月份的第一天。使用提供的常量来表示所需的 dayOfWeek，例如 static::MONDAY。
      *
      * @param int|null $dayOfWeek
      *
@@ -204,6 +213,7 @@ trait Modifiers
      * in the current month. If no dayOfWeek is provided, modify to the
      * last day of the current month.  Use the supplied constants
      * to indicate the desired dayOfWeek, ex. static::MONDAY.
+	 * 将日期修改为当前月份中指定星期的最后一个。如果未提供 dayOfWeek，则将日期修改为当前月份的最后一天。使用提供的常量来表示所需的 dayOfWeek，例如 static::MONDAY。
      *
      * @param int|null $dayOfWeek
      *
@@ -225,6 +235,7 @@ trait Modifiers
      * in the current month. If the calculated occurrence is outside the scope
      * of the current month, then return false and no modifications are made.
      * Use the supplied constants to indicate the desired dayOfWeek, ex. static::MONDAY.
+	 * 修改当前月份中指定星期几的出现次数。如果计算出的出现次数超出当前月份的范围，则返回 false，且不进行任何修改。
      *
      * @param int $nth
      * @param int $dayOfWeek
@@ -245,6 +256,8 @@ trait Modifiers
      * in the current quarter. If no dayOfWeek is provided, modify to the
      * first day of the current quarter.  Use the supplied constants
      * to indicate the desired dayOfWeek, ex. static::MONDAY.
+	 * 将日期修改为当前季度中指定星期几的第一次出现。
+	 * 如果未提供 dayOfWeek，则将日期修改为当前季度的第一天。使用提供的常量来表示所需的 dayOfWeek，例如 static::MONDAY。
      *
      * @param int|null $dayOfWeek day of the week default null
      *
@@ -260,6 +273,7 @@ trait Modifiers
      * in the current quarter. If no dayOfWeek is provided, modify to the
      * last day of the current quarter.  Use the supplied constants
      * to indicate the desired dayOfWeek, ex. static::MONDAY.
+	 * 将日期修改为当前季度中指定星期的最后一个。如果未提供 dayOfWeek，则将日期修改为当前季度的最后一天。使用提供的常量来表示所需的 dayOfWeek，例如 static::MONDAY。
      *
      * @param int|null $dayOfWeek day of the week default null
      *
@@ -275,6 +289,7 @@ trait Modifiers
      * in the current quarter. If the calculated occurrence is outside the scope
      * of the current quarter, then return false and no modifications are made.
      * Use the supplied constants to indicate the desired dayOfWeek, ex. static::MONDAY.
+	 * 修改当前季度中指定星期几的出现次数。如果计算出的出现次数超出当前季度范围，则返回 false，且不进行任何修改。使用提供的常量来指定所需的 dayOfWeek，例如 static::MONDAY。
      *
      * @param int $nth
      * @param int $dayOfWeek
@@ -296,6 +311,7 @@ trait Modifiers
      * in the current year. If no dayOfWeek is provided, modify to the
      * first day of the current year.  Use the supplied constants
      * to indicate the desired dayOfWeek, ex. static::MONDAY.
+	 * 将日期修改为当前年份中指定星期几的第一次出现。如果未提供 dayOfWeek，则将日期修改为当前年份的第一天。使用提供的常量来表示所需的 dayOfWeek，例如 static::MONDAY。
      *
      * @param int|null $dayOfWeek day of the week default null
      *
@@ -311,6 +327,7 @@ trait Modifiers
      * in the current year. If no dayOfWeek is provided, modify to the
      * last day of the current year.  Use the supplied constants
      * to indicate the desired dayOfWeek, ex. static::MONDAY.
+	 * 将日期修改为当前年份中指定星期的最后一个。如果未提供 dayOfWeek，则将日期修改为当前年份的最后一天。使用提供的常量来表示所需的 dayOfWeek，例如 static::MONDAY。
      *
      * @param int|null $dayOfWeek day of the week default null
      *
@@ -326,7 +343,7 @@ trait Modifiers
      * in the current year. If the calculated occurrence is outside the scope
      * of the current year, then return false and no modifications are made.
      * Use the supplied constants to indicate the desired dayOfWeek, ex. static::MONDAY.
-	 * 修改当前一周中给定日期的给定天数。
+	 * 修改当前年份中指定星期几的出现次数。如果计算出的出现次数超出当前年份的范围，则返回 false，且不进行任何修改。使用提供的常量来表示所需的 dayOfWeek，例如 static::MONDAY。
      *
      * @param int $nth
      * @param int $dayOfWeek
@@ -343,6 +360,7 @@ trait Modifiers
     /**
      * Modify the current instance to the average of a given instance (default now) and the current instance
      * (second-precision).
+	 * 将当前实例修改为给定实例（默认现在）与当前实例（第二精度）的平均值
      *
      * @param \Carbon\Carbon|\DateTimeInterface|null $date
      *
@@ -355,6 +373,7 @@ trait Modifiers
 
     /**
      * Get the closest date from the instance (second-precision).
+	 * 从实例获取最近的日期（秒精度
      *
      * @param \Carbon\Carbon|\DateTimeInterface|mixed $date1
      * @param \Carbon\Carbon|\DateTimeInterface|mixed $date2
@@ -442,6 +461,7 @@ trait Modifiers
 
     /**
      * Calls \DateTime::modify if mutable or \DateTimeImmutable::modify else.
+	 * 调用\DateTime::modify如果可变或\DateTimeImmutable::modify else。
      *
      * @see https://php.net/manual/en/datetime.modify.php
      *

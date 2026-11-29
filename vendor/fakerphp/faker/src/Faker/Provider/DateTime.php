@@ -31,6 +31,7 @@ class DateTime extends Base
 
     /**
      * Get a timestamp between January 1, 1970, and now
+	 * 获取从1970年1月1日到现在的时间戳
      *
      * @param \DateTime|int|string $max maximum timestamp used as random end limit, default to "now"
      *
@@ -45,6 +46,7 @@ class DateTime extends Base
 
     /**
      * Get a datetime object for a date between January 1, 1970 and now
+	 * 获取从1970年1月1日到现在的日期的datetime对象
      *
      * @param \DateTime|int|string $max      maximum timestamp used as random end limit, default to "now"
      * @param string               $timezone time zone in which the date time should be set, default to DateTime::$defaultTimezone, if set, otherwise the result of `date_default_timezone_get`
@@ -66,6 +68,7 @@ class DateTime extends Base
 
     /**
      * Get a datetime object for a date between January 1, 001 and now
+	 * 获取从2001年1月1日到现在的日期的datetime对象
      *
      * @param \DateTime|int|string $max      maximum timestamp used as random end limit, default to "now"
      * @param string|null          $timezone time zone in which the date time should be set, default to DateTime::$defaultTimezone, if set, otherwise the result of `date_default_timezone_get`
@@ -89,6 +92,7 @@ class DateTime extends Base
 
     /**
      * get a date string formatted with ISO8601
+	 * 获取使用ISO8601格式化的日期字符串
      *
      * @param \DateTime|int|string $max maximum timestamp used as random end limit, default to "now"
      *
@@ -103,6 +107,7 @@ class DateTime extends Base
 
     /**
      * Get a date string between January 1, 1970 and now
+	 * 获取1970年1月1日到现在之间的日期字符串
      *
      * @param string               $format
      * @param \DateTime|int|string $max    maximum timestamp used as random end limit, default to "now"
@@ -118,6 +123,7 @@ class DateTime extends Base
 
     /**
      * Get a time string (24h format by default)
+	 * 获取时间字符串（默认为24h格式）
      *
      * @param string               $format
      * @param \DateTime|int|string $max    maximum timestamp used as random end limit, default to "now"
@@ -167,6 +173,7 @@ class DateTime extends Base
      * Get a DateTime object based on a random date between one given date and
      * an interval
      * Accepts date string that can be recognized by strtotime().
+	 * 根据指定日期和时间间隔之间的随机日期获取一个 DateTime 对象。接受可被 strtotime() 识别的日期字符串。
      *
      * @param \DateTime|string $date     Defaults to 30 years ago
      * @param string           $interval Defaults to 5 days after
@@ -254,6 +261,7 @@ class DateTime extends Base
 
     /**
      * Get a string containing either "am" or "pm".
+	 * 获取一个包含“am”或“pm”的字符串
      *
      * @param \DateTime|int|string $max maximum timestamp used as random end limit, default to "now"
      *

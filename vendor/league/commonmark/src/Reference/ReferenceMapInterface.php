@@ -21,7 +21,7 @@ namespace League\CommonMark\Reference;
 
 /**
  * A collection of references
- * 引用的集合
+ * 引用的集合。
  *
  * @phpstan-extends \IteratorAggregate<ReferenceInterface>
  */

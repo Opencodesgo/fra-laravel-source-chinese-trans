@@ -17,7 +17,7 @@ namespace Monolog\Formatter;
 
 /**
  * Interface for formatters
- * 格式化程序接口
+ * 格式化程序接口。
  *
  * @author Jordi Boggiano <j.boggiano@seld.be>
  *

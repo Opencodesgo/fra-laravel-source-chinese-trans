@@ -36,6 +36,7 @@ final class FencedCodeStartParser implements BlockStartParserInterface
         }
 
         // fenced code block
+		// 编码块
         $fence = \ltrim($fence, " \t");
 
         return BlockStart::of(new FencedCodeParser(\strlen($fence), $fence[0], $indent))->at($cursor);

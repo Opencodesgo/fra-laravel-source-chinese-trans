@@ -23,6 +23,8 @@ use const PHP_VERSION_ID;
  * reflection method, so need the serialization hack. If the class also
  * implements Serializable, we need to replace the standard unserialize method
  * definition with a dummy
+ * 内部类不能用newInstanceWithoutArgs反射方法实例化,因此需要序列化hack。
+ * 如果类还实现了Serializable,我们需要用一个虚拟器替换标准的未序列化方法定义。
  */
 class RemoveUnserializeForInternalSerializableClassesPass implements Pass
 {

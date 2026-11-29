@@ -19,7 +19,7 @@ use Throwable;
 
 // This will extends OutOfRangeException instead of InvalidArgumentException since 3.0.0
 // use OutOfRangeException as BaseOutOfRangeException;
-// 这将从3.0.0扩展OutOfRangeException而不是InvalidArgumentException
+// 这将从3.0.0扩展OutOfRangeException而不是InvalidArgumentException。
 
 class OutOfRangeException extends BaseInvalidArgumentException implements InvalidArgumentException
 {

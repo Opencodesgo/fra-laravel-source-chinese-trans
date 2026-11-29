@@ -59,6 +59,7 @@ class Emulative extends Lexer {
 
         // Collect emulators that are relevant for the PHP version we're running
         // and the PHP version we're targeting for emulation.
+		// 收集与我们正在运行的 PHP 版本以及我们用于模拟的目标 PHP 版本相关的模拟器。
         foreach ($emulators as $emulator) {
             $emulatorPhpVersion = $emulator->getPhpVersion();
             if ($this->isForwardEmulationNeeded($emulatorPhpVersion)) {
@@ -76,6 +77,7 @@ class Emulative extends Lexer {
 
         if (empty($emulators)) {
             // Nothing to emulate, yay
+			// 没什么可模仿的
             return parent::tokenize($code, $errorHandler);
         }
 
@@ -121,6 +123,7 @@ class Emulative extends Lexer {
     private function sortPatches(): void {
         // Patches may be contributed by different emulators.
         // Make sure they are sorted by increasing patch position.
+		// 补丁可能由不同的模拟器贡献。请确保按补丁位置从低到高进行排序。
         usort($this->patches, function ($p1, $p2) {
             return $p1[0] <=> $p2[0];
         });
@@ -155,11 +158,13 @@ class Emulative extends Lexer {
                 if ($patchType === 'remove') {
                     if ($patchPos === $pos && $patchTextLen === $len) {
                         // Remove token entirely
+						// 完全移除令牌
                         array_splice($tokens, $i, 1, []);
                         $i--;
                         $c--;
                     } else {
                         // Remove from token string
+						// 从令牌字符串中删除
                         $token->text = substr_replace(
                             $token->text, '', $patchPos - $pos + $localPosDelta, $patchTextLen
                         );
@@ -168,6 +173,7 @@ class Emulative extends Lexer {
                     $lineDelta -= \substr_count($patchText, "\n");
                 } elseif ($patchType === 'add') {
                     // Insert into the token string
+					// 插入到令牌字符串
                     $token->text = substr_replace(
                         $token->text, $patchText, $patchPos - $pos + $localPosDelta, 0
                     );
@@ -175,6 +181,7 @@ class Emulative extends Lexer {
                     $lineDelta += \substr_count($patchText, "\n");
                 } elseif ($patchType === 'replace') {
                     // Replace inside the token string
+					// 在令牌字符串内替换
                     $token->text = substr_replace(
                         $token->text, $patchText, $patchPos - $pos + $localPosDelta, $patchTextLen
                     );
@@ -183,9 +190,11 @@ class Emulative extends Lexer {
                 }
 
                 // Fetch the next patch
+				// 获取下一个补丁
                 $patchIdx++;
                 if ($patchIdx >= \count($this->patches)) {
                     // No more patches. However, we still need to adjust position.
+					// 没有补丁了。但是，我们仍然需要调整位置。
                     $patchPos = \PHP_INT_MAX;
                     break;
                 }

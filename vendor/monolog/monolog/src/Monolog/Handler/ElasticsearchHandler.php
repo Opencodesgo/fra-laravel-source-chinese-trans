@@ -29,6 +29,7 @@ use Elastic\Elasticsearch\Client as Client8;
 
 /**
  * Elasticsearch handler
+ * Elasticsearch处理程序。
  *
  * @link https://www.elastic.co/guide/en/elasticsearch/client/php-api/current/index.html
  *
@@ -89,6 +90,7 @@ class ElasticsearchHandler extends AbstractProcessingHandler
         if ($client instanceof Client8 || $client::VERSION[0] === '7') {
             $this->needsType = false;
             // force the type to _doc for ES8/ES7
+			// 对于ES8/ES7，强制类型为_doc。
             $this->options['type'] = '_doc';
         } else {
             $this->needsType = true;
@@ -185,9 +187,10 @@ class ElasticsearchHandler extends AbstractProcessingHandler
 
     /**
      * Creates elasticsearch exception from responses array
-	 * 从响应数组中创建elasticsearch异常
+	 * 从响应数组中创建elasticsearch异常。
      *
      * Only the first error is converted into an exception.
+	 * 只有第一个错误被转换为异常。
      *
      * @param mixed[]|Elasticsearch $responses returned by $this->client->bulk()
      */

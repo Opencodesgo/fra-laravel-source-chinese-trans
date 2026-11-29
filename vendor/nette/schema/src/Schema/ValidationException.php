@@ -17,7 +17,7 @@ use Nette;
 
 /**
  * Validation error.
- * 验证错误
+ * 验证错误。
  */
 class ValidationException extends Nette\InvalidStateException
 {

@@ -9,11 +9,13 @@ namespace GuzzleHttp\Promise;
 
 /**
  * A task queue that executes tasks in a FIFO order.
- * 以先进先出顺序执行任务的任务队列
+ * 以先进先出顺序执行任务的任务队列。
  *
  * This task queue class is used to settle promises asynchronously and
  * maintains a constant stack size. You can use the task queue asynchronously
  * by calling the `run()` function of the global task queue in an event loop.
+ * 该任务队列类用于异步执行承诺，并保持固定的栈大小。
+ * 您可以通过在事件循环中调用全局任务队列的 `run()` 函数来异步使用任务队列。
  *
  *     GuzzleHttp\Promise\Utils::queue()->run();
  *
@@ -60,11 +62,14 @@ class TaskQueue implements TaskQueueInterface
     /**
      * The task queue will be run and exhausted by default when the process
      * exits IFF the exit is not the result of a PHP E_ERROR error.
+	 * 当进程退出IFF时,任务队列将运行和耗尽,而退出不是PHP E_ERROR错误的结果。
      *
      * You can disable running the automatic shutdown of the queue by calling
      * this function. If you disable the task queue shutdown process, then you
      * MUST either run the task queue (as a result of running your event loop
      * or manually using the run() method) or wait on each outstanding promise.
+	 * 调用此函数可禁用队列的自动关闭功能。
+	 * 如果禁用任务队列关闭进程,则必须运行任务队列(由于运行事件循环或手动使用run()方法),或者等待每个未完成的承诺。
      *
      * Note: This shutdown will occur before any destructors are triggered.
      */

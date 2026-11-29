@@ -12,10 +12,12 @@ use Psr\Http\Message\StreamInterface;
 /**
  * Provides a buffer stream that can be written to to fill a buffer, and read
  * from to remove bytes from the buffer.
+ * 提供一个缓冲流，可写入以填充缓冲区，并从中读取以移除缓冲区中的字节。
  *
  * This stream returns a "hwm" metadata value that tells upstream consumers
  * what the configured high water mark of the stream is, or the maximum
  * preferred size of the buffer.
+ * 这条流返回一个“hwm”元数据值,它告诉上游的消费者,流的配置的高水位是什么,或者是缓冲区的最大首选大小。
  */
 final class BufferStream implements StreamInterface
 {
@@ -112,10 +114,12 @@ final class BufferStream implements StreamInterface
 
         if ($length >= $currentLength) {
             // No need to slice the buffer because we don't have enough data.
+			// 不需要对缓冲区进行切片，因为我们没有足够的数据。
             $result = $this->buffer;
             $this->buffer = '';
         } else {
             // Slice up the result to provide a subset of the buffer.
+			// 将结果切片,以提供缓冲区的一个子集。
             $result = substr($this->buffer, 0, $length);
             $this->buffer = substr($this->buffer, $length);
         }

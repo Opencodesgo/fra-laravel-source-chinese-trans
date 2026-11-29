@@ -18,7 +18,7 @@ namespace League\CommonMark\Util;
 
 /**
  * Array collection
- * 数据集合
+ * 数据集合。
  *
  * Provides a wrapper around a standard PHP array.
  * 提供标准PHP数组的包装器。
@@ -126,6 +126,7 @@ final class ArrayCollection implements \IteratorAggregate, \Countable, \ArrayAcc
 
     /**
      * Offset to set
+	 * 偏移量设置
      *
      * {@inheritDoc}
      *
@@ -144,6 +145,7 @@ final class ArrayCollection implements \IteratorAggregate, \Countable, \ArrayAcc
 
     /**
      * Offset to unset
+	 * 偏移量复位
      *
      * {@inheritDoc}
      *

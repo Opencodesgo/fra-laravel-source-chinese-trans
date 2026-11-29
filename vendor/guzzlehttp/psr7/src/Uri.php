@@ -12,6 +12,7 @@ use Psr\Http\Message\UriInterface;
 
 /**
  * PSR-7 URI implementation.
+ * URI实现。
  *
  * @author Michael Dowling
  * @author Tobias Schultze
@@ -24,6 +25,8 @@ class Uri implements UriInterface, \JsonSerializable
      * but in generic URIs the host can be empty. So for http(s) URIs
      * we apply this default host when no host is given yet to form a
      * valid URI.
+	 * 绝对http和https uri需要一个主机每一个RFC 7230第2.7条,但在通用uri中,主机可以是空的。
+	 * 因此,对于http(s)URIs,我们在没有提供任何主机的情况下应用这个默认主机,而不是形成一个有效的URI。
      */
     private const HTTP_DEFAULT_HOST = 'localhost';
 
@@ -51,6 +54,7 @@ class Uri implements UriInterface, \JsonSerializable
 
     /**
      * Sub-delims for use in a regex.
+	 * 在regex中使用的子delims
      *
      * @see https://datatracker.ietf.org/doc/html/rfc3986#section-2.2
      */
@@ -94,9 +98,11 @@ class Uri implements UriInterface, \JsonSerializable
 
     /**
      * UTF-8 aware \parse_url() replacement.
+	 * UTF-8感知\ parse_url()替换。
      *
      * The internal function produces broken output for non ASCII domain names
      * (IDN) when used with locales other than "C".
+	 * 内部函数在与“C”相关的地方使用非ASCII域名称(IDN)时,产生损坏的输出。
      *
      * On the other hand, cURL understands IDN correctly only when UTF-8 locale
      * is configured ("C.UTF-8", "en_US.UTF-8", etc.).
@@ -152,6 +158,7 @@ class Uri implements UriInterface, \JsonSerializable
 
     /**
      * Composes a URI reference string from its various components.
+	 * 从其各种组件中编写URI引用字符串。
      *
      * Usually this method does not need to be called manually but instead is used indirectly via
      * `Psr\Http\Message\UriInterface::__toString`.
@@ -173,6 +180,7 @@ class Uri implements UriInterface, \JsonSerializable
         $uri = '';
 
         // weak type checks to also accept null until we can add scalar type hints
+		// 弱类型检查也接受空,直到我们添加标量类型提示。
         if ($scheme != '') {
             $uri .= $scheme.':';
         }
@@ -200,6 +208,7 @@ class Uri implements UriInterface, \JsonSerializable
 
     /**
      * Whether the URI has the default port of the current scheme.
+	 * URI是否有当前方案的默认端口。
      *
      * `Psr\Http\Message\UriInterface::getPort` may return null or the standard port. This method can be used
      * independently of the implementation.
@@ -212,6 +221,7 @@ class Uri implements UriInterface, \JsonSerializable
 
     /**
      * Whether the URI is absolute, i.e. it has a scheme.
+	 * URI是否为绝对,即它有一个方案。
      *
      * An instance of UriInterface can either be an absolute URI or a relative reference. This method returns true
      * if it is the former. An absolute URI has a scheme. A relative reference is used to express a URI relative
@@ -219,6 +229,7 @@ class Uri implements UriInterface, \JsonSerializable
      * - network-path references, e.g. '//example.com/path'
      * - absolute-path references, e.g. '/path'
      * - relative-path references, e.g. 'subpath'
+	 * 一个UriInterface的实例可以是绝对的URI,也可以是一个相对引用。
      *
      * @see Uri::isNetworkPathReference
      * @see Uri::isAbsolutePathReference
@@ -232,8 +243,10 @@ class Uri implements UriInterface, \JsonSerializable
 
     /**
      * Whether the URI is a network-path reference.
+	 * URI是否为网络路径引用。
      *
      * A relative reference that begins with two slash characters is termed an network-path reference.
+	 * 从两个斜杠字符开始的相对引用称为网络路径引用。
      *
      * @see https://datatracker.ietf.org/doc/html/rfc3986#section-4.2
      */
@@ -244,8 +257,10 @@ class Uri implements UriInterface, \JsonSerializable
 
     /**
      * Whether the URI is a absolute-path reference.
+	 * URI是否是绝对路径引用。
      *
      * A relative reference that begins with a single slash character is termed an absolute-path reference.
+	 * 从一个斜杠字符开始的相对引用称为绝对路径引用。
      *
      * @see https://datatracker.ietf.org/doc/html/rfc3986#section-4.2
      */
@@ -259,8 +274,10 @@ class Uri implements UriInterface, \JsonSerializable
 
     /**
      * Whether the URI is a relative-path reference.
+	 * URI是否为辅助路径引用。
      *
      * A relative reference that does not begin with a slash character is termed a relative-path reference.
+	 * 没有开始使用斜杠字符的相对引用称为“中继路径引用”。
      *
      * @see https://datatracker.ietf.org/doc/html/rfc3986#section-4.2
      */
@@ -273,10 +290,12 @@ class Uri implements UriInterface, \JsonSerializable
 
     /**
      * Whether the URI is a same-document reference.
+	 * URI是否为相同文档引用。
      *
      * A same-document reference refers to a URI that is, aside from its fragment
      * component, identical to the base URI. When no base URI is given, only an empty
      * URI reference (apart from its fragment) is considered a same-document reference.
+	 * 同文档引用指的是一个URI,除了它的片段组件之外,与基本URI相同。
      *
      * @param UriInterface      $uri  The URI to check
      * @param UriInterface|null $base An optional base URI to compare against
@@ -299,9 +318,11 @@ class Uri implements UriInterface, \JsonSerializable
 
     /**
      * Creates a new URI with a specific query string value removed.
+	 * 创建一个带有特定查询字符串值的新URI。
      *
      * Any existing query string values that exactly match the provided key are
      * removed.
+	 * 任何匹配提供密钥的现有查询字符串值都被删除。
      *
      * @param UriInterface $uri URI to use as a base.
      * @param string       $key Query string key to remove.
@@ -315,12 +336,15 @@ class Uri implements UriInterface, \JsonSerializable
 
     /**
      * Creates a new URI with a specific query string value.
+	 * 创建一个具有特定查询字符串值的新URI。
      *
      * Any existing query string values that exactly match the provided key are
      * removed and replaced with the given key value pair.
+	 * 任何与提供的密钥匹配的现有查询字符串值被删除并替换为给定的键值对。
      *
      * A value of null will set the query string key without a value, e.g. "key"
      * instead of "key=value".
+	 * null值将设置查询字符串键,没有值。“key”而不是“key = value”。
      *
      * @param UriInterface $uri   URI to use as a base.
      * @param string       $key   Key to set.
@@ -337,8 +361,10 @@ class Uri implements UriInterface, \JsonSerializable
 
     /**
      * Creates a new URI with multiple specific query string values.
+	 * 创建一个具有多个特定查询字符串值的新URI。
      *
      * It has the same behavior as withQueryValue() but for an associative array of key => value.
+	 * 它与queryvalue()有相同的行为,但对于一个键= >值的关联数组。
      *
      * @param UriInterface    $uri           URI to use as a base.
      * @param (string|null)[] $keyValueArray Associative array of key and values
@@ -356,6 +382,7 @@ class Uri implements UriInterface, \JsonSerializable
 
     /**
      * Creates a URI from a hash of `parse_url` components.
+	 * 从“parse_url”组件的哈希创建URI
      *
      * @see https://www.php.net/manual/en/function.parse-url.php
      *
@@ -541,6 +568,7 @@ class Uri implements UriInterface, \JsonSerializable
 
     /**
      * Apply parse_url parts to a URI.
+	 * 将parse_url部分应用于URI
      *
      * @param array $parts Array of parse_url parts to apply.
      */
@@ -668,6 +696,8 @@ class Uri implements UriInterface, \JsonSerializable
         // Query string separators ("=", "&") within the key or value need to be encoded
         // (while preventing double-encoding) before setting the query string. All other
         // chars that need percent-encoding will be encoded by withQuery().
+		// 查询字符串分隔器(“=”、“&”)在键或值内需要在设置查询字符串之前编码(同时防止双编码)。
+		// 所有需要百分比编码的chars都将通过withQuery()来编码。
         $queryString = strtr($key, self::QUERY_SEPARATORS_REPLACEMENT);
 
         if ($value !== null) {
@@ -686,6 +716,7 @@ class Uri implements UriInterface, \JsonSerializable
 
     /**
      * Filters the path of a URI
+	 * 过滤URI的路径
      *
      * @param mixed $path
      *

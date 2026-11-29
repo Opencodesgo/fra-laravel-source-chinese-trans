@@ -26,7 +26,7 @@ use League\Config\ConfigurationInterface;
 
 /**
  * Renders the HeadingPermalink elements
- * 渲染HeadingPermalink元素
+ * 渲染HeadingPermalink元素。
  */
 final class HeadingPermalinkRenderer implements NodeRendererInterface, XmlNodeRendererInterface, ConfigurationAwareInterface
 {

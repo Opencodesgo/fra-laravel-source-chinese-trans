@@ -114,6 +114,7 @@ class DomainLiteral extends PartParser
 
         $IPv6       = substr($addressLiteral, 5);
         //Daniel Marschall's new IPv6 testing strategy
+		// 新的IPv6测试策略
         $matchesIP  = explode(':', $IPv6);
         $groupCount = count($matchesIP);
         $colons     = strpos($IPv6, '::');
@@ -158,8 +159,10 @@ class DomainLiteral extends PartParser
         if ($IPv4Match > 0) {
             $index = (int) strrpos($addressLiteralIPv4, $matchesIP[0]);
             //There's a match but it is at the start
+			// 这是匹配，但它是在开始。
             if ($index > 0) {
                 // Convert IPv4 part to IPv6 format for further testing
+				// 将IPv4部分转换为IPv6格式，以便进一步测试。
                 return substr($addressLiteralIPv4, 0, $index) . '0:0';
             }
         }

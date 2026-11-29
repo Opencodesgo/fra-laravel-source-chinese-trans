@@ -1,6 +1,6 @@
 <?php
 /**
- * Nette，Schema，元素，构造
+ * Nette，Schema，元素，结构
  */
 
 /**
@@ -156,6 +156,7 @@ final class Structure implements Schema
 	{
 		if ($value === null) {
 			$value = []; // is unable to distinguish null from array in NEON
+			// 无法从NEON中区分null数组
 		}
 
 		$this->doDeprecation($context);

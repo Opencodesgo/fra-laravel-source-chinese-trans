@@ -345,7 +345,7 @@ class Expectation implements ExpectationInterface
      * Set a closure or sequence of closures with which to generate return
      * values. The arguments passed to the expected method are passed to the
      * closures as parameters.
-	 * 设置要生成返回值的闭包或闭包序列。
+	 * 设置要生成返回值的闭包或闭包序列。传递给预期方法的参数被传递给闭包作为参数。
      *
      * @param callable ...$args
      *
@@ -676,6 +676,7 @@ class Expectation implements ExpectationInterface
     /**
      * Flag this expectation as calling the original class method with
      * the provided arguments instead of using a return value queue.
+	 * 将此期望标记为调用原始类方法,并使用提供的参数,而不是使用返回值队列。
      *
      * @return self
      */
@@ -761,6 +762,7 @@ class Expectation implements ExpectationInterface
 
     /**
      * Verify call order
+	 * 验证呼叫顺序
      *
      * @return void
      */
@@ -781,6 +783,7 @@ class Expectation implements ExpectationInterface
 
     /**
      * Verify this expectation
+	 * 验证这个期望
      *
      * @return void
      */
@@ -794,6 +797,7 @@ class Expectation implements ExpectationInterface
     /**
      * Verify the current call, i.e. that the given arguments match those
      * of this expectation
+	 * 验证当前调用，即检查给定的参数是否与该期望的参数相匹配。
      *
      * @throws Throwable
      *
@@ -847,6 +851,7 @@ class Expectation implements ExpectationInterface
     /**
      * Expected arguments for the expectation passed as an array or a closure that matches each passed argument on
      * each function call.
+	 * 期望的参数为数组或闭包，每个函数调用时与传入的参数相匹配。
      *
      * @param array|Closure $argsOrClosure
      *

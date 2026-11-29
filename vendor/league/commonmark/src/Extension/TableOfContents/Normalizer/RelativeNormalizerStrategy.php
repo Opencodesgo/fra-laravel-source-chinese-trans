@@ -51,6 +51,7 @@ final class RelativeNormalizerStrategy implements NormalizerStrategyInterface
         $lastListItem = \end($this->listItemStack);
 
         // Need to go one level deeper? Add that level
+		// 需要更深一步的走吗?添加这个级别。
         if ($lastListItem !== false && $level > $previousLevel) {
             $targetListBlock = new ListBlock($lastListItem->getListData());
             $targetListBlock->setStartLine($listItemToAdd->getStartLine());
@@ -58,9 +59,11 @@ final class RelativeNormalizerStrategy implements NormalizerStrategyInterface
             $lastListItem->appendChild($targetListBlock);
         // Otherwise we're at the right level
         // If there's no stack we're adding this item directly to the TOC element
+		// 否则我们处于正确级别；如果没有堆栈，我们将直接将此项目添加到TOC元素中。
         } elseif ($lastListItem === false) {
             $targetListBlock = $this->toc;
         // Otherwise add it to the last list item
+		// 否则，将其添加到最后一个列表项。
         } else {
             $targetListBlock = $lastListItem->parent();
         }

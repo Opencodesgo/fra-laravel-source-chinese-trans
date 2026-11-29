@@ -101,6 +101,7 @@ class DayOfWeekField extends AbstractField
             $weekday = (int) $this->convertLiterals((string) $weekday);
 
             // Validate the hash fields
+			// 验证哈希字段
             if ($weekday < 0 || $weekday > 7) {
                 throw new InvalidArgumentException("Weekday must be a value between 0 and 7. {$weekday} given");
             }
@@ -110,6 +111,7 @@ class DayOfWeekField extends AbstractField
             }
 
             // The current weekday must match the targeted weekday to proceed
+			// 当前工作日必须与目标工作日匹配才能继续
             if ((int) $date->format('N') !== $weekday) {
                 return false;
             }

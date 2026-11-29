@@ -21,6 +21,7 @@ class DomainComment implements CommentStrategy
     public function endOfLoopValidations(EmailLexer $lexer): Result
     {
         //test for end of string
+		// 测试字符串的结束
         if (!$lexer->isNextToken(EmailLexer::S_DOT)) {
             return new InvalidEmail(new ExpectingATEXT('DOT not found near CLOSEPARENTHESIS'), $lexer->current->value);
         }

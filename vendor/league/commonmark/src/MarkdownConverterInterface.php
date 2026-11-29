@@ -29,7 +29,7 @@ interface MarkdownConverterInterface
 {
     /**
      * Converts Markdown to HTML.
-	 * 将标记转换为HTML。
+	 * 将标记转换为HTML
      *
      * @deprecated since 2.2; use {@link ConverterInterface::convert()} instead
      *

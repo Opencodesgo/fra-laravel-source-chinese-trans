@@ -72,6 +72,7 @@ final class DocumentBlockParser extends AbstractBlockContinueParser
             // Unfortunately, we can't simply check for empty paragraphs here because inlines haven't been processed yet,
             // meaning all paragraphs will appear blank here, and we don't have a way to check the status of the reference parser
             // which is attached to the (already-closed) paragraph parser.
+			// v3的待办事项：如果我们能找到另一种方法来标识这样的段落，那就太好了。
             if ($event->isEntering() && $node instanceof Paragraph && $node->onlyContainsLinkReferenceDefinitions) {
                 $emptyNodes[] = $node;
             }

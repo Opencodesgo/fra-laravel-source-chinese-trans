@@ -121,7 +121,7 @@ trait Test
      * Temporarily sets a static date to be used within the callback.
      * Using setTestNow to set the date, executing the callback, then
      * clearing the test instance.
-	 * 临时设置回调中使用的静态日期。
+	 * 临时设置回调中使用的静态日期。使用 setTestNow 设置日期，执行回调函数，然后清除测试实例。
      *
      * /!\ Use this method for unit tests only.
      *
@@ -148,6 +148,7 @@ trait Test
     /**
      * Get the Carbon instance (real or mock) to be returned when a "now"
      * instance is created.
+	 * 当创建“now”实例时，返回 Carbon 实例（真实或模拟）。
      *
      * @return Closure|static the current instance used for testing
      */
@@ -159,6 +160,7 @@ trait Test
     /**
      * Determine if there is a valid test instance set. A valid test instance
      * is anything that is not null.
+	 * 判断是否存在有效的测试实例集。有效的测试实例是指任何非空的实例。
      *
      * @return bool true if there is a test instance, otherwise false
      */

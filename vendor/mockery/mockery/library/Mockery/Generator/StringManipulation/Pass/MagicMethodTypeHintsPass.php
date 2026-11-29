@@ -76,6 +76,7 @@ class MagicMethodTypeHintsPass implements Pass
     /**
      * Returns the magic methods within the
      * passed DefinedTargetClass.
+	 * 返回通过定义edtargetclass的魔法方法
      *
      * @return array
      */
@@ -100,6 +101,7 @@ class MagicMethodTypeHintsPass implements Pass
     /**
      * Applies type hints of magic methods from
      * class to the passed code.
+	 * 将魔术方法的提示与经过传递的代码一起应用
      *
      * @param int $code
      *
@@ -122,6 +124,7 @@ class MagicMethodTypeHintsPass implements Pass
     /**
      * Returns a regex string used to match the
      * declaration of some method.
+	 * 返回用于匹配某些方法声明的regex字符串
      *
      * @param string $methodName
      *

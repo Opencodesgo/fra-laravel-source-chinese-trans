@@ -20,6 +20,7 @@ class Matchers
 
     /**
      * Evaluates to true only if each $matcher[$i] is satisfied by $array[$i].
+	 * 只有在每一个$ my[$ i]满足于美元数组($ i)时,才会正确计算。
      */
     public static function anArray(/* args... */)
     {
@@ -29,6 +30,7 @@ class Matchers
 
     /**
      * Evaluates to true if any item in an array satisfies the given matcher.
+	 * 如果数组中的任何项满足给定的matcher,则评估为true。
      *
      * @param mixed $item as a {@link Hamcrest\Matcher} or a value.
      *
@@ -41,6 +43,7 @@ class Matchers
 
     /**
      * Evaluates to true if any item in an array satisfies the given matcher.
+	 * 如果数组中的任何项满足给定的matcher,则评估为true。
      *
      * @param mixed $item as a {@link Hamcrest\Matcher} or a value.
      *
@@ -53,6 +56,7 @@ class Matchers
 
     /**
      * An array with elements that match the given matchers.
+	 * 一种与给定的配准者相匹配的元素的数组
      */
     public static function arrayContainingInAnyOrder(/* args... */)
     {
@@ -62,6 +66,7 @@ class Matchers
 
     /**
      * An array with elements that match the given matchers.
+	 * 与给定的matchers匹配的元素的数组
      */
     public static function containsInAnyOrder(/* args... */)
     {
@@ -71,6 +76,7 @@ class Matchers
 
     /**
      * An array with elements that match the given matchers in the same order.
+	 * 用同一顺序匹配给定的matchers的元素的数组
      */
     public static function arrayContaining(/* args... */)
     {
@@ -80,6 +86,7 @@ class Matchers
 
     /**
      * An array with elements that match the given matchers in the same order.
+	 * 用同一顺序匹配给定的matchers的元素的数组
      */
     public static function contains(/* args... */)
     {
@@ -89,6 +96,7 @@ class Matchers
 
     /**
      * Evaluates to true if any key in an array matches the given matcher.
+	 * 如果数组中的任何键与给定的matcher匹配,则评估为true。
      *
      * @param mixed $key as a {@link Hamcrest\Matcher} or a value.
      *
@@ -101,6 +109,7 @@ class Matchers
 
     /**
      * Evaluates to true if any key in an array matches the given matcher.
+	 * 如果数组中的任何键与给定的matcher匹配,则评估为true。
      *
      * @param mixed $key as a {@link Hamcrest\Matcher} or a value.
      *
@@ -113,6 +122,7 @@ class Matchers
 
     /**
      * Test if an array has both an key and value in parity with each other.
+	 * 测试如果一个数组有一个键和值,则是对等的。
      */
     public static function hasKeyValuePair($key, $value)
     {
@@ -121,6 +131,7 @@ class Matchers
 
     /**
      * Test if an array has both an key and value in parity with each other.
+	 * 测试如果一个数组有一个键和值,则是对等的。
      */
     public static function hasEntry($key, $value)
     {
@@ -129,6 +140,7 @@ class Matchers
 
     /**
      * Does array size satisfy a given matcher?
+	 * 数组大小是否满足给定的matcher ?
      *
      * @param \Hamcrest\Matcher|int $size as a {@link Hamcrest\Matcher} or a value.
      *
@@ -141,6 +153,7 @@ class Matchers
 
     /**
      * Matches an empty array.
+	 * 匹配一个空数组
      */
     public static function emptyArray()
     {
@@ -149,6 +162,7 @@ class Matchers
 
     /**
      * Matches an empty array.
+	 * 匹配一个空数组
      */
     public static function nonEmptyArray()
     {
@@ -157,6 +171,7 @@ class Matchers
 
     /**
      * Returns true if traversable is empty.
+	 * 如果穿越是空的,返回true。
      */
     public static function emptyTraversable()
     {
@@ -165,6 +180,7 @@ class Matchers
 
     /**
      * Returns true if traversable is not empty.
+	 * 如果穿越不是空的,返回true。
      */
     public static function nonEmptyTraversable()
     {
@@ -173,6 +189,7 @@ class Matchers
 
     /**
      * Does traversable size satisfy a given matcher?
+	 * 穿越尺寸是否满足给定的matcher ?
      */
     public static function traversableWithSize($size)
     {
@@ -181,6 +198,7 @@ class Matchers
 
     /**
      * Evaluates to true only if ALL of the passed in matchers evaluate to true.
+	 * 只有当所有的人都评估到真实的情况下,才会判断为真。
      */
     public static function allOf(/* args... */)
     {
@@ -190,6 +208,7 @@ class Matchers
 
     /**
      * Evaluates to true if ANY of the passed in matchers evaluate to true.
+	 * 如果在matchers中通过的任何一个被通过的人都评估为真
      */
     public static function anyOf(/* args... */)
     {
@@ -199,6 +218,7 @@ class Matchers
 
     /**
      * Evaluates to false if ANY of the passed in matchers evaluate to true.
+	 * 如果在matchers中通过的任何一个被通过的人都评估为真
      */
     public static function noneOf(/* args... */)
     {
@@ -208,6 +228,7 @@ class Matchers
 
     /**
      * This is useful for fluently combining matchers that must both pass.
+	 * 这对于熟练地结合游戏者来说是有用的。
      * For example:
      * <pre>
      *   assertThat($string, both(containsString("a"))->andAlso(containsString("b")));
@@ -220,6 +241,7 @@ class Matchers
 
     /**
      * This is useful for fluently combining matchers where either may pass,
+	 * 这对于熟练地组合matchers可以通过,这是很有用的,
      * for example:
      * <pre>
      *   assertThat($string, either(containsString("a"))->orElse(containsString("b")));
@@ -232,6 +254,7 @@ class Matchers
 
     /**
      * Wraps an existing matcher and overrides the description when it fails.
+	 * 包装现有的matcher,并在失败时重写描述。
      */
     public static function describedAs(/* args... */)
     {
@@ -242,9 +265,11 @@ class Matchers
     /**
      * @param Matcher $itemMatcher
      *   A matcher to apply to every element in an array.
+	 * 一种适用于数组中的每一个元素的matcher
      *
      * @return \Hamcrest\Core\Every
      *   Evaluates to TRUE for a collection in which every item matches $itemMatcher
+	 * 对一个集合进行评估,每个项目都与$ itemMatcher相匹配。
      */
     public static function everyItem(\Hamcrest\Matcher $itemMatcher)
     {
@@ -253,6 +278,7 @@ class Matchers
 
     /**
      * Does array size satisfy a given matcher?
+	 * 数组大小是否满足给定的matcher ?
      */
     public static function hasToString($matcher)
     {
@@ -262,6 +288,7 @@ class Matchers
     /**
      * Decorates another Matcher, retaining the behavior but allowing tests
      * to be slightly more expressive.
+	 * 修饰另一个Matcher,保留行为,但允许测试稍微更有表现力。
      *
      * For example:  assertThat($cheese, equalTo($smelly))
      *          vs.  assertThat($cheese, is(equalTo($smelly)))
@@ -273,6 +300,7 @@ class Matchers
 
     /**
      * This matcher always evaluates to true.
+	 * 这个matcher总是评估为true
      *
      * @param string $description A meaningful string used when describing itself.
      *
@@ -285,6 +313,7 @@ class Matchers
 
     /**
      * Test if the value is an array containing this matcher.
+	 * 测试如果值是包含该matcher的数组。
      *
      * Example:
      * <pre>
@@ -302,6 +331,7 @@ class Matchers
     /**
      * Test if the value is an array containing elements that match all of these
      * matchers.
+	 * 测试如果值是一个包含与所有这些matchers匹配的元素的数组。
      *
      * Example:
      * <pre>
@@ -317,6 +347,7 @@ class Matchers
     /**
      * Is the value equal to another value, as tested by the use of the "=="
      * comparison operator?
+	 * 值是否等于另一个值,就像使用“= = =”比较操作符一样?
      */
     public static function equalTo($item)
     {
@@ -325,6 +356,7 @@ class Matchers
 
     /**
      * Tests of the value is identical to $value as tested by the "===" operator.
+	 * 值的测试与按“= = = =”操作符测试的$值相同
      */
     public static function identicalTo($value)
     {
@@ -336,6 +368,7 @@ class Matchers
      * This version assumes no relationship between the required type and
      * the signature of the method that sets it up, for example in
      * <code>assertThat($anObject, anInstanceOf('Thing'));</code>
+	 * 值是特定类型的实例吗?
      */
     public static function anInstanceOf($theClass)
     {
@@ -347,6 +380,7 @@ class Matchers
      * This version assumes no relationship between the required type and
      * the signature of the method that sets it up, for example in
      * <code>assertThat($anObject, anInstanceOf('Thing'));</code>
+	 * 值是特定类型的实例吗?
      */
     public static function any($theClass)
     {
@@ -355,6 +389,7 @@ class Matchers
 
     /**
      * Matches if value does not match $value.
+	 * 匹配如果值不匹配$值
      */
     public static function not($value)
     {
@@ -363,6 +398,7 @@ class Matchers
 
     /**
      * Matches if value is null.
+	 * 匹配值为null
      */
     public static function nullValue()
     {
@@ -371,6 +407,7 @@ class Matchers
 
     /**
      * Matches if value is not null.
+	 * 匹配如果值不为空
      */
     public static function notNullValue()
     {
@@ -379,6 +416,7 @@ class Matchers
 
     /**
      * Creates a new instance of IsSame.
+	 * 创建一个新的实例
      *
      * @param mixed $object
      *   The predicate evaluates to true only when the argument is
@@ -393,6 +431,7 @@ class Matchers
 
     /**
      * Is the value a particular built-in type?
+	 * 价值是特定的内置类型吗?
      */
     public static function typeOf($theType)
     {
@@ -401,6 +440,7 @@ class Matchers
 
     /**
      * Matches if value (class, object, or array) has named $property.
+	 * 如果值(类、对象或数组)为$属性匹配。
      */
     public static function set($property)
     {
@@ -409,6 +449,7 @@ class Matchers
 
     /**
      * Matches if value (class, object, or array) does not have named $property.
+	 * 如果值(类、对象或数组)不指定$属性匹配。
      */
     public static function notSet($property)
     {
@@ -418,6 +459,7 @@ class Matchers
     /**
      * Matches if value is a number equal to $value within some range of
      * acceptable error $delta.
+	 * 匹配如果值是一个数字,等于在一些可接受的误差范围内的$值。
      */
     public static function closeTo($value, $delta)
     {
@@ -426,6 +468,7 @@ class Matchers
 
     /**
      * The value is not > $value, nor < $value.
+	 * 价值不是> $ value,也不是< $ value。
      */
     public static function comparesEqualTo($value)
     {
@@ -482,6 +525,7 @@ class Matchers
 
     /**
      * Matches if value is a zero-length string.
+	 * 匹配如果值是零长度字符串
      */
     public static function isEmptyString()
     {
@@ -490,6 +534,7 @@ class Matchers
 
     /**
      * Matches if value is a zero-length string.
+	 * 匹配如果值是零长度字符串
      */
     public static function emptyString()
     {
@@ -498,6 +543,7 @@ class Matchers
 
     /**
      * Matches if value is null or a zero-length string.
+	 * 匹配如果值为null或零长度字符串
      */
     public static function isEmptyOrNullString()
     {
@@ -506,6 +552,7 @@ class Matchers
 
     /**
      * Matches if value is null or a zero-length string.
+	 * 匹配如果值为null或零长度字符串
      */
     public static function nullOrEmptyString()
     {
@@ -514,6 +561,7 @@ class Matchers
 
     /**
      * Matches if value is a non-zero-length string.
+	 * 匹配如果值是非零长度字符
      */
     public static function isNonEmptyString()
     {
@@ -522,6 +570,7 @@ class Matchers
 
     /**
      * Matches if value is a non-zero-length string.
+	 * 匹配如果值是非零长度字符串
      */
     public static function nonEmptyString()
     {
@@ -530,6 +579,7 @@ class Matchers
 
     /**
      * Matches if value is a string equal to $string, regardless of the case.
+	 * 匹配如果值是一个字符串等于$ string,不管情况如何。
      */
     public static function equalToIgnoringCase($string)
     {
@@ -538,6 +588,7 @@ class Matchers
 
     /**
      * Matches if value is a string equal to $string, regardless of whitespace.
+	 * 匹配如果值是一个字符串等于$ string,而不考虑空格。
      */
     public static function equalToIgnoringWhiteSpace($string)
     {
@@ -546,6 +597,7 @@ class Matchers
 
     /**
      * Matches if value is a string that matches regular expression $pattern.
+	 * 匹配如果值是匹配正则表达式$模式的字符串
      */
     public static function matchesPattern($pattern)
     {
@@ -554,6 +606,7 @@ class Matchers
 
     /**
      * Matches if value is a string that contains $substring.
+	 * 匹配如果值是包含$ substring的字符串
      */
     public static function containsString($substring)
     {
@@ -562,6 +615,7 @@ class Matchers
 
     /**
      * Matches if value is a string that contains $substring regardless of the case.
+	 * 匹配如果值是一个字符串,它包含$ substring,而不考虑情况。
      */
     public static function containsStringIgnoringCase($substring)
     {
@@ -570,6 +624,7 @@ class Matchers
 
     /**
      * Matches if value contains $substrings in a constrained order.
+	 * 如果值包含$子字符串,则以约束的顺序匹配。
      */
     public static function stringContainsInOrder(/* args... */)
     {
@@ -579,6 +634,7 @@ class Matchers
 
     /**
      * Matches if value is a string that ends with $substring.
+	 * 匹配如果值是一个以$ substring结束的字符串
      */
     public static function endsWith($substring)
     {
@@ -587,6 +643,7 @@ class Matchers
 
     /**
      * Matches if value is a string that starts with $substring.
+	 * 匹配如果值是一个以$ substring开头的字符串
      */
     public static function startsWith($substring)
     {
@@ -595,6 +652,7 @@ class Matchers
 
     /**
      * Is the value an array?
+	 * 值是数组吗?
      */
     public static function arrayValue()
     {
@@ -603,6 +661,7 @@ class Matchers
 
     /**
      * Is the value a boolean?
+	 * 值为布尔值吗?
      */
     public static function booleanValue()
     {
@@ -611,6 +670,7 @@ class Matchers
 
     /**
      * Is the value a boolean?
+	 * 值为布尔值吗?
      */
     public static function boolValue()
     {
@@ -619,6 +679,7 @@ class Matchers
 
     /**
      * Is the value callable?
+	 * 值可调用吗?
      */
     public static function callableValue()
     {
@@ -627,6 +688,7 @@ class Matchers
 
     /**
      * Is the value a float/double?
+	 * 值是浮动/ double吗?
      */
     public static function doubleValue()
     {
@@ -635,6 +697,7 @@ class Matchers
 
     /**
      * Is the value a float/double?
+	 * 值是浮动/ double吗?
      */
     public static function floatValue()
     {
@@ -643,6 +706,7 @@ class Matchers
 
     /**
      * Is the value an integer?
+	 * 值是整数吗?
      */
     public static function integerValue()
     {
@@ -651,6 +715,7 @@ class Matchers
 
     /**
      * Is the value an integer?
+	 * 值是整数吗?
      */
     public static function intValue()
     {
@@ -659,6 +724,7 @@ class Matchers
 
     /**
      * Is the value a numeric?
+	 * 值是数字吗?
      */
     public static function numericValue()
     {
@@ -667,6 +733,7 @@ class Matchers
 
     /**
      * Is the value an object?
+	 * 价值是一个对象吗?
      */
     public static function objectValue()
     {
@@ -675,6 +742,7 @@ class Matchers
 
     /**
      * Is the value an object?
+	 * 价值是一个对象吗?
      */
     public static function anObject()
     {
@@ -683,6 +751,7 @@ class Matchers
 
     /**
      * Is the value a resource?
+	 * 价值是资源吗?
      */
     public static function resourceValue()
     {
@@ -691,6 +760,7 @@ class Matchers
 
     /**
      * Is the value a scalar (boolean, integer, double, or string)?
+	 * 值是标量(布尔、整数、double或string)吗?
      */
     public static function scalarValue()
     {
@@ -699,6 +769,7 @@ class Matchers
 
     /**
      * Is the value a string?
+	 * 值是字符串吗?
      */
     public static function stringValue()
     {
@@ -709,6 +780,7 @@ class Matchers
      * Wraps <code>$matcher</code> with {@link Hamcrest\Core\IsEqual)
      * if it's not a matcher and the XPath in <code>count()</code>
      * if it's an integer.
+	 * 如果它是一个整数。
      */
     public static function hasXPath($xpath, $matcher = null)
     {

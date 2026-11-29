@@ -19,9 +19,10 @@ use Carbon\Exceptions\UnknownUnitException;
 
 /**
  * Trait Rounding.
- * 凑整特征
+ * 凑整特征。
  *
  * Round, ceil, floor units.
+ * 舍入，向上，向下取整。
  *
  * Depends on the following methods:
  *
@@ -107,11 +108,13 @@ trait Rounding
 
                     // If value is still the same when adding a non-zero increment/decrement,
                     // it means precision got lost in the addition
+					// 如果在添加非零增量/减量后值仍然相同，说明加法过程中精度丢失了。
                     if (abs($inc) < $minimumInc) {
                         $inc = $minimumInc * ($inc < 0 ? -1 : 1);
                     }
 
                     // If greater than $precision, assume precision loss caused an overflow
+					// 如果大于$precision，则假定精度损失导致溢出。
                     if ($function !== 'floor' || abs($arguments[0] + $inc - $initialValue) >= $precision) {
                         $arguments[0] += $inc;
                     }
@@ -122,6 +125,7 @@ trait Rounding
                 );
 
                 // Cannot use modulo as it lose double precision
+				// 不能使用模，因为它会失去双精度。
                 while ($changes[$unit] >= $delta) {
                     $changes[$unit] -= $delta;
                 }
@@ -229,6 +233,7 @@ trait Rounding
 
     /**
      * Truncate the current instance week.
+	 * 截断当前实例周
      *
      * @param int $weekStartsAt optional start allow you to specify the day of week to use to start the week
      *

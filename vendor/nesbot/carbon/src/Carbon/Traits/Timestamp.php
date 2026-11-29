@@ -25,6 +25,7 @@ trait Timestamp
 	 * 从时间戳创建一个Carbon实例并设置时区（如果没有指定，使用默认时区）。
      *
      * Timestamp input can be given as int, float or a string containing one or more numbers.
+	 * 时间戳输入可以是int、float或包含一个或多个数字的字符串。
      *
      * @param float|int|string          $timestamp
      * @param \DateTimeZone|string|null $tz
@@ -42,6 +43,7 @@ trait Timestamp
 	 * 从时间戳创建一个Carbon实例，使时区保持为UTC。
      *
      * Timestamp input can be given as int, float or a string containing one or more numbers.
+	 * 时间戳输入可以是int、float或包含一个或多个数字的字符串。
      *
      * @param float|int|string $timestamp
      *
@@ -63,6 +65,7 @@ trait Timestamp
 	 * 从以毫秒为单位的时间戳创建一个Carbon实例。
      *
      * Timestamp input can be given as int, float or a string containing one or more numbers.
+	 * 时间戳输入可以是int、float或包含一个或多个数字的字符串。
      *
      * @param float|int|string $timestamp
      *
@@ -88,6 +91,7 @@ trait Timestamp
 	 * 从以毫秒为单位的时间戳创建一个Carbon实例。
      *
      * Timestamp input can be given as int, float or a string containing one or more numbers.
+	 * 时间戳输入可以是int、float或包含一个或多个数字的字符串。
      *
      * @param float|int|string          $timestamp
      * @param \DateTimeZone|string|null $tz
@@ -105,6 +109,7 @@ trait Timestamp
 	 * 设置实例的时间戳。
      *
      * Timestamp input can be given as int, float or a string containing one or more numbers.
+	 * 时间戳输入可以是int、float或包含一个或多个数字的字符串。
      *
      * @param float|int|string $unixTimestamp
      *
@@ -117,6 +122,7 @@ trait Timestamp
 
     /**
      * Returns a timestamp rounded with the given precision (6 by default).
+	 * 返回给定精度（默认为6）的舍入时间戳
      *
      * @example getPreciseTimestamp()   1532087464437474 (microsecond maximum precision)
      * @example getPreciseTimestamp(6)  1532087464437474
@@ -140,7 +146,7 @@ trait Timestamp
 
     /**
      * Returns the milliseconds timestamps used amongst other by Date javascript objects.
-	 * 返回由Date javascript对象使用的毫秒时间戳。
+	 * 返回由Date javascript对象使用的毫秒时间戳
      *
      * @return float
      */
@@ -164,6 +170,7 @@ trait Timestamp
      * @alias getTimestamp
      *
      * Returns the UNIX timestamp for the current date.
+	 * 返回当前日期的UNIX时间戳
      *
      * @return int
      */
@@ -175,9 +182,11 @@ trait Timestamp
     /**
      * Return an array with integer part digits and decimals digits split from one or more positive numbers
      * (such as timestamps) as string with the given number of decimals (6 by default).
+	 * 返回一个数组，其中包含从一个或多个正数（例如时间戳）中提取的整数部分和小数部分，以指定的小数位数（默认为6）作为字符串形式返回。
      *
      * By splitting integer and decimal, this method obtain a better precision than
      * number_format when the input is a string.
+	 * 通过将整数和小数分开处理，当输入为字符串时，此方法的精度优于 number_format。
      *
      * @param float|int|string $numbers  one or more numbers
      * @param int              $decimals number of decimals precision (6 by default)

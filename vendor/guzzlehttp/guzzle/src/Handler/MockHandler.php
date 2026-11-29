@@ -17,7 +17,7 @@ use Psr\Http\Message\StreamInterface;
 
 /**
  * Handler that returns responses or throw exceptions from a queue.
- * 从队列返回响应或抛出异常的处理程序
+ * 从队列返回响应或抛出异常的处理程序。
  *
  * @final
  */
@@ -51,7 +51,7 @@ class MockHandler implements \Countable
     /**
      * Creates a new MockHandler that uses the default handler stack list of
      * middlewares.
-	 * 的默认处理程序堆栈列表创建一个新的中间件MockHandler。
+	 * 创建一个新的模型处理程序,它使用中器的默认处理程序堆栈列表。
      *
      * @param array|null    $queue       Array of responses, callables, or exceptions.
      * @param callable|null $onFulfilled Callback to invoke when the return value is fulfilled.
@@ -66,6 +66,7 @@ class MockHandler implements \Countable
      * The passed in value must be an array of
      * {@see ResponseInterface} objects, Exceptions,
      * callables, or Promises.
+	 * 传递的值必须是 {@see ResponseInterface} 对象数组、异常、可调用函数或 Promise。
      *
      * @param array<int, mixed>|null $queue       The parameters to be passed to the append function, as an indexed array.
      * @param callable|null          $onFulfilled Callback to invoke when the return value is fulfilled.
@@ -78,6 +79,7 @@ class MockHandler implements \Countable
 
         if ($queue) {
             // array_values included for BC
+			// 为BC包含array_values
             $this->append(...array_values($queue));
         }
     }
@@ -152,6 +154,7 @@ class MockHandler implements \Countable
     /**
      * Adds one or more variadic requests, exceptions, callables, or promises
      * to the queue.
+	 * 添加一个或多个变量请求、异常、callables或对队列的承诺。
      *
      * @param mixed ...$values
      */
@@ -172,6 +175,7 @@ class MockHandler implements \Countable
 
     /**
      * Get the last received request.
+	 * 得到最后收到的请求
      */
     public function getLastRequest(): ?RequestInterface
     {
@@ -180,6 +184,7 @@ class MockHandler implements \Countable
 
     /**
      * Get the last received request options.
+	 * 获取最后收到的请求选项
      */
     public function getLastOptions(): array
     {

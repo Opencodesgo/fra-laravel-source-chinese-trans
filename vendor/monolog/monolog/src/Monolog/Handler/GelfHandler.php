@@ -22,7 +22,7 @@ use Monolog\Formatter\FormatterInterface;
 
 /**
  * Handler to send messages to a Graylog2 (http://www.graylog2.org) server
- * 处理程序发送消息到一个Graylog2
+ * 处理程序发送消息到一个Graylog2。
  *
  * @author Matt Lehner <mlehner@gmail.com>
  * @author Benjamin Zikarsky <benjamin@zikarsky.de>

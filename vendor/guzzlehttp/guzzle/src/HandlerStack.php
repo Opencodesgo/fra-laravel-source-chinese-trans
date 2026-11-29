@@ -35,15 +35,18 @@ class HandlerStack
 
     /**
      * Creates a default handler stack that can be used by clients.
-	 * 创建可由客户端使用的默认处理程序堆栈
+	 * 创建可由客户端使用的默认处理程序堆栈。
      *
      * The returned handler will wrap the provided handler or use the most
      * appropriate default handler for your system. The returned HandlerStack has
      * support for cookies, redirects, HTTP error exceptions, and preparing a body
      * before sending.
+	 * 返回的处理器将包装所提供的处理器，或使用系统中最合适的默认处理器。
+	 * 返回的 HandlerStack 支持 Cookie、重定向、HTTP 错误异常，并可在发送前准备请求体。
      *
      * The returned handler stack can be passed to a client in the "handler"
      * option.
+	 * 返回的处理程序栈可以通过“handler”选项传递给客户端。
      *
      * @param (callable(RequestInterface, array): PromiseInterface)|null $handler HTTP handler function to use with the stack. If no
      *                                                                            handler is provided, the best handler for your
@@ -127,6 +130,7 @@ class HandlerStack
 
     /**
      * Returns true if the builder has a handler.
+	 * 如果构建器有处理程序，则返回true。
      */
     public function hasHandler(): bool
     {
@@ -244,7 +248,7 @@ class HandlerStack
 
     /**
      * Splices a function into the middleware list at a specific position.
-	 * 在特定位置将函数拼接到中间件列表中。
+	 * 在特定位置将函数拼接到中间件列表中
      */
     private function splice(string $findName, string $withName, callable $middleware, bool $before): void
     {
@@ -269,7 +273,7 @@ class HandlerStack
 
     /**
      * Provides a debug string for a given callable.
-	 * 为给定可调用对象提供调试字符串。
+	 * 为给定可调用对象提供调试字符串
      *
      * @param callable|string $fn Function to write as a string.
      */

@@ -1,6 +1,6 @@
 <?php
 /**
- * League，Flysystem，Url生成，临时Url生成器
+ * League，Flysystem，Url生成，临时 Url生成器
  */
 
 declare(strict_types=1);

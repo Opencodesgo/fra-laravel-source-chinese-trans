@@ -52,6 +52,7 @@ class Differ {
      *
      * If a sequence of remove operations is followed by the same number of add operations, these
      * will be coalesced into replace operations.
+	 * 如果一系列删除操作后紧接着是相同数量的添加操作，这些操作将被合并为替换操作。
      *
      * @param T[] $old Original array
      * @param T[] $new New array

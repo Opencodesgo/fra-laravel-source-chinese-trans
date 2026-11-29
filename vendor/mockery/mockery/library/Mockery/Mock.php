@@ -45,6 +45,7 @@ class Mock implements MockInterface
     /**
      * Stores an initial number of expectations that can be manipulated
      * while using the getter method.
+	 * 存储在使用getter方法时可以操作的初始期望的数量
      *
      * @var int
      */
@@ -53,6 +54,7 @@ class Mock implements MockInterface
     /**
      * Flag to indicate whether we can ignore method calls missing from our
      * expectations
+	 * 标志用于指示我们是否可以忽略方法调用中缺失的预期
      *
      * @var bool
      */
@@ -61,6 +63,7 @@ class Mock implements MockInterface
     /**
      * Flag to indicate whether we want to set the ignoreMissing flag on
      * mocks generated form this calls to this one
+	 * 标志用于指示我们是否希望将忽略缺失的标志设置为通过此调用生成的模拟对象
      *
      * @var bool
      */
@@ -69,6 +72,7 @@ class Mock implements MockInterface
     /**
      * Flag to indicate whether we can defer method calls missing from our
      * expectations
+	 * 标志用于指示我们是否可以推迟那些未在预期中出现的方法调用
      *
      * @var bool
      */
@@ -108,6 +112,7 @@ class Mock implements MockInterface
 
     /**
      * Ordered groups
+	 * 有序组
      *
      * @var array
      */

@@ -26,6 +26,7 @@ class LogglyFormatter extends JsonFormatter
     /**
      * Overrides the default batch mode to new lines for compatibility with the
      * Loggly bulk API.
+	 * 为兼容 Loggly 批量 API，将默认的批处理模式更改为换行符。
      */
     public function __construct(int $batchMode = self::BATCH_MODE_NEWLINES, bool $appendNewline = false)
     {
@@ -34,6 +35,7 @@ class LogglyFormatter extends JsonFormatter
 
     /**
      * Appends the 'timestamp' parameter for indexing by Loggly.
+	 * 为logly索引添加‘timestamp’参数
      *
      * @see https://www.loggly.com/docs/automated-parsing/#json
      * @see \Monolog\Formatter\JsonFormatter::format()

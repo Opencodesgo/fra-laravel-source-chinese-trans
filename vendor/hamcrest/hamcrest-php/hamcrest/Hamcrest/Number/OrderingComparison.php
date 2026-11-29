@@ -59,6 +59,7 @@ class OrderingComparison extends TypeSafeMatcher
 
     /**
      * The value is not > $value, nor < $value.
+	 * 价值不是> $ value,也不是< $ value。
      *
      * @factory
      */
@@ -69,6 +70,7 @@ class OrderingComparison extends TypeSafeMatcher
 
     /**
      * The value is > $value.
+	 * 值是> $ value
      *
      * @factory
      */
@@ -79,6 +81,7 @@ class OrderingComparison extends TypeSafeMatcher
 
     /**
      * The value is >= $value.
+	 * 值是> = $ value
      *
      * @factory atLeast
      */
@@ -89,6 +92,7 @@ class OrderingComparison extends TypeSafeMatcher
 
     /**
      * The value is < $value.
+	 * 值是< $ value
      *
      * @factory
      */
@@ -99,6 +103,7 @@ class OrderingComparison extends TypeSafeMatcher
 
     /**
      * The value is <= $value.
+	 * 值是< = $ value
      *
      * @factory atMost
      */

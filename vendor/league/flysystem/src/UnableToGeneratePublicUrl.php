@@ -1,6 +1,6 @@
 <?php
 /**
- * League，Flysystem，无法生成公共Url
+ * League，Flysystem，无法生成公共 Url
  */
 
 declare(strict_types=1);

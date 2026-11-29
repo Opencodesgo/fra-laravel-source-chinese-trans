@@ -53,9 +53,10 @@ function debug_resource($value = null)
 
 /**
  * Chooses and creates a default handler to use based on the environment.
- * 根据环境选择并创建要使用的默认处理程序
+ * 根据环境选择并创建要使用的默认处理程序。
  *
  * The returned handler is not wrapped by any default middlewares.
+ * 返回的处理程序没有被任何默认中间件包装。
  *
  * @return callable(\Psr\Http\Message\RequestInterface, array): Promise\PromiseInterface Returns the best handler for the given system.
  *
@@ -81,13 +82,15 @@ function default_user_agent(): string
 
 /**
  * Returns the default cacert bundle for the current system.
- * 返回当前系统的默认cacert包
+ * 返回当前系统的默认cacert包。
  *
  * First, the openssl.cafile and curl.cainfo php.ini settings are checked.
  * If those settings are not configured, then the common locations for
  * bundles found on Red Hat, CentOS, Fedora, Ubuntu, Debian, FreeBSD, OS X
  * and Windows are checked. If any of these file locations are found on
  * disk, they will be utilized.
+ * 首先检查 php.ini 中的 openssl.cafile 和 curl.cainfo 设置。
+ * 如果这些设置未配置，则会检查 Red Hat、CentOS、Fedora、Ubuntu、Debian、FreeBSD、OS X 和 Windows 等系统中常见的证书包存放位置。如果在磁盘上找到任何这些文件位置，就会使用它们。
  *
  * Note: the result of this function is cached for subsequent calls.
  *
@@ -120,6 +123,7 @@ function normalize_header_keys(array $headers): array
  * can be matched with an exact match (e.g., "foo.com" == "foo.com") or a
  * partial match: (e.g., "foo.com" == "baz.foo.com" and ".foo.com" ==
  * "baz.foo.com", but ".foo.com" != "foo.com").
+ * 这个方法将从主机上剥离一个端口，如果它存在的话。
  *
  * Areas are matched in the following cases:
  * 1. "*" (without quotes) always matches any hosts.

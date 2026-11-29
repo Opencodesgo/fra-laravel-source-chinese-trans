@@ -261,6 +261,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Constructs new HTML element.
+	 * 构造新的HTML元素
 	 * @param  array|string $attrs element's attributes or plain text content
 	 */
 	public static function el(?string $name = null, array|string|null $attrs = null): static
@@ -288,6 +289,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Returns an object representing HTML text.
+	 * 返回一个表示HTML文本的对象
 	 */
 	public static function fromHtml(string $html): static
 	{
@@ -297,6 +299,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Returns an object representing plain text.
+	 * 返回表示纯文本的对象
 	 */
 	public static function fromText(string $text): static
 	{
@@ -306,6 +309,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Converts to HTML.
+	 * 转换为HTML
 	 */
 	final public function toHtml(): string
 	{
@@ -315,6 +319,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Converts to plain text.
+	 * 转换为纯文本
 	 */
 	final public function toText(): string
 	{
@@ -324,6 +329,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Converts given HTML code to plain text.
+	 * 将给定的HTML代码转换为纯文本
 	 */
 	public static function htmlToText(string $html): string
 	{
@@ -333,6 +339,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Changes element's name.
+	 * 更改元素的名称
 	 */
 	final public function setName(string $name, ?bool $isEmpty = null): static
 	{
@@ -344,6 +351,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Returns element's name.
+	 * 返回元素的名称
 	 */
 	final public function getName(): string
 	{
@@ -353,6 +361,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Is element empty?
+	 * 元素是否为空？
 	 */
 	final public function isEmpty(): bool
 	{
@@ -362,6 +371,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Sets multiple attributes.
+	 * 设置多个属性
 	 */
 	public function addAttributes(array $attrs): static
 	{
@@ -372,6 +382,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Appends value to element's attribute.
+	 * 向元素的属性追加值
 	 */
 	public function appendAttribute(string $name, mixed $value, mixed $option = true): static
 	{
@@ -395,6 +406,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Sets element's attribute.
+	 * 设置元素的属性
 	 */
 	public function setAttribute(string $name, mixed $value): static
 	{
@@ -405,6 +417,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Returns element's attribute.
+	 * 返回元素的属性
 	 */
 	public function getAttribute(string $name): mixed
 	{
@@ -414,6 +427,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Unsets element's attribute.
+	 * 取消元素的属性设置
 	 */
 	public function removeAttribute(string $name): static
 	{
@@ -424,6 +438,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Unsets element's attributes.
+	 * 取消元素的属性设置
 	 */
 	public function removeAttributes(array $attributes): static
 	{
@@ -437,6 +452,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Overloaded setter for element's attribute.
+	 * 元素属性的重载setter
 	 */
 	final public function __set(string $name, mixed $value): void
 	{
@@ -446,6 +462,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Overloaded getter for element's attribute.
+	 * 元素属性的重载getter
 	 */
 	final public function &__get(string $name): mixed
 	{
@@ -455,6 +472,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Overloaded tester for element's attribute.
+	 * 元素属性的重载测试器
 	 */
 	final public function __isset(string $name): bool
 	{
@@ -464,6 +482,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Overloaded unsetter for element's attribute.
+	 * 元素属性的重载反设置器
 	 */
 	final public function __unset(string $name): void
 	{
@@ -473,6 +492,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Overloaded setter for element's attribute.
+	 * 元素属性的重载setter
 	 */
 	final public function __call(string $m, array $args): mixed
 	{
@@ -503,6 +523,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Special setter for element's attribute.
+	 * 元素属性的特殊setter
 	 */
 	final public function href(string $path, array $query = []): static
 	{
@@ -520,6 +541,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Setter for data-* attributes. Booleans are converted to 'true' resp. 'false'.
+	 * data-*属性的Setter。布尔值被转换为“真”值。“假”。
 	 */
 	public function data(string $name, mixed $value = null): static
 	{
@@ -537,6 +559,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Sets element's HTML content.
+	 * 设置元素的HTML内容
 	 */
 	final public function setHtml(mixed $html): static
 	{
@@ -547,6 +570,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Returns element's HTML content.
+	 * 返回元素的HTML内容
 	 */
 	final public function getHtml(): string
 	{
@@ -556,6 +580,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Sets element's textual content.
+	 * 设置元素的文本内容
 	 */
 	final public function setText(mixed $text): static
 	{
@@ -570,6 +595,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Returns element's textual content.
+	 * 返回元素的文本内容
 	 */
 	final public function getText(): string
 	{
@@ -579,6 +605,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Adds new element's child.
+	 * 添加新元素的子元素
 	 */
 	final public function addHtml(mixed $child): static
 	{
@@ -588,6 +615,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Appends plain-text string to element content.
+	 * 将纯文本字符串追加到元素内容
 	 */
 	public function addText(mixed $text): static
 	{
@@ -601,6 +629,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Creates and adds a new Html child.
+	 * 创建并添加一个新的Html子节点
 	 */
 	final public function create(string $name, array|string|null $attrs = null): static
 	{
@@ -611,6 +640,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Inserts child node.
+	 * 插入子节点
 	 */
 	public function insert(?int $index, HtmlStringable|string $child, bool $replace = false): static
 	{
@@ -671,6 +701,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Returns children count.
+	 * 返回子节点计数
 	 */
 	final public function count(): int
 	{
@@ -680,6 +711,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Removes all children.
+	 * 移除所有子节点
 	 */
 	public function removeChildren(): void
 	{
@@ -689,6 +721,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Iterates over elements.
+	 * 遍历元素
 	 * @return \ArrayIterator<int, HtmlStringable|string>
 	 */
 	final public function getIterator(): \ArrayIterator
@@ -699,6 +732,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Returns all children.
+	 * 返回所有子节点
 	 */
 	final public function getChildren(): array
 	{
@@ -708,6 +742,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Renders element's start tag, content and end tag.
+	 * 渲染元素的开始标签、内容和结束标签。
 	 */
 	final public function render(?int $indent = null): string
 	{
@@ -747,6 +782,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Returns element's start tag.
+	 * 返回元素的起始标记
 	 */
 	final public function startTag(): string
 	{
@@ -758,6 +794,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Returns element's end tag.
+	 * 返回元素的结束标记
 	 */
 	final public function endTag(): string
 	{
@@ -767,6 +804,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Returns element's attributes.
+	 * 返回元素的属性
 	 * @internal
 	 */
 	final public function attributes(): string
@@ -832,6 +870,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
 
 	/**
 	 * Clones all children too.
+	 * 克隆所有的子
 	 */
 	public function __clone()
 	{

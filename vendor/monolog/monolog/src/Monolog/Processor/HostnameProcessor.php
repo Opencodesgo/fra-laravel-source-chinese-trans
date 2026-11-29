@@ -17,7 +17,7 @@ namespace Monolog\Processor;
 
 /**
  * Injects value of gethostname in all records
- * 在所有记录中注入gethostname的值
+ * 在所有记录中注入gethostname的值。
  */
 class HostnameProcessor implements ProcessorInterface
 {

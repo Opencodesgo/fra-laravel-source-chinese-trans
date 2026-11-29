@@ -20,7 +20,7 @@ use Throwable;
 
 /**
  * Thrown when trying to access a path that does not exist
- * 试图访问不存在的路径时抛出
+ * 试图访问不存在的路径时抛出。
  */
 class MissingPathException extends DataException
 {

@@ -55,6 +55,7 @@ class Barcode extends Base
 
     /**
      * Get a random EAN13 barcode.
+	 * 获取一个随机的EAN13条形码
      *
      * @return string
      *
@@ -67,6 +68,7 @@ class Barcode extends Base
 
     /**
      * Get a random EAN8 barcode.
+	 * 获取一个随机的EAN8条形码
      *
      * @return string
      *
@@ -79,6 +81,7 @@ class Barcode extends Base
 
     /**
      * Get a random ISBN-10 code
+	 * 获取一个随机的ISBN-10代码
      *
      * @see http://en.wikipedia.org/wiki/International_Standard_Book_Number
      *
@@ -95,6 +98,7 @@ class Barcode extends Base
 
     /**
      * Get a random ISBN-13 code
+	 * 得到一个随机的ISBN-13代码
      *
      * @see http://en.wikipedia.org/wiki/International_Standard_Book_Number
      *

@@ -688,6 +688,7 @@ trait Date
      * @alias copy
      *
      * Get a copy of the instance.
+	 * 获取实例的副本
      *
      * @return static
      */
@@ -777,6 +778,7 @@ trait Date
      * Return the Carbon instance passed through, a now instance in UTC
      * if null given or parse the input if string given (using current timezone
      * then switching to UTC).
+	 * 返回传入的 Carbon 实例，如果传入的是 null，则返回一个 UTC 时间戳；如果传入的是字符串，则解析该输入（使用当前时区，然后转换为 UTC）。
      *
      * @param Carbon|DateTimeInterface|string|null $date
      *
@@ -800,6 +802,7 @@ trait Date
     /**
      * Return the Carbon instance passed through, a now instance in the same timezone
      * if null given or parse the input if string given.
+	 * 返回传入的 Carbon 实例，如果传入 null 则返回同一时区的 now 实例，如果传入字符串则解析该输入。
      *
      * @param Carbon|\Carbon\CarbonPeriod|\Carbon\CarbonInterval|\DateInterval|\DatePeriod|DateTimeInterface|string|null $date
      *
@@ -1306,6 +1309,7 @@ trait Date
 
     /**
      * Get the translation of the current short week day name (with context for languages with multiple forms).
+	 * 获取当前短周日名称的翻译（具有多种形式的语言的上下文）
      *
      * @param string|null $context whole format string
      *
@@ -1318,6 +1322,7 @@ trait Date
 
     /**
      * Get the translation of the current abbreviated week day name (with context for languages with multiple forms).
+	 * 获取当前缩略的星期名称的翻译（具有多种形式的语言的上下文）
      *
      * @param string|null $context whole format string
      *
@@ -1345,6 +1350,7 @@ trait Date
 
     /**
      * Get the translation of the current short month day name (with context for languages with multiple forms).
+	 * 获取当前短月日名称的翻译（包含具有多种形式的语言的上下文）
      *
      * @param string|null $context whole format string
      *
@@ -1408,6 +1414,7 @@ trait Date
     /**
      * Return the number of days since the start of the week (using the current locale or the first parameter
      * if explicitly given).
+	 * 返回自本周开始以来的天数（使用当前区域设置，或显式指定的第一个参数）。
      *
      * @param int|null $weekStartsAt optional start allow you to specify the day of week to use to start the week,
      *                               if not provided, start of week is inferred from the locale
@@ -1425,6 +1432,7 @@ trait Date
     /**
      * Set the day (keeping the current time) to the start of the week + the number of days passed as the first
      * parameter. First day of week is driven by the locale unless explicitly set with the second parameter.
+	 * 将日期（保持当前时间）设置为本周开始日，加上已过去的天数作为第一个参数。除非使用第二个参数明确指定，否则一周的起始日由本地化设置决定。
      *
      * @param int      $numberOfDays number of days to add after the start of the current week
      * @param int|null $weekStartsAt optional start allow you to specify the day of week to use to start the week,
@@ -1500,6 +1508,7 @@ trait Date
 
     /**
      * Returns the minutes offset to UTC if no arguments passed, else set the timezone with given minutes shift passed.
+	 * 如果没有传递参数，则返回UTC的分钟偏移量，否则设置传递给定分钟偏移量的时区。
      *
      * @param int|null $minuteOffset
      *
@@ -1534,6 +1543,7 @@ trait Date
 
     /**
      * Set a date according to the ISO 8601 standard - using weeks and day offsets rather than specific dates.
+	 * 根据ISO 8601标准设置日期-使用周和日的偏移量，而不是特定的日期。
      *
      * @see https://php.net/manual/en/datetime.setisodate.php
      *
@@ -1690,6 +1700,7 @@ trait Date
 
     /**
      * Set the instance's timezone to UTC.
+	 * 将实例的时区设置为UTC
      *
      * @return static
      */
@@ -1916,6 +1927,7 @@ trait Date
     /**
      * Format the instance with the current locale.  You can set the current
      * locale using setlocale() https://php.net/setlocale.
+	 * 使用当前语言环境格式化实例。
      *
      * @deprecated It uses OS language package and strftime() which is deprecated since PHP 8.1.
      *             Use ->isoFormat() instead.
@@ -1928,6 +1940,7 @@ trait Date
     public function formatLocalized($format)
     {
         // Check for Windows to find and replace the %e modifier correctly.
+		// 检查Windows是否能正确查找并替换%e修饰符
         if (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') {
             $format = preg_replace('#(?<!%)((?:%%)*)%e#', '\1%#d', $format); // @codeCoverageIgnore
         }
@@ -2549,6 +2562,7 @@ trait Date
 
     /**
      * Returns standardized singular of a given singular/plural unit name (in English).
+	 * 返回给定单复数单位名称的标准化单数形式（英文）
      *
      * @param string $unit
      *
@@ -2571,6 +2585,7 @@ trait Date
 
     /**
      * Returns standardized plural of a given singular/plural unit name (in English).
+	 * 返回给定单复数单位名称的标准化复数形式（英文）
      *
      * @param string $unit
      *

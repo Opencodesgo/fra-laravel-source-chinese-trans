@@ -1,5 +1,9 @@
 <?php declare(strict_types=1);
 
+/**
+ * PhpParser，节点，表达式，Call Like
+ */
+
 namespace PhpParser\Node\Expr;
 
 use PhpParser\Node\Arg;
@@ -10,6 +14,7 @@ abstract class CallLike extends Expr {
     /**
      * Return raw arguments, which may be actual Args, or VariadicPlaceholders for first-class
      * callables.
+	 * 返回原始参数，这些参数可能是实际的 Args，也可能是用于一等可调用函数的变长参数占位符。
      *
      * @return array<Arg|VariadicPlaceholder>
      */

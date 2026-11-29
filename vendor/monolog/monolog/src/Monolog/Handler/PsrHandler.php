@@ -26,6 +26,7 @@ use Monolog\Formatter\FormatterInterface;
  * If a formatter is configured, the formatter's output MUST be a string and the
  * formatted message will be fed to the wrapped PSR logger instead of the original
  * log record's message.
+ * 如果配置了格式化器，格式化器的输出必须是字符串，格式化后的消息将被传递给包装后的PSR日志记录，而不是原始日志记录的消息。
  *
  * @author Michael Moussa <michael.moussa@gmail.com>
  */

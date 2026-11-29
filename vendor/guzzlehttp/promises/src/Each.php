@@ -18,6 +18,8 @@ final class Each
      * $onFulfilled is a function that accepts the fulfilled value, iterator
      * index, and the aggregate promise. The callback can invoke any necessary
      * side effects and choose to resolve or reject the aggregate if needed.
+	 * $oncomplete是一个接受实现值、迭代器索引和总承诺的函数。
+	 * 如果需要,回调可以调用任何必要的副作用,并选择解决或拒绝聚合。
      *
      * $onRejected is a function that accepts the rejection reason, iterator
      * index, and the aggregate promise. The callback can invoke any necessary
@@ -44,6 +46,7 @@ final class Each
      * $concurrency may be an integer or a function that accepts the number of
      * pending promises and returns a numeric concurrency limit value to allow
      * for dynamic a concurrency size.
+	 * $并发性可能是一个整数或一个函数,它接受等待承诺的数量,并返回一个数字并发限制值,以允许动态的并发大小。
      *
      * @param mixed        $iterable
      * @param int|callable $concurrency
@@ -66,6 +69,7 @@ final class Each
      * is rejected. If any promise is rejected, then the aggregate promise is
      * rejected with the encountered rejection.
 	 * 类似于限制，但确保在给定的$iterable参数中没有承诺被拒绝。
+	 * 如果任何承诺被拒绝,那么总承诺就会被拒绝的遭遇拒绝。
      *
      * @param mixed        $iterable
      * @param int|callable $concurrency

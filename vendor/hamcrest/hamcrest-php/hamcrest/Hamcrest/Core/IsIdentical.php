@@ -32,6 +32,7 @@ class IsIdentical extends IsSame
 
     /**
      * Tests of the value is identical to $value as tested by the "===" operator.
+	 * 值的测试与按“= = = =”操作符测试的$值相同
      *
      * @factory
      */

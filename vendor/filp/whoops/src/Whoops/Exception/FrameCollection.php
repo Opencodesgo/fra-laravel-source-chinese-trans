@@ -21,6 +21,7 @@ use UnexpectedValueException;
 /**
  * Exposes a fluent interface for dealing with an ordered list
  * of stack-trace frames.
+ * 提供了一个流畅的接口，用于处理有序的堆栈跟踪帧列表。
  */
 class FrameCollection implements ArrayAccess, IteratorAggregate, Serializable, Countable
 {
@@ -60,6 +61,7 @@ class FrameCollection implements ArrayAccess, IteratorAggregate, Serializable, C
     {
         // Contain the map within a higher-order callable
         // that enforces type-correctness for the $callable
+		// 将地图封装在更高阶的可调用函数中，以确保 $callable 的类型正确性。
         $this->frames = array_map(function ($frame) use ($callable) {
             $frame = call_user_func($callable, $frame);
 
@@ -78,6 +80,7 @@ class FrameCollection implements ArrayAccess, IteratorAggregate, Serializable, C
     /**
      * Returns an array with all frames, does not affect
      * the internal array.
+	 * 返回包含所有帧的数组，不会影响内部数组。
      *
      * @todo   If this gets any more complex than this,
      *         have getIterator use this method.

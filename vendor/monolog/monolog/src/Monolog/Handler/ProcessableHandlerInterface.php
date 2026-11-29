@@ -19,7 +19,7 @@ use Monolog\Processor\ProcessorInterface;
 
 /**
  * Interface to describe loggers that have processors
- * 接口来描述具有处理器的记录器
+ * 接口来描述具有处理器的记录器。
  *
  * @author Jordi Boggiano <j.boggiano@seld.be>
  *

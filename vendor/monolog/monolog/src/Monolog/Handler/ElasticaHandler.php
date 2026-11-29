@@ -24,7 +24,7 @@ use Elastica\Exception\ExceptionInterface;
 
 /**
  * Elastic Search handler
- * Elastic Search 处理程序
+ * Elastic Search 处理程序。
  *
  * Usage example:
  *

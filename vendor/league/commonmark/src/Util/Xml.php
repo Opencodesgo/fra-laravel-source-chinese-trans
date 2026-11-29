@@ -1,6 +1,6 @@
 <?php
 /**
- * League，CommonMark，工具，数组集合
+ * League，CommonMark，工具，Xml
  */
 
 declare(strict_types=1);
@@ -21,7 +21,7 @@ namespace League\CommonMark\Util;
 
 /**
  * Utility class for handling/generating XML and HTML
- * 用于处理/生成XML和HTML的实用程序类
+ * 用于处理/生成XML和HTML的实用程序类。
  *
  * @psalm-immutable
  */

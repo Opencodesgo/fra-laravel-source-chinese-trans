@@ -1,5 +1,9 @@
 <?php declare(strict_types=1);
 
+/**
+ * PhpParser，节点，表达式，二元运算
+ */
+
 namespace PhpParser\Node\Expr;
 
 use PhpParser\Node\Expr;
@@ -12,6 +16,7 @@ abstract class BinaryOp extends Expr {
 
     /**
      * Constructs a binary operator node.
+	 * 构造二进制运算符节点
      *
      * @param Expr $left The left hand side expression
      * @param Expr $right The right hand side expression
@@ -29,6 +34,7 @@ abstract class BinaryOp extends Expr {
 
     /**
      * Get the operator sigil for this binary operation.
+	 * 获取此二进制操作的操作符符号。
      *
      * In the case there are multiple possible sigils for an operator, this method does not
      * necessarily return the one used in the parsed code.

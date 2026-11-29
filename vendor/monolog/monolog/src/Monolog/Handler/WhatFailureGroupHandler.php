@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 
 /**
- * Monolog，处理器，什么故障组处理程序
+ * Monolog，处理器，多么失败处理程序
  */
 
 /*

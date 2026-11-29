@@ -20,7 +20,7 @@ use Monolog\Formatter\HtmlFormatter;
 
 /**
  * Base class for all mail handlers
- * 所有邮件处理程序的基类
+ * 所有邮件处理程序的基类。
  *
  * @author Gyula Sallai
  *

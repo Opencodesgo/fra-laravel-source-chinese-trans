@@ -117,10 +117,12 @@ final class MarkdownParser implements MarkdownParserInterface
      * Analyze a line of text and update the document appropriately. We parse markdown text by calling this on each
      * line of input, then finalizing the document.
 	 * 分析一行文本并适当地更新文档。
+	 * 我们通过逐行调用此函数来解析 Markdown 文本，然后完成文档的解析。
      */
     private function parseLine(string $line): void
     {
         // replace NUL characters for security
+		// 替换NUL字符以保证安全性
         $line = \str_replace("\0", "\u{FFFD}", $line);
 
         $this->cursor = new Cursor($line);
@@ -140,6 +142,7 @@ final class MarkdownParser implements MarkdownParserInterface
         $tryBlockStarts = $blockParser->getBlock() instanceof Paragraph || $blockParser->isContainer();
         while ($tryBlockStarts) {
             // this is a little performance optimization
+			// 这是一个小小的性能优化
             if ($this->cursor->isBlank()) {
                 $this->cursor->advanceToEnd();
                 break;
@@ -162,6 +165,7 @@ final class MarkdownParser implements MarkdownParserInterface
             $startedNewBlock = true;
 
             // We're starting a new block. If we have any previous blocks that need to be closed, we need to do it now.
+			// 我们开始一个新的街区。如果我们之前有任何需要关闭的区块，我们需要现在就去做。
             if ($unmatchedBlocks > 0) {
                 $this->closeBlockParsers($unmatchedBlocks, $this->lineNumber - 1);
                 $unmatchedBlocks = 0;
@@ -182,10 +186,12 @@ final class MarkdownParser implements MarkdownParserInterface
 		// 在偏移量处保留的是一个文本行。将文本添加到适当的块中。
 
         // First check for a lazy paragraph continuation:
+		// 首先检查是否有延迟的段落延续：
         if (! $startedNewBlock && ! $this->cursor->isBlank() && $this->getActiveBlockParser()->canHaveLazyContinuationLines()) {
             $this->getActiveBlockParser()->addLine($this->cursor->getRemainder());
         } else {
             // finalize any blocks not matched
+			// 完成任何不匹配的块
             if ($unmatchedBlocks > 0) {
                 $this->closeBlockParsers($unmatchedBlocks, $this->lineNumber - 1);
             }
@@ -203,6 +209,7 @@ final class MarkdownParser implements MarkdownParserInterface
     {
         // For each containing block, try to parse the associated line start.
         // The document will always match, so we can skip the first block parser and start at 1 matches
+		// 对于每个包含块，尝试解析相关的行开始。
         $matches = 1;
         for ($i = 1; $i < \count($this->activeBlockParsers); $i++) {
             $blockParser   = $this->activeBlockParsers[$i];
@@ -250,6 +257,7 @@ final class MarkdownParser implements MarkdownParserInterface
             // phpcs:disable SlevomatCodingStandard.ControlStructures.EarlyExit.EarlyExitNotUsed
             if ($blockParser instanceof BlockContinueParserWithInlinesInterface) {
                 // Remember for inline parsing
+				// 记住内联解析
                 $this->closedBlockParsers[] = $blockParser;
             }
         }
@@ -260,6 +268,7 @@ final class MarkdownParser implements MarkdownParserInterface
      * setting the 'tight' or 'loose' status of a list, and parsing the beginnings of paragraphs for reference
      * definitions.
 	 * 完成一个块。关闭它并做任何必要的后处理，例如：
+	 * 从字符串中创建string_content,设置一个列表的“紧”或“松散”状态,并解析段落的开头,以供参考*定义。
      */
     private function finalize(BlockContinueParserInterface $blockParser, int $endLineNumber): void
     {
@@ -287,6 +296,7 @@ final class MarkdownParser implements MarkdownParserInterface
     /**
      * Add block of type tag as a child of the tip. If the tip can't accept children, close and finalize it and try
      * its parent, and so on til we find a block that can accept children.
+	 * 作为小建议的子类添加一个类型标记块。
      */
     private function addChild(BlockContinueParserInterface $blockParser, ?int $startLineNumber = null): BlockContinueParserInterface
     {

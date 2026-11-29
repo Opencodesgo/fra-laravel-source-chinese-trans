@@ -1,6 +1,6 @@
 <?php
 /**
- * League，CommonMark，标准化者，独特 Slug规格化接口
+ * League，CommonMark，标准化者，唯一 Slug规格化接口
  */
 
 declare(strict_types=1);
@@ -27,6 +27,7 @@ interface UniqueSlugNormalizerInterface extends TextNormalizerInterface
 	 * 当配置的范围发生变化时，由环境调用。
      *
      * Currently, this will only be called PER_DOCUMENT.
+	 * 目前，它只被称为PER_DOCUMENT。
      */
     public function clearHistory(): void;
 }

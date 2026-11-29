@@ -182,6 +182,7 @@ class TelegramBotHandler extends AbstractProcessingHandler
 
     /**
      * Adds 1-second delay between sending a split message (according to Telegram API to avoid 429 Too Many Requests).
+	 * 在发送拆分消息之间增加1秒延迟（根据Telegram API，以避免429太多请求）。
      * @param bool $delayBetweenMessages
      * @return $this
      */

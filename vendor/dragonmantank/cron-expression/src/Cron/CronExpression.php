@@ -21,6 +21,8 @@ use RuntimeException;
  * due to run, the next run date and previous run date of a CRON expression.
  * The determinations made by this class are accurate if checked run once per
  * minute (seconds are dropped from date time comparisons).
+ * 用于解析CRON表达式的工具，可判断某个CRON表达式是否应执行、下一次执行日期以及上一次执行日期。
+ * 如果每分钟检查一次运行情况（在日期时间比较时舍去秒数），该类的判断结果将是准确的。
  *
  * Schedule parts must map to:
  * minute [0-59], hour [0-23], day of month, month [1-12|JAN-DEC], day of week
@@ -425,6 +427,7 @@ class CronExpression
      * Determine if the cron is due to run based on the current date or a
      * specific date.  This method assumes that the current number of
      * seconds are irrelevant, and should be called once per minute.
+	 * 根据当前日期或特定日期判断是否需要执行 cron 任务。此方法假设当前的秒数无关紧要，应每分钟调用一次。
      *
      * @param string|\DateTimeInterface $currentTime Relative calculation date
      * @param null|string               $timeZone    TimeZone to use instead of the system default
@@ -506,6 +509,7 @@ class CronExpression
         $nextRun = clone $currentDate;
 
         // We don't have to satisfy * or null fields
+		// 我们不需要满足*或null字段
         $parts = [];
         $fields = [];
         foreach (self::$order as $position) {
@@ -547,12 +551,15 @@ class CronExpression
         }
 
         // Set a hard limit to bail on an impossible date
+		// 对不可能的约会设定一个严格的保释限制
         for ($i = 0; $i < $this->maxIterationCount; ++$i) {
             foreach ($parts as $position => $part) {
                 $satisfied = false;
                 // Get the field object used to validate this part
+				// 获取用于验证该部分的字段对象
                 $field = $fields[$position];
                 // Check if this is singular or a list
+				// 检查这是否是单数或列表
                 if (false === strpos($part, ',')) {
                     $satisfied = $field->isSatisfiedBy($nextRun, $part, $invert);
                 } else {
@@ -566,6 +573,7 @@ class CronExpression
                 }
 
                 // If the field is not satisfied, then start over
+				// 如果字段不满意，那么重新开始。
                 if (!$satisfied) {
                     $field->increment($nextRun, $invert, $part);
 

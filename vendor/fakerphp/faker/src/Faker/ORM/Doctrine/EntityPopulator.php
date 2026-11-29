@@ -12,7 +12,7 @@ require_once 'backward-compatibility.php';
 
 /**
  * Service class for populating a table through a Doctrine Entity class.
- * 用于通过Doctrine Entity类填充表的服务类
+ * 用于通过Doctrine Entity类填充表的服务类。
  */
 class EntityPopulator
 {

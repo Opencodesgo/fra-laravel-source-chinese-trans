@@ -54,6 +54,7 @@ class Strings
 
 	/**
 	 * Returns a specific character in UTF-8 from code point (number in range 0x0000..D7FF or 0xE000..10FFFF).
+	 * 从代码点（0x0000范围内的数字）返回UTF-8格式的特定字符。D7FF或0xE000..10FFFF)。
 	 * @throws Nette\InvalidArgumentException if code point is not in valid range
 	 */
 	public static function chr(int $code): string
@@ -70,6 +71,7 @@ class Strings
 
 	/**
 	 * Returns a code point of specific character in UTF-8 (number in range 0x0000..D7FF or 0xE000..10FFFF).
+	 * 返回UTF-8中特定字符的代码点(范围为0x0000..D7FF或0xE000..10FFFF)。
 	 */
 	public static function ord(string $c): int
 	{
@@ -116,6 +118,7 @@ class Strings
 	/**
 	 * Returns a part of UTF-8 string specified by starting position and length. If start is negative,
 	 * the returned string will start at the start'th character from the end of string.
+	 * 返回由起始位置和长度指定的UTF-8字符串的一部分。如果起始位置为负数，则返回的字符串将从字符串末尾的第start个字符开始。
 	 */
 	public static function substring(string $s, int $start, ?int $length = null): string
 	{
@@ -136,10 +139,12 @@ class Strings
 	/**
 	 * Removes control characters, normalizes line breaks to `\n`, removes leading and trailing blank lines,
 	 * trims end spaces on lines, normalizes UTF-8 to the normal form of NFC.
+	 * 移除控制字符，将换行符标准化为 `\n`，去除首尾空白行，修剪行末的空格，并将 UTF-8 标准化为 NFC 正常形式。
 	 */
 	public static function normalize(string $s): string
 	{
 		// convert to compressed normal form (NFC)
+		// 转换为压缩格式（NFC）
 		if (class_exists('Normalizer', false) && ($n = \Normalizer::normalize($s, \Normalizer::FORM_C)) !== false) {
 			$s = $n;
 		}
@@ -147,12 +152,14 @@ class Strings
 		$s = self::unixNewLines($s);
 
 		// remove control characters; leave \t + \n
+		// 删除控制字符；留下\t + \n。
 		$s = self::pcre('preg_replace', ['#[\x00-\x08\x0B-\x1F\x7F-\x9F]+#u', '', $s]);
 
 		// right trim
 		$s = self::pcre('preg_replace', ['#[\t ]+$#m', '', $s]);
 
 		// leading and trailing blank lines
+		// 前后空行
 		$s = trim($s, "\n");
 
 		return $s;
@@ -169,6 +176,7 @@ class Strings
 	/**
 	 * Converts line endings to \n used on Unix-like systems.
 	 * Line endings are: \n, \r, \r\n, U+2028 line separator, U+2029 paragraph separator.
+	 * 将行结尾转换为类unix系统上使用的\n。行结束符为：\n， \r, \r\n， U+2028行分隔符，U+2029段分隔符。
 	 */
 	public static function unixNewLines(string $s): string
 	{
@@ -179,6 +187,8 @@ class Strings
 	/**
 	 * Converts line endings to platform-specific, i.e. \r\n on Windows and \n elsewhere.
 	 * Line endings are: \n, \r, \r\n, U+2028 line separator, U+2029 paragraph separator.
+	 * 将行结尾转换为特定于平台的，即Windows上的\r\n和其他地方的\n。
+	 * 行结束符为：\n， \r, \r\n， U+2028行分隔符，U+2029段分隔符。
 	 */
 	public static function platformNewLines(string $s): string
 	{
@@ -204,6 +214,7 @@ class Strings
 		}
 
 		// remove control characters and check UTF-8 validity
+		// 删除控制字符并检查UTF-8有效性
 		$s = self::pcre('preg_replace', ['#[^\x09\x0A\x0D\x20-\x7E\xA0-\x{2FF}\x{370}-\x{10FFFF}]#u', '', $s]);
 
 		// transliteration (by Transliterator and iconv) is not optimal, replace some characters directly
@@ -215,6 +226,7 @@ class Strings
 		if ($transliterator) {
 			$s = $transliterator->transliterate($s);
 			// use iconv because The transliterator leaves some characters out of ASCII, eg → ʾ
+			// 使用iconv，因为音译器在ASCII中留下了一些字符，例如→
 			if ($iconv === 'glibc') {
 				$s = strtr($s, '?', "\x01"); // temporarily hide ? to distinguish them from the garbage that iconv creates
 				$s = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $s);
@@ -226,6 +238,7 @@ class Strings
 			}
 		} elseif ($iconv === 'glibc' || $iconv === 'libiconv') {
 			// temporarily hide these characters to distinguish them from the garbage that iconv creates
+			// 暂时隐藏这些字符以将它们与iconv创建的垃圾区分开来
 			$s = strtr($s, '`\'"^~?', "\x01\x02\x03\x04\x05\x06");
 			if ($iconv === 'glibc') {
 				// glibc implementation is very limited. transliterate into Windows-1250 and then into ASCII, so most Eastern European characters are preserved
@@ -241,6 +254,7 @@ class Strings
 			}
 
 			// remove garbage that iconv creates during transliteration (eg Ý -> Y')
+			// 删除iconv在音译过程中产生的垃圾（例如Ý -> Y'）
 			$s = str_replace(['`', "'", '"', '^', '~', '?'], '', $s);
 			// restore temporarily hidden characters
 			$s = strtr($s, "\x01\x02\x03\x04\x05\x06", '`\'"^~?');
@@ -255,6 +269,7 @@ class Strings
 	/**
 	 * Modifies the UTF-8 string to the form used in the URL, ie removes diacritics and replaces all characters
 	 * except letters of the English alphabet and numbers with a hyphens.
+	 * 将UTF-8字符串转换为URL中使用的格式，即移除变音符号，并用连字符替换所有非英文字母和数字的字符。
 	 */
 	public static function webalize(string $s, ?string $charlist = null, bool $lower = true): string
 	{
@@ -272,6 +287,7 @@ class Strings
 	/**
 	 * Truncates a UTF-8 string to given maximal length, while trying not to split whole words. Only if the string is truncated,
 	 * an ellipsis (or something else set with third argument) is appended to the string.
+	 * 将 UTF-8 字符串截断为指定的最大长度，同时尽量避免拆分完整单词。如果字符串被截断，则在末尾添加省略号（或通过第三个参数设置的其他内容）。
 	 */
 	public static function truncate(string $s, int $maxLen, string $append = "\u{2026}"): string
 	{
@@ -295,6 +311,7 @@ class Strings
 	/**
 	 * Indents a multiline text from the left. Second argument sets how many indentation chars should be used,
 	 * while the indent itself is the third argument (*tab* by default).
+	 * 从左对齐多行文本。第二个参数设置应使用的缩进字符数量，而缩进本身为第三个参数（默认为 *tab*）。
 	 */
 	public static function indent(string $s, int $level = 1, string $chars = "\t"): string
 	{
@@ -318,6 +335,7 @@ class Strings
 
 	/**
 	 * Converts the first character of a UTF-8 string to lower case and leaves the other characters unchanged.
+	 * 将UTF-8字符串的第一个字符转换为小写，其余字符保持不变。
 	 */
 	public static function firstLower(string $s): string
 	{
@@ -337,6 +355,7 @@ class Strings
 
 	/**
 	 * Converts the first character of a UTF-8 string to upper case and leaves the other characters unchanged.
+	 * 将UTF-8字符串的第一个字符转换为大写，其余字符保持不变。
 	 */
 	public static function firstUpper(string $s): string
 	{
@@ -346,6 +365,7 @@ class Strings
 
 	/**
 	 * Converts the first character of every word of a UTF-8 string to upper case and the others to lower case.
+	 * 将UTF-8字符串中每个单词的第一个字符转换为大写，其他字符转换为小写。
 	 */
 	public static function capitalize(string $s): string
 	{
@@ -357,6 +377,7 @@ class Strings
 	 * Compares two UTF-8 strings or their parts, without taking character case into account. If length is null, whole strings are compared,
 	 * if it is negative, the corresponding number of characters from the end of the strings is compared,
 	 * otherwise the appropriate number of characters from the beginning is compared.
+	 * 比较两个 UTF-8 字符串或它们的部分，不区分字符的大小写。如果长度为 null，则比较整个字符串；如果为负数，则比较字符串末尾相应数量的字符；否则比较字符串开头相应数量的字符。
 	 */
 	public static function compare(string $left, string $right, ?int $length = null): bool
 	{
@@ -404,6 +425,7 @@ class Strings
 	/**
 	 * Returns number of characters (not bytes) in UTF-8 string.
 	 * That is the number of Unicode code points which may differ from the number of graphemes.
+	 * 返回 UTF-8 字符串中字符（非字节）的数量。即 Unicode 编码点的数量，可能与字形数量不同。
 	 */
 	public static function length(string $s): int
 	{
@@ -417,6 +439,7 @@ class Strings
 
 	/**
 	 * Removes all left and right side spaces (or the characters passed as second argument) from a UTF-8 encoded string.
+	 * 从UTF-8编码的字符串中删除所有左右空格（或作为第二个参数传递的字符）
 	 */
 	public static function trim(string $s, string $charlist = self::TrimCharacters): string
 	{
@@ -440,6 +463,7 @@ class Strings
 
 	/**
 	 * Pads UTF-8 string to given length by appending the $pad string to the end.
+	 * 通过将$pad字符串附加到末尾，将UTF-8字符串填充到给定的长度。
 	 * @param  non-empty-string  $pad
 	 */
 	public static function padRight(string $s, int $length, string $pad = ' '): string
@@ -467,6 +491,7 @@ class Strings
 	/**
 	 * Returns part of $haystack before $nth occurence of $needle or returns null if the needle was not found.
 	 * Negative value means searching from the end.
+	 * 返回字符串中从 $needle 第 $nth 次出现之前的部分，如果未找到 needle，则返回 null。负值表示从末尾开始搜索。
 	 */
 	public static function before(string $haystack, string $needle, int $nth = 1): ?string
 	{
@@ -480,6 +505,7 @@ class Strings
 	/**
 	 * Returns part of $haystack after $nth occurence of $needle or returns null if the needle was not found.
 	 * Negative value means searching from the end.
+	 * 返回字符串中第 $nth 次出现的 $needle 之后的部分，如果未找到 needle，则返回 null。负值表示从末尾开始搜索。
 	 */
 	public static function after(string $haystack, string $needle, int $nth = 1): ?string
 	{
@@ -493,6 +519,7 @@ class Strings
 	/**
 	 * Returns position in characters of $nth occurence of $needle in $haystack or null if the $needle was not found.
 	 * Negative value of `$nth` means searching from the end.
+	 * 返回在 $haystack 中第 $nth 次出现的 $needle 的字符位置，如果未找到 $needle，则返回 null。$nth 的负值表示从末尾开始搜索。
 	 */
 	public static function indexOf(string $haystack, string $needle, int $nth = 1): ?int
 	{
@@ -505,6 +532,7 @@ class Strings
 
 	/**
 	 * Returns position in characters of $nth occurence of $needle in $haystack or null if the needle was not found.
+	 * 返回$needle在$haystack中第n次出现的字符位置，如果没有找到指针，则返回null。
 	 */
 	private static function pos(string $haystack, string $needle, int $nth = 1): ?int
 	{
@@ -566,6 +594,7 @@ class Strings
 	/**
 	 * Searches the string for the part matching the regular expression and returns
 	 * an array with the found expression and individual subexpressions, or `null`.
+	 * 在字符串中搜索与正则表达式匹配的部分，并返回一个包含找到的表达式和各个子表达式的数组，或返回 `null`。
 	 */
 	public static function match(
 		string $subject,
@@ -601,6 +630,7 @@ class Strings
 	/**
 	 * Searches the string for all occurrences matching the regular expression and
 	 * returns an array of arrays containing the found expression and each subexpression.
+	 * 在字符串中搜索所有与正则表达式匹配的实例，并返回一个包含找到的表达式和每个子表达式的数组。
 	 * @return ($lazy is true ? \Generator<int, array> : array[])
 	 */
 	public static function matchAll(
@@ -726,6 +756,7 @@ class Strings
 	{
 		$res = Callback::invokeSafe($func, $args, function (string $message) use ($args): void {
 			// compile-time error, not detectable by preg_last_error
+			// 编译时错误，preg_last_error无法检测到。
 			throw new RegexpException($message . ' in pattern: ' . implode(' or ', (array) $args[0]));
 		});
 

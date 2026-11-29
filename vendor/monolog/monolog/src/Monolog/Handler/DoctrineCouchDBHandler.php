@@ -22,7 +22,7 @@ use Doctrine\CouchDB\CouchDBClient;
 
 /**
  * CouchDB handler for Doctrine CouchDB ODM
- * Doctrine CouchDB ODM 的CouchDB处理器
+ * Doctrine CouchDB ODM 的CouchDB处理器。
  *
  * @author Markus Bachmann <markus.bachmann@bachi.biz>
  */

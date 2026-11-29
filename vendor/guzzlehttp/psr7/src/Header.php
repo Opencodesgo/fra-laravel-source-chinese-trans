@@ -14,6 +14,8 @@ final class Header
      * array of associative arrays representing the header key value pair data
      * of the header. When a parameter does not contain a value, but just
      * contains a key, this function will inject a key with a '' string value.
+	 * 解析包含“.”的头值数组,将数据分割成一个组合数组,表示头的头键值对数据。
+	 * 当参数不包含值时,只需包含一个键,这个函数就会注入一个字符串值的键。
      *
      * @param string|array $header Header to parse into components.
      */
@@ -47,6 +49,7 @@ final class Header
     /**
      * Converts an array of header values that may contain comma separated
      * headers into an array of headers with no comma separated values.
+	 * 转换一个标题值数组,该数组可能包含逗号分隔头到一个没有逗号分隔值的标题数组。
      *
      * @param string|array $header Header to normalize.
      *
@@ -67,11 +70,14 @@ final class Header
     /**
      * Splits a HTTP header defined to contain a comma-separated list into
      * each individual value. Empty values will be removed.
+	 * 将定义的HTTP头分割成每个单独值的逗号分隔列表。空值将被删除。
      *
      * Example headers include 'accept', 'cache-control' and 'if-none-match'.
+	 * 示例标题包括“接受”、“缓存控制”和“if-none-match”。
      *
      * This method must not be used to parse headers that are not defined as
      * a list, such as 'user-agent' or 'set-cookie'.
+	 * 该方法不能用于解析未被定义为列表的头,如“用户代理”或“set cookie”。
      *
      * @param string|string[] $values Header value as returned by MessageInterface::getHeader()
      *

@@ -154,6 +154,7 @@ class Payment extends Base
 
     /**
      * Returns the String of a credit card number.
+	 * 返回信用卡号码的字符串
      *
      * @param string $type      Supporting any of 'Visa', 'MasterCard', 'American Express', 'Discover' and 'JCB'
      * @param bool   $formatted Set to true if the output string should contain one separator every 4 digits
@@ -232,6 +233,7 @@ class Payment extends Base
 
     /**
      * International Bank Account Number (IBAN)
+	 * 国际银行帐号（IBAN）
      *
      * @see http://en.wikipedia.org/wiki/International_Bank_Account_Number
      *

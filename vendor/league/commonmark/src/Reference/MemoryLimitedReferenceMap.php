@@ -48,6 +48,7 @@ final class MemoryLimitedReferenceMap implements ReferenceMapInterface
         }
 
         // Check for expansion limit
+		// 检查膨胀极限
         $this->remaining -= \strlen($reference->getDestination()) + \strlen($reference->getTitle());
         if ($this->remaining < 0) {
             return null;

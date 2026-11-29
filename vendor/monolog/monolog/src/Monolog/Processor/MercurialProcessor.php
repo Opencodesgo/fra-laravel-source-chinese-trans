@@ -20,7 +20,7 @@ use Psr\Log\LogLevel;
 
 /**
  * Injects Hg branch and Hg revision number in all records
- * 在所有记录中注入汞柱分支和汞柱修订号
+ * 在所有记录中注入汞柱分支和汞柱修订号。
  *
  * @author Jonathan A. Schweder <jonathanschweder@gmail.com>
  *

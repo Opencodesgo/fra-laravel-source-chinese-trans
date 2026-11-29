@@ -31,12 +31,14 @@ final class ApplyDefaultAttributesProcessor implements ConfigurationAwareInterfa
         $map = $this->config->get('default_attributes');
 
         // Don't bother iterating if no default attributes are configured
+		// 如果没有配置默认属性，就不要费心迭代。
         if (! $map) {
             return;
         }
 
         foreach ($event->getDocument()->iterator() as $node) {
             // Check to see if any default attributes were defined
+			// 检查是否定义了默认属性
             if (($attributesToApply = $map[\get_class($node)] ?? []) === []) {
                 continue;
             }
@@ -46,6 +48,7 @@ final class ApplyDefaultAttributesProcessor implements ConfigurationAwareInterfa
                 if (\is_callable($value)) {
                     $value = $value($node);
                     // Callables are allowed to return `null` indicating that no changes should be made
+					// 允许可调用对象返回‘ null ’，表示不应进行任何更改。
                     if ($value !== null) {
                         $newAttributes[$name] = $value;
                     }
@@ -55,6 +58,7 @@ final class ApplyDefaultAttributesProcessor implements ConfigurationAwareInterfa
             }
 
             // Merge these attributes into the node
+			// 将这些属性合并到节点中
             if (\count($newAttributes) > 0) {
                 $node->data->set('attributes', AttributesHelper::mergeAttributes($node, $newAttributes));
             }

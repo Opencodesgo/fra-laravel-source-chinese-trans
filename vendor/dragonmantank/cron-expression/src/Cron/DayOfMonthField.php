@@ -87,6 +87,7 @@ class DayOfMonthField extends AbstractField
     public function isSatisfiedBy(DateTimeInterface $date, $value, bool $invert): bool
     {
         // ? states that the field value is to be skipped
+		// 声明要跳过字段值
         if ('?' === $value) {
             return true;
         }
@@ -94,11 +95,13 @@ class DayOfMonthField extends AbstractField
         $fieldValue = $date->format('d');
 
         // Check to see if this is the last day of the month
+		// 检查一下今天是不是这个月的最后一天。
         if ('L' === $value) {
             return $fieldValue === $date->format('t');
         }
 
         // Check to see if this is the nearest weekday to a particular value
+		// 检查这是否是距离某个特定值最近的工作日
         if ($wPosition = strpos($value, 'W')) {
             // Parse the target day
             $targetDay = (int) substr($value, 0, $wPosition);
@@ -144,6 +147,7 @@ class DayOfMonthField extends AbstractField
         $basicChecks = parent::validate($value);
 
         // Validate that a list don't have W or L
+		// 确认列表中没有W或L
         if (false !== strpos($value, ',') && (false !== strpos($value, 'W') || false !== strpos($value, 'L'))) {
             return false;
         }

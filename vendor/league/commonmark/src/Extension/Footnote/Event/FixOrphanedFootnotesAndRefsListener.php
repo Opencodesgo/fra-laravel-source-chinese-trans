@@ -33,6 +33,7 @@ final class FixOrphanedFootnotesAndRefsListener
             if ($node instanceof FootnoteRef && ! isset($map[Footnote::class][$node->getReference()->getLabel()])) {
                 // Found an orphaned FootnoteRef without a corresponding Footnote
                 // Restore the original footnote ref text
+				// 发现了一个无对应脚注的脚注引用，恢复原始脚注引用文本。
                 $node->replaceWith(new Text(\sprintf('[^%s]', $node->getReference()->getLabel())));
             }
 
@@ -40,6 +41,7 @@ final class FixOrphanedFootnotesAndRefsListener
             if ($node instanceof Footnote && ! isset($map[FootnoteRef::class][$node->getReference()->getLabel()])) {
                 // Found an orphaned Footnote without a corresponding FootnoteRef
                 // Remove the footnote
+				// 发现了一个无对应脚注的脚注，但没有相应的脚注引用。移除该脚注。
                 $node->detach();
             }
         }

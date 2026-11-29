@@ -124,6 +124,7 @@ class UploadedFile implements UploadedFileInterface
 
     /**
      * Return true if there is no upload error
+	 * 如果没有上传错误,返回true。
      */
     private function isOk(): bool
     {

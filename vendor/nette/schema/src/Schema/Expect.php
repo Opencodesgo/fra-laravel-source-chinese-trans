@@ -20,7 +20,7 @@ use Nette\Schema\Elements\Type;
 
 /**
  * Schema generator.
- * 模式生成器
+ * 模式生成器。
  *
  * @method static Type scalar($default = null)
  * @method static Type string($default = null)

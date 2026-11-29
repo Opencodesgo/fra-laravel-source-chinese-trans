@@ -142,6 +142,7 @@ class Language implements JsonSerializable
 
     /**
      * Returns the code of the locale "en"/"fr".
+	 * 返回区域设置"en"/"fr"的代码
      *
      * @return string
      */
@@ -152,6 +153,7 @@ class Language implements JsonSerializable
 
     /**
      * Returns the variant code such as cyrl/latn.
+	 * 返回变量代码，如cycle /latn。
      *
      * @return string|null
      */
@@ -162,6 +164,7 @@ class Language implements JsonSerializable
 
     /**
      * Returns the variant such as Cyrillic/Latin.
+	 * 返回变体，如Cyrillic/Latin。
      *
      * @return string|null
      */

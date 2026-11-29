@@ -21,7 +21,7 @@ use Monolog\Logger;
 
 /**
  * Logs to a Redis key using rpush
- * 使用rpush将日志记录到Redis密钥
+ * 使用rpush将日志记录到Redis密钥。
  *
  * usage example:
  *

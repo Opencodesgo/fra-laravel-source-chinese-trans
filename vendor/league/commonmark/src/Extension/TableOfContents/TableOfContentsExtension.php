@@ -50,6 +50,7 @@ final class TableOfContentsExtension implements ConfigurableExtensionInterface
         if ($environment->getConfiguration()->get('table_of_contents/position') === TableOfContentsBuilder::POSITION_PLACEHOLDER) {
             $environment->addBlockStartParser(TableOfContentsPlaceholderParser::blockStartParser(), 200);
             // If a placeholder cannot be replaced with a TOC element this renderer will ensure the parser won't error out
+			// 如果占位符不能被TOC元素替换，这个呈现器将确保解析器不会出错。
             $environment->addRenderer(TableOfContentsPlaceholder::class, new TableOfContentsPlaceholderRenderer());
         }
     }

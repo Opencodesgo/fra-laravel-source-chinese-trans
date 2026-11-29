@@ -79,6 +79,7 @@ final class Reflection
 		foreach ($prop->getDeclaringClass()->getTraits() as $trait) {
 			if ($trait->hasProperty($prop->name)
 				// doc-comment guessing as workaround for insufficient PHP reflection
+				// 文档注释猜测作为解决PHP反射不足的方法
 				&& $trait->getProperty($prop->name)->getDocComment() === $prop->getDocComment()
 			) {
 				return self::getPropertyDeclaringClass($trait->getProperty($prop->name));
@@ -92,11 +93,12 @@ final class Reflection
 	/**
 	 * Returns a reflection of a method that contains a declaration of $method.
 	 * Usually, each method is its own declaration, but the body of the method can also be in the trait and under a different name.
-	 * 返回包含$method声明的方法的反射。
+	 * 返回包含$method声明的方法的反射。通常，每个方法都有自己的声明，但方法体也可以在trait中，并使用不同的名称。
 	 */
 	public static function getMethodDeclaringMethod(\ReflectionMethod $method): \ReflectionMethod
 	{
 		// file & line guessing as workaround for insufficient PHP reflection
+		// 文件&行猜测作为解决PHP反射不足的方法
 		$decl = $method->getDeclaringClass();
 		if ($decl->getFileName() === $method->getFileName()
 			&& $decl->getStartLine() <= $method->getStartLine()
@@ -160,7 +162,7 @@ final class Reflection
 	/**
 	 * Expands the name of the class to full name in the given context of given class.
 	 * Thus, it returns how the PHP parser would understand $name if it were written in the body of the class $context.
-	 * 在给定类的给定上下文中将类的名称展开为全名。
+	 * 在给定类的给定上下文中将类的名称展开为全名。因此，它返回PHP解析器如何理解$name，如果它被写在类$context的主体中。
 	 * @throws Nette\InvalidArgumentException
 	 */
 	public static function expandClassName(string $name, \ReflectionClass $context): string

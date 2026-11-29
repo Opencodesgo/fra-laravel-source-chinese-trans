@@ -51,12 +51,14 @@ final class FencedCodeParser extends AbstractBlockContinueParser
             $match = RegexHelper::matchFirst('/^(?:`{3,}|~{3,})(?=[ \t]*$)/', $cursor->getLine(), $cursor->getNextNonSpacePosition());
             if ($match !== null && \strlen($match[0]) >= $this->block->getLength()) {
                 // closing fence - we're at end of line, so we can finalize now
+				// 关闭栅栏——我们在排队的时候,所以我们现在就可以完成了。
                 return BlockContinue::finished();
             }
         }
 
         // Skip optional spaces of fence offset
         // Optimization: don't attempt to match if we're at a non-space position
+		// 跳过可选的围栏偏移空间优化：如果处于非空格位置，则不要尝试匹配。
         if ($cursor->getNextNonSpacePosition() > $cursor->getPosition()) {
             $cursor->match('/^ {0,' . $this->block->getOffset() . '}/');
         }

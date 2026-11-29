@@ -45,10 +45,12 @@ final class UriResolver
 
         if ($path[0] === '/' && (!isset($newPath[0]) || $newPath[0] !== '/')) {
             // Re-add the leading slash if necessary for cases like "/.."
+			// 如果必要的话,重新添加领导斜杠,比如“/ .”。
             $newPath = '/'.$newPath;
         } elseif ($newPath !== '' && ($segment === '.' || $segment === '..')) {
             // Add the trailing slash if necessary
             // If newPath is not empty, then $segment must be set and is the last segment from the foreach
+			// 如果需要newPath不是空的,则添加尾随斜杠,然后必须设置$段,并且是最后一个分段。
             $newPath .= '/';
         }
 
@@ -57,7 +59,7 @@ final class UriResolver
 
     /**
      * Converts the relative URI into a new URI that is resolved against the base URI.
-	 * 将相对URI转换为根据基URI解析的新URI。
+	 * 将相对URI转换为根据基URI解析的新URI
      *
      * @see https://datatracker.ietf.org/doc/html/rfc3986#section-5.2
      */
@@ -65,6 +67,7 @@ final class UriResolver
     {
         if ((string) $rel === '') {
             // we can simply return the same base URI instance for this same-document reference
+			// 我们可以简单地返回相同文档引用的相同的基本URI实例
             return $base;
         }
 
@@ -112,7 +115,7 @@ final class UriResolver
 
     /**
      * Returns the target URI as a relative reference from the base URI.
-	 * 返回目标URI作为基URI的相对引用
+	 * 返回目标URI作为基URI的相对引用。
      *
      * This method is the counterpart to resolve():
      *
@@ -154,6 +157,7 @@ final class UriResolver
         // We must remove the path before removing the authority because if the path starts with two slashes, the URI
         // would turn invalid. And we also cannot set a relative path before removing the authority, as that is also
         // invalid.
+		// 在删除权限之前,我们必须删除路径,因为如果路径以两个斜杠开始,URI将变成无效。我们也不能在移除权威之前设置相对路径,因为这也无效。
         $emptyPathUri = $target->withScheme('')->withPath('')->withUserInfo('')->withPort(null)->withHost('');
 
         if ($base->getPath() !== $target->getPath()) {
@@ -162,11 +166,13 @@ final class UriResolver
 
         if ($base->getQuery() === $target->getQuery()) {
             // Only the target fragment is left. And it must be returned even if base and target fragment are the same.
+			// 只剩下目标片段。即使基地和目标片段是一样的,也必须返回。
             return $emptyPathUri->withQuery('');
         }
 
         // If the base URI has a query but the target has none, we cannot return an empty path reference as it would
         // inherit the base query component when resolving.
+		// 如果基URI有一个查询,但目标没有一个,我们就不能返回一个空路径引用,因为它将在解决时继承基本查询组件。
         if ($target->getQuery() === '') {
             $segments = explode('/', $target->getPath());
             /** @var string $lastSegment */
@@ -197,11 +203,13 @@ final class UriResolver
         // A reference to am empty last segment or an empty first sub-segment must be prefixed with "./".
         // This also applies to a segment with a colon character (e.g., "file:colon") that cannot be used
         // as the first segment of a relative-path reference, as it would be mistaken for a scheme name.
+		// 对空的最后段或空的第一个子段的引用必须用“/”前缀。
         if ('' === $relativePath || false !== strpos(explode('/', $relativePath, 2)[0], ':')) {
             $relativePath = "./$relativePath";
         } elseif ('/' === $relativePath[0]) {
             if ($base->getAuthority() != '' && $base->getPath() === '') {
                 // In this case an extra slash is added by resolve() automatically. So we must not add one here.
+				// 在这种情况下,额外的斜杠是通过()自动添加的。所以我们不能在这里加一个。
                 $relativePath = ".$relativePath";
             } else {
                 $relativePath = "./$relativePath";
@@ -214,5 +222,6 @@ final class UriResolver
     private function __construct()
     {
         // cannot be instantiated
+		// 不能实例化
     }
 }

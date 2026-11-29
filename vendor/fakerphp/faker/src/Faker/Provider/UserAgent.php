@@ -17,21 +17,25 @@ class UserAgent extends Base
 
     /**
      * Possible processors on Linux
+	 * Linux上可能的处理器
      */
     protected static $linuxProcessor = ['i686', 'x86_64'];
 
     /**
      * Mac processors (it also added U;)
+	 * Mac处理器（还添加了U；）
      */
     protected static $macProcessor = ['Intel', 'PPC', 'U; Intel', 'U; PPC'];
 
     /**
      * Add as many languages as you like.
+	 * 添加任意多的语言
      */
     protected static $lang = ['en-US', 'sl-SI', 'nl-NL'];
 
     /**
      * Generate mac processor
+	 * 生成mac处理器
      *
      * @return string
      */
@@ -68,6 +72,7 @@ class UserAgent extends Base
 
     /**
      * Generate Chrome user agent
+	 * 生成Chrome用户代理
      *
      * @example 'Mozilla/5.0 (Macintosh; PPC Mac OS X 10_6_5) AppleWebKit/5312 (KHTML, like Gecko) Chrome/14.0.894.0 Safari/5312'
      *
@@ -88,6 +93,7 @@ class UserAgent extends Base
 
     /**
      * Generate Edge user agent
+	 * 生成Edge用户代理
      *
      * @example 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/99.0.4844.82 Safari/537.36 Edg/99.0.1150.36'
      *
@@ -110,6 +116,7 @@ class UserAgent extends Base
 
     /**
      * Generate Firefox user agent
+	 * 生成Firefox用户代理
      *
      * @example 'Mozilla/5.0 (X11; Linuxi686; rv:7.0) Gecko/20101231 Firefox/3.6'
      *
@@ -130,6 +137,7 @@ class UserAgent extends Base
 
     /**
      * Generate Safari user agent
+	 * 生成Safari用户代理
      *
      * @example 'Mozilla/5.0 (Macintosh; U; PPC Mac OS X 10_7_1 rv:3.0; en-US) AppleWebKit/534.11.3 (KHTML, like Gecko) Version/4.0 Safari/534.11.3'
      *

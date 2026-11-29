@@ -19,9 +19,10 @@ use Throwable;
 
 /**
  * Forwards records to at most one handler
- * 最多将记录转发给一个处理程序
+ * 最多将记录转发给一个处理程序。
  *
  * If a handler fails, the exception is suppressed and the record is forwarded to the next handler.
+ * 如果处理程序失败，则抑制异常，并将记录转发给下一个处理程序。
  *
  * As soon as one handler handles a record successfully, the handling stops there.
  *

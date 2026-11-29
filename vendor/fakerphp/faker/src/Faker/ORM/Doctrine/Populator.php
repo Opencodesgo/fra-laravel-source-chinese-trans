@@ -90,10 +90,11 @@ class Populator
 
     /**
      * Populate the database using all the Entity classes previously added.
-	 * 使用前面添加的所有Entity类填充数据库
+	 * 使用前面添加的所有Entity类填充数据库。
      *
      * Please note that large amounts of data will result in more memory usage since the the Populator will return
      * all newly created primary keys after executing.
+	 * 请注意,大量的数据将导致更多的内存使用,因为在执行后,填充器将返回所有新创建的主键。
      *
      * @param ObjectManager|null $entityManager A Doctrine connection object
      *

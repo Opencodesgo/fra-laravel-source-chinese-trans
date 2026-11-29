@@ -1,6 +1,6 @@
 <?php
 /**
- * DeepCopy，深层复制
+ * DeepCopy，深度复制
  */
 
 namespace DeepCopy;

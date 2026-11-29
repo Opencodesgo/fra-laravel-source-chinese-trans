@@ -23,6 +23,7 @@ use Throwable;
  * 特质序列化。
  *
  * Serialization and JSON stuff.
+ * 序列化和JSON之类的。
  *
  * Depends on the following properties:
  *
@@ -67,6 +68,7 @@ trait Serialization
     /**
      * Embed date properties to dump in a dedicated variables so it won't overlap native
      * DateTime ones.
+	 * 嵌入日期属性到专用变量中，以避免与原生 DateTime 属性发生冲突。
      *
      * @var array|null
      */
@@ -207,6 +209,7 @@ trait Serialization
             } catch (Throwable $exception) {
                 try {
                     // FatalError occurs when calling msgpack_unpack() in PHP 7.4 or later.
+					// 在PHP 7.4或更高版本中调用msgpack_unpack（）时会发生FatalError。
                     ['date' => $date, 'timezone' => $timezone] = $this->dumpDateProperties;
                     parent::__construct($date, unserialize($timezone));
                 } catch (Throwable $ignoredException) {

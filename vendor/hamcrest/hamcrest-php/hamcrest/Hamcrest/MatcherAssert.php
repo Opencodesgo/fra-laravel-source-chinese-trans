@@ -22,9 +22,11 @@ class MatcherAssert
 
     /**
      * Make an assertion and throw {@link Hamcrest\AssertionError} if it fails.
+	 * 如果失败,请进行断言和抛出{ @link Hamcrest \ AssertionError }。
      *
      * The first parameter may optionally be a string identifying the assertion
      * to be included in the failure message.
+	 * 第一个参数可以选择将断言包含在失败消息中的字符串。
      *
      * If the third parameter is not a matcher it is passed to
      * {@link Hamcrest\Core\IsEqual#equalTo} to create one.
@@ -76,6 +78,7 @@ class MatcherAssert
 
     /**
      * Returns the number of assertions performed.
+	 * 返回所执行的断言数
      *
      * @return int
      */
@@ -86,6 +89,7 @@ class MatcherAssert
 
     /**
      * Resets the number of assertions performed to zero.
+	 * 将断言的数量重新设置为零
      */
     public static function resetCount()
     {
@@ -94,6 +98,7 @@ class MatcherAssert
 
     /**
      * Performs the actual assertion logic.
+	 * 执行实际的断言逻辑。
      *
      * If <code>$matcher</code> doesn't match <code>$actual</code>,
      * throws a {@link Hamcrest\AssertionError} with a description

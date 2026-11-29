@@ -43,6 +43,7 @@ class MarkdownInput implements MarkdownInputInterface
         }
 
         // Strip any leading UTF-8 BOM
+		// 取消任何领先的UTF-8 BOM
         if (\substr($content, 0, 3) === "\xEF\xBB\xBF") {
             $content = \substr($content, 3);
         }
@@ -96,6 +97,7 @@ class MarkdownInput implements MarkdownInputInterface
         // Remove any newline which appears at the very end of the string.
         // We've already split the document by newlines, so we can simply drop
         // any empty element which appears on the end.
+		// 移除字符串末尾出现的任何换行符。我们已经按换行符分割了文档，因此只需删除末尾出现的任何空元素即可。
         if (\end($this->lines) === '') {
             \array_pop($this->lines);
         }

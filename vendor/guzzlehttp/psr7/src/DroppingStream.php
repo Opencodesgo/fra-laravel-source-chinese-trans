@@ -39,6 +39,7 @@ final class DroppingStream implements StreamInterface
         $diff = $this->maxLength - $this->stream->getSize();
 
         // Begin returning 0 when the underlying stream is too large.
+		// 当底层流太大时,开始返回0。
         if ($diff <= 0) {
             return 0;
         }

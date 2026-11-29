@@ -1,5 +1,9 @@
 <?php declare(strict_types=1);
 
+/**
+ * PhpParser，节点，表达式，Nullsafe属性获取
+ */
+
 namespace PhpParser\Node\Expr;
 
 use PhpParser\Node;
@@ -14,6 +18,7 @@ class NullsafePropertyFetch extends Expr {
 
     /**
      * Constructs a nullsafe property fetch node.
+	 * 构造空安全属性获取节点
      *
      * @param Expr $var Variable holding object
      * @param string|Identifier|Expr $name Property name

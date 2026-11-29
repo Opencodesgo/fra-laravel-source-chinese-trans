@@ -81,6 +81,7 @@ class Comment extends PartParser
     private function warnEscaping(): void
     {
         //Backslash found
+		// 反斜杠发现
         if (!$this->lexer->current->isA(EmailLexer::S_BACKSLASH)) {
             return;
         }

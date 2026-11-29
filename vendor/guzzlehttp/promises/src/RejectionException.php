@@ -9,9 +9,10 @@ namespace GuzzleHttp\Promise;
 
 /**
  * A special exception that is thrown when waiting on a rejected promise.
- * 等待被拒绝的承诺时抛出的特殊异常
+ * 等待被拒绝的承诺时抛出的特殊异常。
  *
  * The reason value is available via the getReason() method.
+ * 原因价值是通过ge叛国罪()方法获得的。
  */
 class RejectionException extends \RuntimeException
 {

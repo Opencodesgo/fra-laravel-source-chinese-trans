@@ -18,7 +18,7 @@ use Psr\Http\Message\UriInterface;
 
 /**
  * Creates curl resources from a request
- * 从请求创建curl资源
+ * 从请求创建curl资源。
  *
  * @final
  */
@@ -76,6 +76,7 @@ class CurlFactory implements CurlFactoryInterface
         unset($conf['_headers']);
 
         // Add handler options from the request configuration options
+		// 从请求配置选项中添加处理程序选项
         if (isset($options['curl'])) {
             $conf = \array_replace($conf, $options['curl']);
         }
@@ -135,6 +136,8 @@ class CurlFactory implements CurlFactoryInterface
             // and are not cleaned up by curl_reset. Using curl_setopt_array
             // does not work for some reason, so removing each one
             // individually.
+			// 删除所有的回调函数,因为它们可以保存到引用,并没有被curl_reset清理干净。
+			// 使用curl_setopt_array因为某些原因不工作,因此单独删除每个。
             \curl_setopt($resource, \CURLOPT_HEADERFUNCTION, null);
             \curl_setopt($resource, \CURLOPT_READFUNCTION, null);
             \curl_setopt($resource, \CURLOPT_WRITEFUNCTION, null);
@@ -163,9 +166,11 @@ class CurlFactory implements CurlFactoryInterface
         }
 
         // Return the response if it is present and there is no error.
+		// 返回响应,如果存在并没有错误。
         $factory->release($easy);
 
         // Rewind the body of the response if possible.
+		// 如果可能的话,将反应的主体重新注入。
         $body = $easy->response->getBody();
         if ($body->isSeekable()) {
             $body->rewind();
@@ -194,6 +199,7 @@ class CurlFactory implements CurlFactoryInterface
     private static function finishError(callable $handler, EasyHandle $easy, CurlFactoryInterface $factory): PromiseInterface
     {
         // Get error information and release the handle to the factory.
+		// 获取错误信息并释放工厂的把手
         $ctx = [
             'errno' => $easy->errno,
             'error' => \curl_error($easy->handle),
@@ -203,6 +209,7 @@ class CurlFactory implements CurlFactoryInterface
         $factory->release($easy);
 
         // Retry when nothing is present or when curl failed to rewind.
+		// 当没有任何内容或curl倒带失败时重试
         if (empty($easy->options['_err_message']) && (!$easy->errno || $easy->errno == 65)) {
             return self::retryFailedRewind($handler, $easy, $ctx);
         }
@@ -245,6 +252,7 @@ class CurlFactory implements CurlFactoryInterface
 
         // If an exception was encountered during the onHeaders event, then
         // return a rejected promise that wraps that exception.
+		// 如果在 onHeaders 事件期间遇到异常，则返回一个封装该异常的拒绝 Promise。
         if ($easy->onHeadersException) {
             return P\Create::rejectionFor(
                 new RequestException(
@@ -276,6 +284,7 @@ class CurlFactory implements CurlFactoryInterface
         }
 
         // Create a connection exception if it was a specific error code.
+		// 如果是特定的错误代码,则创建一个连接异常。
         $error = isset($connectionErrors[$easy->errno])
             ? new ConnectException($message, $easy->request, null, $ctx)
             : new RequestException($message, $easy->request, $easy->response, null, $ctx);
@@ -368,9 +377,11 @@ class CurlFactory implements CurlFactoryInterface
 
         // Send the body as a string if the size is less than 1MB OR if the
         // [curl][body_as_string] request value is set.
+		// 如果大小小于1MB或如果设置[curl][body_as_string]请求值,则将正文发送为字符串。
         if (($size !== null && $size < 1000000) || !empty($options['_body_as_string'])) {
             $conf[\CURLOPT_POSTFIELDS] = (string) $request->getBody();
             // Don't duplicate the Content-Length header
+			// 不要复制内容-长度头
             $this->removeHeader('Content-Length', $conf);
             $this->removeHeader('Transfer-Encoding', $conf);
         } else {
@@ -389,11 +400,13 @@ class CurlFactory implements CurlFactoryInterface
         }
 
         // If the Expect header is not present, prevent curl from adding it
+		// 如果预期头不存在,则防止旋卷添加。
         if (!$request->hasHeader('Expect')) {
             $conf[\CURLOPT_HTTPHEADER][] = 'Expect:';
         }
 
         // cURL sometimes adds a content-type by default. Prevent this.
+		// cURL有时在默认情况下添加内容类型。防止这种情况。
         if (!$request->hasHeader('Content-Type')) {
             $conf[\CURLOPT_HTTPHEADER][] = 'Content-Type:';
         }
@@ -407,6 +420,7 @@ class CurlFactory implements CurlFactoryInterface
                 if ($value === '') {
                     // cURL requires a special format for empty headers.
                     // See https://github.com/guzzle/guzzle/issues/1882 for more details.
+					// cURL需要为空标题提供特殊的格式
                     $conf[\CURLOPT_HTTPHEADER][] = "$name;";
                 } else {
                     $conf[\CURLOPT_HTTPHEADER][] = "$name: $value";
@@ -415,6 +429,7 @@ class CurlFactory implements CurlFactoryInterface
         }
 
         // Remove the Accept header if one was not set
+		// 如果没有设置,请删除Accept头。
         if (!$easy->request->hasHeader('Accept')) {
             $conf[\CURLOPT_HTTPHEADER][] = 'Accept:';
         }
@@ -456,6 +471,7 @@ class CurlFactory implements CurlFactoryInterface
                     }
                     // If it's a directory or a link to a directory use CURLOPT_CAPATH.
                     // If not, it's probably a file, or a link to a file, so use CURLOPT_CAINFO.
+					// 如果它是一个目录或链接到一个目录使用CURLOPT_CAPATH。
                     if (
                         \is_dir($options['verify'])
                         || (
@@ -479,6 +495,7 @@ class CurlFactory implements CurlFactoryInterface
             } else {
                 // The empty string enables all available decoders and implicitly
                 // sets a matching 'Accept-Encoding' header.
+				// 空字符串启用所有可用解码器,并隐式设置匹配的“接受编码”头。
                 $conf[\CURLOPT_ENCODING] = '';
                 // But as the user did not specify any encoding preference,
                 // let's leave it up to server by preventing curl from sending
@@ -490,6 +507,7 @@ class CurlFactory implements CurlFactoryInterface
 
         if (!isset($options['sink'])) {
             // Use a default temp stream if no sink was set.
+			// 如果设置没有水槽,则使用默认临时流。
             $options['sink'] = \GuzzleHttp\Psr7\Utils::tryFopen('php://temp', 'w+');
         }
         $sink = $options['sink'];
@@ -497,6 +515,7 @@ class CurlFactory implements CurlFactoryInterface
             $sink = \GuzzleHttp\Psr7\Utils::streamFor($sink);
         } elseif (!\is_dir(\dirname($sink))) {
             // Ensure that the directory exists before failing in curl.
+			// 确保该目录在旋卷失败之前存在
             throw new \RuntimeException(\sprintf('Directory %s does not exist for sink value of %s', \dirname($sink), $sink));
         } else {
             $sink = new LazyOpenStream($sink, 'w+');
@@ -513,6 +532,7 @@ class CurlFactory implements CurlFactoryInterface
         }
 
         // CURL default value is CURL_IPRESOLVE_WHATEVER
+		// CURL默认值是curl_ipresolve_any
         if (isset($options['force_ip_resolve'])) {
             if ('v4' === $options['force_ip_resolve']) {
                 $conf[\CURLOPT_IPRESOLVE] = \CURL_IPRESOLVE_V4;
@@ -644,6 +664,7 @@ class CurlFactory implements CurlFactoryInterface
      * stream, and then encountered a "necessary data rewind wasn't possible"
      * error, causing the request to be sent through curl_multi_info_read()
      * without an error status.
+	 * 这个函数确保在事务上设置响应。如果没有设置一个,那么请求将被重新尝试。
      *
      * @param callable(RequestInterface, array): PromiseInterface $handler
      */
@@ -651,6 +672,7 @@ class CurlFactory implements CurlFactoryInterface
     {
         try {
             // Only rewind if the body has been read from.
+			// 只有在主体被读取的时候才会倒回
             $body = $easy->request->getBody();
             if ($body->tell() > 0) {
                 $body->rewind();
@@ -665,6 +687,7 @@ class CurlFactory implements CurlFactoryInterface
         }
 
         // Retry no more than 3 times before giving up.
+		// 在放弃之前重试3次以上
         if (!isset($easy->options['_curl_retries'])) {
             $easy->options['_curl_retries'] = 1;
         } elseif ($easy->options['_curl_retries'] == 2) {
@@ -716,6 +739,7 @@ class CurlFactory implements CurlFactoryInterface
                     } catch (\Exception $e) {
                         // Associate the exception with the handle and trigger
                         // a curl header write error by returning 0.
+						// 将异常与手柄关联,并通过返回0触发卷标头写错误。
                         $easy->onHeadersException = $e;
 
                         return -1;

@@ -41,16 +41,22 @@ final class SlugNormalizer implements TextNormalizerInterface, ConfigurationAwar
     public function normalize(string $text, array $context = []): string
     {
         // Add any requested prefix
+		// 添加任何请求的前缀
         $slug = ($context['prefix'] ?? '') . $text;
         // Trim whitespace
+		// 修剪空白
         $slug = \trim($slug);
         // Convert to lowercase
+		// 转换为小写
         $slug = \mb_strtolower($slug, 'UTF-8');
         // Try replacing whitespace with a dash
+		// 尝试用dash代替空格
         $slug = \preg_replace('/\s+/u', '-', $slug) ?? $slug;
         // Try removing characters other than letters, numbers, and marks.
+		// 尝试删除除字母、数字和标记以外的字符。
         $slug = \preg_replace('/[^\p{L}\p{Nd}\p{Nl}\p{M}-]+/u', '', $slug) ?? $slug;
         // Trim to requested length if given
+		// 修剪到要求的长度，如果给定。
         if ($length = $context['length'] ?? $this->defaultMaxLength) {
             $slug = \mb_substr($slug, 0, $length, 'UTF-8');
         }

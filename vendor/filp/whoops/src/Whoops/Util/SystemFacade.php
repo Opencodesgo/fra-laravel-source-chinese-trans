@@ -1,6 +1,6 @@
 <?php
 /**
- * Whoops，工具，门面系统
+ * Whoops，工具，系统门面
  */
 
 /**
@@ -32,6 +32,7 @@ class SystemFacade
     public function setErrorHandler(callable $handler, $types = 'use-php-defaults')
     {
         // Since PHP 5.4 the constant E_ALL contains all errors (even E_STRICT)
+		// 从PHP 5.4开始，常量E_ALL包含了所有错误（甚至包括E_STRICT）。
         if ($types === 'use-php-defaults') {
             $types = E_ALL;
         }
@@ -133,6 +134,7 @@ class SystemFacade
             // Ensure that no 'location' header is present as otherwise this
             // will override the HTTP code being set here, and mask the
             // expected error page.
+			// 确保不存在“位置”头,否则将覆盖在这里设置的HTTP代码,并屏蔽预期的错误页面。
             header_remove('location');
         }
 

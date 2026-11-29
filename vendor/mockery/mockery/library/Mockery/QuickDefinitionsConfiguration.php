@@ -37,6 +37,8 @@ class QuickDefinitionsConfiguration
      * quick definitions should setup a mock with 'at least once' expectation.
      * When parameter $newValue is specified it sets the configuration with the
      * given value.
+	 * 如果快速定义应该设置一个存根,那么返回true,当快速定义应该设置一个“至少一次”的期望时,返回false。
+	 * 当指定参数$ newValue时,它将配置与*给定的值设置。
      */
     public function shouldBeCalledAtLeastOnce(?bool $newValue = null): bool
     {

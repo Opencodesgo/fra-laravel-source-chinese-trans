@@ -1,6 +1,6 @@
 <?php
 /**
- * League，CommonMark，扩展，共同标记，节点，块，主题Break
+ * League，CommonMark，扩展，共同标记，节点，块，主题 Break
  */
 
 declare(strict_types=1);

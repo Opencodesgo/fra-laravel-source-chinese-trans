@@ -27,6 +27,7 @@ class IsInstanceOf extends DiagnosingMatcher
      * @param string $theClass
      *   The predicate evaluates to true for instances of this class
      *   or one of its subclasses.
+	 * 谓词对该类或其子类的实例进行计算
      */
     public function __construct($theClass)
     {

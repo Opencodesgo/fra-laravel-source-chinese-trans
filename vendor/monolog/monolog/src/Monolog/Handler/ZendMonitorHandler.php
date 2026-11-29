@@ -21,7 +21,7 @@ use Monolog\Logger;
 
 /**
  * Handler sending logs to Zend Monitor
- * 处理程序向Zend Monitor发送日志
+ * 处理程序向Zend Monitor发送日志。
  *
  * @author  Christian Bergau <cbergau86@gmail.com>
  * @author  Jason Davis <happydude@jasondavis.net>
@@ -32,6 +32,7 @@ class ZendMonitorHandler extends AbstractProcessingHandler
 {
     /**
      * Monolog level / ZendMonitor Custom Event priority map
+	 * Monolog级别/ ZendMonitor自定义事件优先级图
      *
      * @var array<int, int>
      */
@@ -48,6 +49,7 @@ class ZendMonitorHandler extends AbstractProcessingHandler
             );
         }
         //zend monitor constants are not defined if zend monitor is not enabled.
+		// 如果未启用Zend监视器，则不定义Zend监视器常量。
         $this->levelMap = [
             Logger::DEBUG     => \ZEND_MONITOR_EVENT_SEVERITY_INFO,
             Logger::INFO      => \ZEND_MONITOR_EVENT_SEVERITY_INFO,

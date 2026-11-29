@@ -18,11 +18,12 @@ trait ClientTrait
 {
     /**
      * Create and send an HTTP request.
-	 * 创建并发送HTTP请求
+	 * 创建并发送HTTP请求。
      *
      * Use an absolute path to override the base path of the client, or a
      * relative path to append to the base path of the client. The URL can
      * contain the query string as well.
+	 * 使用绝对路径来覆盖客户端的基准路径，或使用相对路径将内容附加到客户端的基准路径后。URL 可以包含查询字符串。
      *
      * @param string              $method  HTTP method.
      * @param string|UriInterface $uri     URI object or string.
@@ -34,11 +35,12 @@ trait ClientTrait
 
     /**
      * Create and send an HTTP GET request.
-	 * 创建并发送HTTP GET请求
+	 * 创建并发送HTTP GET请求。
      *
      * Use an absolute path to override the base path of the client, or a
      * relative path to append to the base path of the client. The URL can
      * contain the query string as well.
+	 * 使用绝对路径来覆盖客户端的基准路径，或使用相对路径将内容附加到客户端的基准路径后。URL 可以包含查询字符串。
      *
      * @param string|UriInterface $uri     URI object or string.
      * @param array               $options Request options to apply.
@@ -52,11 +54,13 @@ trait ClientTrait
 
     /**
      * Create and send an HTTP HEAD request.
-	 * 创建并发送HTTP HEAD请求
+	 * 创建并发送HTTP HEAD请求。
      *
      * Use an absolute path to override the base path of the client, or a
      * relative path to append to the base path of the client. The URL can
      * contain the query string as well.
+	 * 使用绝对路径来覆盖客户端的基准路径，或使用相对路径将内容附加到客户端的基准路径后。
+	 * URL 可以包含查询字符串。
      *
      * @param string|UriInterface $uri     URI object or string.
      * @param array               $options Request options to apply.
@@ -75,6 +79,7 @@ trait ClientTrait
      * Use an absolute path to override the base path of the client, or a
      * relative path to append to the base path of the client. The URL can
      * contain the query string as well.
+	 * 使用绝对路径来覆盖客户端的基准路径，或使用相对路径将内容附加到客户端的基准路径后。URL 可以包含查询字符串。
      *
      * @param string|UriInterface $uri     URI object or string.
      * @param array               $options Request options to apply.
@@ -93,6 +98,7 @@ trait ClientTrait
      * Use an absolute path to override the base path of the client, or a
      * relative path to append to the base path of the client. The URL can
      * contain the query string as well.
+	 * 使用绝对路径来覆盖客户端的基准路径，或使用相对路径将内容附加到客户端的基准路径后。URL 可以包含查询字符串。
      *
      * @param string|UriInterface $uri     URI object or string.
      * @param array               $options Request options to apply.
@@ -111,6 +117,7 @@ trait ClientTrait
      * Use an absolute path to override the base path of the client, or a
      * relative path to append to the base path of the client. The URL can
      * contain the query string as well.
+	 * 使用绝对路径来覆盖客户端的基准路径，或使用相对路径将内容附加到客户端的基准路径后。URL 可以包含查询字符串。
      *
      * @param string|UriInterface $uri     URI object or string.
      * @param array               $options Request options to apply.
@@ -129,6 +136,7 @@ trait ClientTrait
      * Use an absolute path to override the base path of the client, or a
      * relative path to append to the base path of the client. The URL can
      * contain the query string as well.
+	 * 使用绝对路径来覆盖客户机的基本路径,或在客户机的基本路径中附加一条相对路径。URL也可以包含查询字符串。
      *
      * @param string|UriInterface $uri     URI object or string.
      * @param array               $options Request options to apply.
@@ -148,6 +156,8 @@ trait ClientTrait
      * relative path to append to the base path of the client. The URL can
      * contain the query string as well. Use an array to provide a URL
      * template and additional variables to use in the URL template expansion.
+	 * 使用绝对路径来覆盖客户机的基本路径,或在客户机的基本路径中附加一条相对路径。
+	 * URL也可以包含查询字符串。使用数组提供URL模板和在URL模板扩展中使用的其他变量。
      *
      * @param string              $method  HTTP method
      * @param string|UriInterface $uri     URI object or string.
@@ -163,6 +173,8 @@ trait ClientTrait
      * relative path to append to the base path of the client. The URL can
      * contain the query string as well. Use an array to provide a URL
      * template and additional variables to use in the URL template expansion.
+	 * 使用绝对路径来覆盖客户机的基本路径,或在客户机的基本路径中附加一条相对路径。
+	 * URL也可以包含查询字符串。使用数组提供URL模板和在URL模板扩展中使用的其他变量。
      *
      * @param string|UriInterface $uri     URI object or string.
      * @param array               $options Request options to apply.
@@ -180,6 +192,8 @@ trait ClientTrait
      * relative path to append to the base path of the client. The URL can
      * contain the query string as well. Use an array to provide a URL
      * template and additional variables to use in the URL template expansion.
+	 * 使用绝对路径来覆盖客户机的基本路径,或在客户机的基本路径中附加一条相对路径。
+	 * URL可以*包含查询字符串。使用数组提供URL模板和在URL模板扩展中使用的其他变量。
      *
      * @param string|UriInterface $uri     URI object or string.
      * @param array               $options Request options to apply.
@@ -197,6 +211,8 @@ trait ClientTrait
      * relative path to append to the base path of the client. The URL can
      * contain the query string as well. Use an array to provide a URL
      * template and additional variables to use in the URL template expansion.
+	 * 使用绝对路径来覆盖客户机的基本路径,或在客户机的基本路径中附加一条相对路径。
+	 * URL也可以包含查询字符串。使用数组提供URL模板和在URL模板扩展中使用的其他变量。
      *
      * @param string|UriInterface $uri     URI object or string.
      * @param array               $options Request options to apply.
@@ -214,6 +230,8 @@ trait ClientTrait
      * relative path to append to the base path of the client. The URL can
      * contain the query string as well. Use an array to provide a URL
      * template and additional variables to use in the URL template expansion.
+	 * 使用绝对路径来覆盖客户机的基本路径,或在客户机的基本路径中附加一条相对路径。
+	 * URL也可以包含查询字符串。使用数组提供URL模板和在URL模板扩展中使用的其他变量。
      *
      * @param string|UriInterface $uri     URI object or string.
      * @param array               $options Request options to apply.
@@ -231,6 +249,8 @@ trait ClientTrait
      * relative path to append to the base path of the client. The URL can
      * contain the query string as well. Use an array to provide a URL
      * template and additional variables to use in the URL template expansion.
+	 * 使用绝对路径来覆盖客户机的基本路径,或在客户机的基本路径中附加一条相对路径。
+	 * URL也可以包含查询字符串。使用数组提供URL模板和在URL模板扩展中使用的其他变量。
      *
      * @param string|UriInterface $uri     URI object or string.
      * @param array               $options Request options to apply.
@@ -248,6 +268,8 @@ trait ClientTrait
      * relative path to append to the base path of the client. The URL can
      * contain the query string as well. Use an array to provide a URL
      * template and additional variables to use in the URL template expansion.
+	 * 使用绝对路径来覆盖客户机的基本路径,或在客户机的基本路径中附加一条相对路径。
+	 * URL可以*包含查询字符串。使用数组提供URL模板和在URL模板扩展中使用的其他变量。
      *
      * @param string|UriInterface $uri     URI object or string.
      * @param array               $options Request options to apply.

@@ -20,7 +20,7 @@ use Psr\Log\LogLevel;
 
 /**
  * Monolog error handler
- * Monolog错误处理程序
+ * Monolog错误处理程序。
  *
  * A facility to enable logging of runtime errors, exceptions and fatal errors.
  * 一种能够记录运行时错误、异常和致命错误的工具。
@@ -64,9 +64,10 @@ class ErrorHandler
 
     /**
      * Registers a new ErrorHandler for a given Logger
-	 * 为给定的Logger注册一个新的ErrorHandler
+	 * 为给定的Logger注册一个新的ErrorHandler。
      *
      * By default it will handle errors, exceptions and fatal errors
+	 * 默认情况下，它将处理错误、异常和致命错误。
      *
      * @param  LoggerInterface                        $logger
      * @param  array<int, LogLevel::*>|false          $errorLevelMap     an array of E_* constant to LogLevel::* constant mapping, or false to disable error handling
@@ -224,6 +225,7 @@ class ErrorHandler
         }
 
         // fatal error codes are ignored if a fatal error handler is present as well to avoid duplicate log entries
+		// 如果存在致命错误处理程序，则会忽略致命错误代码，以避免重复的日志条目。
         if (!$this->hasFatalErrorHandler || !in_array($code, self::$fatalErrors, true)) {
             $level = $this->errorLevelMap[$code] ?? LogLevel::CRITICAL;
             $this->logger->log($level, self::codeToString($code).': '.$message, ['code' => $code, 'message' => $message, 'file' => $file, 'line' => $line]);

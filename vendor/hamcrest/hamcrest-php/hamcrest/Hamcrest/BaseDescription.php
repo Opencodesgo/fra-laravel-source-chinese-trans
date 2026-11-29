@@ -100,6 +100,7 @@ abstract class BaseDescription implements Description
 
     /**
      * Append the String <var>$str</var> to the description.
+	 * 将String < var > $ str < / var >添加到描述中
      */
     abstract protected function append($str);
 

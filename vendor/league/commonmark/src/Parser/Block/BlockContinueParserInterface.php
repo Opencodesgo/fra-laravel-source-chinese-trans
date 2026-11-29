@@ -24,10 +24,11 @@ use League\CommonMark\Parser\Cursor;
 
 /**
  * Interface for a block continuation parser
- * 块延续解析器的接口
+ * 块延续解析器的接口。
  *
  * A block continue parser can only handle a single block instance. The current block being parsed is stored within this parser and
  * can be returned once parsing has completed. If you need to parse multiple block continuations, instantiate a new parser for each one.
+ * 块继续解析器只能处理单个块实例。当前正在解析的块被存储在该解析器中，解析完成后可返回。如果需要解析多个块续接，请为每个块创建一个新的解析器。
  */
 interface BlockContinueParserInterface
 {

@@ -22,6 +22,7 @@ use function preg_replace;
  * as __wakeup, however if the target has a final __wakeup method, it can't be
  * mocked. This pass removes the builtin methods where they are final on the
  * target
+ * 标准的嘲弄类包括一些方法来放松嘲笑,例如__wakeup,但是如果目标有最后的__wakeup方法,它就不能被嘲笑。
  */
 class RemoveBuiltinMethodsThatAreFinalPass implements Pass
 {

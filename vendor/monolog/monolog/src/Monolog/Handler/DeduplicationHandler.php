@@ -101,6 +101,7 @@ class DeduplicationHandler extends BufferHandler
         }
 
         // default of null is valid as well as if no record matches duplicationLevel we just pass through
+		// null的默认是有效的,如果没有记录匹配复制级别,我们就会通过。
         if ($passthru === true || $passthru === null) {
             $this->handler->handleBatch($this->buffer);
         }

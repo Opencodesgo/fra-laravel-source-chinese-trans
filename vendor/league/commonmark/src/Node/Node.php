@@ -1,6 +1,6 @@
 <?php
 /**
- * League，CommonMark，节点，节点
+ * League，CommonMark，节点，Node
  */
 
 declare(strict_types=1);
@@ -254,6 +254,7 @@ abstract class Node
         $this->previous = null;
         $this->next     = null;
         // But save a copy of the children since we'll need that in a moment
+		// 但要保存一份子的副本,因为我们马上就会需要。
         $children = $this->children();
         $this->detachChildren();
 

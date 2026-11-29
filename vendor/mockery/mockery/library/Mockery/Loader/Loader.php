@@ -1,6 +1,6 @@
 <?php
 /**
- * Mockery，加载器，加载器
+ * Mockery，加载器，Loader
  */
 
 /**

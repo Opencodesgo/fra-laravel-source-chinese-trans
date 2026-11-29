@@ -21,7 +21,7 @@ use Psr\Log\LogLevel;
 
 /**
  * Base Handler class providing basic level/bubble support
- * 提供基本级别/气泡支持的基处理程序类
+ * 提供基本级别/气泡支持的基处理程序类。
  *
  * @author Jordi Boggiano <j.boggiano@seld.be>
  *

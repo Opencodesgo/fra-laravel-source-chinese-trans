@@ -10,7 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 
 /**
  * Cookie jar that stores cookies as an array
- * 将Cookie存储为数组的Cookie 压缩
+ * 将Cookie存储为数组的Cookie 压缩。
  */
 class CookieJar implements CookieJarInterface
 {
@@ -45,7 +45,7 @@ class CookieJar implements CookieJarInterface
 
     /**
      * Create a new Cookie jar from an associative array and domain.
-	 * 从关联数组和域创建一个新的Cookie jar。
+	 * 从关联数组和域创建一个新的Cookie jar
      *
      * @param array  $cookies Cookies to create the jar from
      * @param string $domain  Domain to set the cookies to
@@ -68,6 +68,7 @@ class CookieJar implements CookieJarInterface
     /**
      * Evaluate if this cookie should be persisted to storage
      * that survives between requests.
+	 * 评估该cookie是否应该保存在请求之间的存储中
      *
      * @param SetCookie $cookie              Being evaluated.
      * @param bool      $allowSessionCookies If we should persist session cookies
@@ -156,6 +157,7 @@ class CookieJar implements CookieJarInterface
     {
         // If the name string is empty (but not 0), ignore the set-cookie
         // string entirely.
+		// 如果名称字符串是空的(但不是0),则完全忽略set-cookie字符串。
         $name = $cookie->getName();
         if (!$name && $name !== '0') {
             return false;
@@ -173,9 +175,11 @@ class CookieJar implements CookieJarInterface
         }
 
         // Resolve conflicts with previously set cookies
+		// 解决与先前设置的cookie的冲突
         foreach ($this->cookies as $i => $c) {
             // Two cookies are identical, when their path, and domain are
             // identical.
+			// 当两个 Cookie 的路径和域名相同时，它们是相同的。
             if ($c->getPath() != $cookie->getPath()
                 || $c->getDomain() != $cookie->getDomain()
                 || $c->getName() != $cookie->getName()
@@ -185,6 +189,7 @@ class CookieJar implements CookieJarInterface
 
             // The previously set cookie is a discard cookie and this one is
             // not so allow the new cookie to be set
+			// 之前设置的 Cookie 是一个弃用 Cookie，而这个则允许设置新的 Cookie。
             if (!$cookie->getDiscard() && $c->getDiscard()) {
                 unset($this->cookies[$i]);
                 continue;
@@ -192,18 +197,21 @@ class CookieJar implements CookieJarInterface
 
             // If the new cookie's expiration is further into the future, then
             // replace the old cookie
+			// 如果新饼干的过期时间更远，则替换旧cookie。
             if ($cookie->getExpires() > $c->getExpires()) {
                 unset($this->cookies[$i]);
                 continue;
             }
 
             // If the value has changed, we better change it
+			// 如果价值改变了,我们最好改变它。
             if ($cookie->getValue() !== $c->getValue()) {
                 unset($this->cookies[$i]);
                 continue;
             }
 
             // The cookie exists, so no need to continue
+			// cookie存在,所以不需要继续。
             return false;
         }
 
@@ -299,6 +307,7 @@ class CookieJar implements CookieJarInterface
     /**
      * If a cookie already exists and the server asks to set it again with a
      * null value, the cookie must be deleted.
+	 * 如果一个cookie已经存在,服务器要求再次设置一个空值,那么就必须删除cookie。
      */
     private function removeCookieIfEmpty(SetCookie $cookie): void
     {

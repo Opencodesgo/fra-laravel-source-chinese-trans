@@ -1,6 +1,6 @@
 <?php
 /**
- * Faker，提供者，互联网
+ * Faker，提供者，Internet
  */
 
 namespace Faker\Provider;

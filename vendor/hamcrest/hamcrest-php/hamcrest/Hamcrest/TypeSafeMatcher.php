@@ -37,6 +37,7 @@ abstract class TypeSafeMatcher extends BaseMatcher
 
     /**
      * The subtype (e.g. class for objects) that is required
+	 * 所需的子类型（例如，对象的类）
      *
      * @var string
      */
@@ -66,11 +67,13 @@ abstract class TypeSafeMatcher extends BaseMatcher
 
     /**
      * The item will already have been checked for the specific type and subtype.
+	 * 该项目已经为特定类型和子类型进行了检查
      */
     abstract protected function matchesSafely($item);
 
     /**
      * The item will already have been checked for the specific type and subtype.
+	 * 该项目已经为特定类型和子类型进行了检查
      */
     abstract protected function describeMismatchSafely($item, Description $mismatchDescription);
 

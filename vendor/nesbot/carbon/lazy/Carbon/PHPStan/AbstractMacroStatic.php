@@ -1,6 +1,6 @@
 <?php
 /**
- * Carbon，PHPStan
+ * Carbon，PHPStan，抽象Macro静态
  */
 
 declare(strict_types=1);

@@ -7,6 +7,7 @@ namespace Faker\Extension;
 
 /**
  * FakerPHP extension for Date-related randomization.
+ * FakerPHP扩展日期相关的随机化。
  *
  * Functions accepting a date string use the `strtotime()` function internally.
  *
@@ -18,6 +19,7 @@ interface DateTimeExtension
 {
     /**
      * Get a DateTime object between January 1, 1970, and `$until` (defaults to "now").
+	 * 获取1970年1月1日到‘ $until ’之间的DateTime对象（默认为‘ now ’）
      *
      * @param \DateTime|int|string $until    maximum timestamp, defaults to "now"
      * @param string|null          $timezone zone timezone for generated date, fallback to `DateTime::$defaultTimezone` and `date_default_timezone_get()`.
@@ -74,6 +76,7 @@ interface DateTimeExtension
 
     /**
      * Get a date time object somewhere inside the current week.
+	 * 获取当前星期内某处的日期时间对象
      *
      * @param \DateTime|int|string $until    maximum timestamp, defaults to "now"
      * @param string|null          $timezone zone timezone for generated date, fallback to `DateTime::$defaultTimezone` and `date_default_timezone_get()`.
@@ -86,6 +89,7 @@ interface DateTimeExtension
 
     /**
      * Get a date time object somewhere inside the current month.
+	 * 获取当前月份中的某个日期时间对象
      *
      * @param \DateTime|int|string $until    maximum timestamp, defaults to "now"
      * @param string|null          $timezone timezone for generated date, fallback to `DateTime::$defaultTimezone` and `date_default_timezone_get()`.
@@ -98,6 +102,7 @@ interface DateTimeExtension
 
     /**
      * Get a date time object somewhere inside the current year.
+	 * 获取当前年份中的某个日期时间对象
      *
      * @param \DateTime|int|string $until    maximum timestamp, defaults to "now"
      * @param string|null          $timezone timezone for generated date, fallback to `DateTime::$defaultTimezone` and `date_default_timezone_get()`.
@@ -110,6 +115,7 @@ interface DateTimeExtension
 
     /**
      * Get a date time object somewhere inside the current decade.
+	 * 获取当前十年中的某个日期时间对象
      *
      * @param \DateTime|int|string $until    maximum timestamp, defaults to "now"
      * @param string|null          $timezone timezone for generated date, fallback to `DateTime::$defaultTimezone` and `date_default_timezone_get()`.
@@ -122,6 +128,7 @@ interface DateTimeExtension
 
     /**
      * Get a date time object somewhere inside the current century.
+	 * 获取当前世纪内某处的日期时间对象
      *
      * @param \DateTime|int|string $until    maximum timestamp, defaults to "now"
      * @param string|null          $timezone timezone for generated date, fallback to `DateTime::$defaultTimezone` and `date_default_timezone_get()`.
@@ -144,6 +151,7 @@ interface DateTimeExtension
 
     /**
      * Get a time string (24h format by default).
+	 * 获取时间字符串（默认为24h格式）
      *
      * @param string               $format DateTime format
      * @param \DateTime|int|string $until  maximum timestamp, defaults to "now"
@@ -161,6 +169,7 @@ interface DateTimeExtension
 
     /**
      * Get a date string according to the ISO-8601 standard.
+	 * 根据ISO-8601标准获取日期字符串
      *
      * @param \DateTime|int|string $until maximum timestamp, defaults to "now"
      */
@@ -177,6 +186,7 @@ interface DateTimeExtension
 
     /**
      * Get a localized random day of the month.
+	 * 获取一个月的本地化随机日期
      *
      * @param \DateTime|int|string $until maximum timestamp, defaults to "now"
      *
@@ -186,6 +196,7 @@ interface DateTimeExtension
 
     /**
      * Get a localized random day of the week.
+	 * 获得一个本地化的随机星期。
      *
      * Uses internal DateTime formatting, hence PHP's internal locale will be used (change using `setlocale()`).
      *
@@ -200,6 +211,7 @@ interface DateTimeExtension
 
     /**
      * Get a random month (numbered).
+	 * 随机取一个月（编号）
      *
      * @param \DateTime|int|string $until maximum timestamp, defaults to "now"
      *
@@ -209,6 +221,7 @@ interface DateTimeExtension
 
     /**
      * Get a random month.
+	 * 随机选一个月
      *
      * @param \DateTime|int|string $until maximum timestamp, defaults to "now"
      *
@@ -230,6 +243,7 @@ interface DateTimeExtension
 
     /**
      * Get a random century, formatted as Roman numerals.
+	 * 获取一个随机的世纪，格式为罗马数字。
      *
      * @example 'XVII'
      */
